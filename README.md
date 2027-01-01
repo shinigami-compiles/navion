@@ -2,7 +2,7 @@
 
 <p align="center">
   <img
-    src="static/images/icon.png"
+    src="static/images/icon_final.png"
     alt="NAVION"
     width="340"
   />
