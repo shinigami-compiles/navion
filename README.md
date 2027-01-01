@@ -123,7 +123,6 @@ geometric validation and explainable route recommendations.
 - [Running the Web Application](#running-the-web-application)
 - [Running the CLI](#running-the-cli)
 - [Example Navigation Workflow](#example-navigation-workflow)
-- [Original Assignment Demonstrations](#original-assignment-demonstrations)
 - [Performance Benchmarks](#performance-benchmarks)
 - [Testing](#testing)
 - [Execution Observability](#execution-observability)
