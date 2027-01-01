@@ -106,12 +106,6 @@ It combines LLM-based instruction interpretation, structured
 agent tool execution, deterministic spatial planning,
 geometric validation and explainable route recommendations.
 
-Originally developed for the Vavetek AI Software Development
-Engineer take-home assignment, NAVION was subsequently extended
-into an interactive navigation application with performance
-optimization, execution observability and recruiter-facing
-demonstration capabilities.
-
 **Author:** Harshal Jadhav
 
 ---
@@ -605,41 +599,6 @@ future execution.
 
 ---
 
-## Original Assignment Demonstrations
-
-The original assignment cases remain available through
-the CLI.
-
-Use a new session filename for each independent
-demonstration sequence.
-
-### Case A
-
-```cmd
-python run.py --scene datasets/case_a.json --request "Find three routes and recommend the shortest." --out results/result_A.json --session demo_session.json
-```
-
-### Case B — Constraint and Obstacle Modification
-
-```cmd
-python run.py --scene datasets/case_a.json --request "Use case B obstacles and limit altitude to 4 m." --out results/result_B.json --session demo_session.json
-```
-
-### Case B — Maximum Clearance
-
-```cmd
-python run.py --scene datasets/case_a.json --request "Now find the route with the greatest clearance among the feasible routes." --out results/result_B_clearance.json --session demo_session.json
-```
-
-### Case C — Infeasible Environment
-
-```cmd
-python run.py --scene datasets/case_c.json --request "Find three valid routes and recommend the shortest." --out results/result_C.json
-```
-
-The first three commands intentionally use the same CLI
-session file. Case C is an independent navigation request.
-
 ---
 
 ## Performance Benchmarks
@@ -823,7 +782,7 @@ currently implemented features.
 
 **Harshal Jadhav**
 
-Artificial Intelligence & Data Science Engineering Student
+Artificial Intelligence & Data Science Engineer
 
 Interests:
 
@@ -834,17 +793,6 @@ Interests:
 - Applied Machine Learning
 
 ---
-
-## Acknowledgement
-
-NAVION originated as a navigation-agent engineering assignment
-for Vavetek AI and was extended into an interactive,
-constraint-aware navigation application.
-
-The project demonstrates the integration of language-model
-reasoning, deterministic algorithms, structured execution,
-software testing and performance engineering.
-
 ---
 
 <p align="center">
