@@ -1,4 +1,93 @@
-# NAVION
+<h1 align="center">NAVION</h1>
+
+<p align="center">
+  <img
+    src="static/images/icon.png"
+    alt="NAVION"
+    width="340"
+  />
+</p>
+
+<h2 align="center">
+  Intelligence in Every Direction.
+</h2>
+
+<p align="center">
+  An Agentic AI System for Constraint-Aware 3D Navigation,
+  Deterministic Route Validation and Explainable Intelligence.
+</p>
+
+<p align="center">
+  <a href="https://navion-ctfp.onrender.com">
+    <img
+      src="https://img.shields.io/badge/LIVE_APPLICATION-LAUNCH_NAVION-8B5CF6?style=for-the-badge"
+      alt="Live Application"
+    />
+  </a>
+  <a href="https://navion-ctfp.onrender.com/demo">
+    <img
+      src="https://img.shields.io/badge/DEMO_LAB-EXPLORE-0891B2?style=for-the-badge"
+      alt="Demo Lab"
+    />
+  </a>
+</p>
+
+<br>
+
+<hr>
+
+<h2 align="center">
+  Application Showcase
+</h2>
+
+<table align="center">
+  <tr>
+    <td align="center" width="50%">
+      <a href="ss/ss1.png">
+        <img src="ss/ss1.png"
+             alt="NAVION UI Screenshot 1"
+             width="420" />
+      </a>
+    </td>
+    <td align="center" width="50%">
+      <a href="ss/ss2.png">
+        <img src="ss/ss2.png"
+             alt="NAVION UI Screenshot 2"
+             width="420" />
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="ss/ss3.png">
+        <img src="ss/ss3.png"
+             alt="NAVION UI Screenshot 3"
+             width="420" />
+      </a>
+    </td>
+    <td align="center">
+      <a href="ss/ss4.png">
+        <img src="ss/ss4.png"
+             alt="NAVION UI Screenshot 4"
+             width="420" />
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <a href="ss/ss5.png">
+        <img src="ss/ss5.png"
+             alt="NAVION UI Screenshot 5"
+             width="420" />
+      </a>
+    </td>
+  </tr>
+</table>
+
+<hr>
+
+
+
 
 ### Intelligent 3D Navigation & Constraint-Aware AI Agent
 
