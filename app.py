@@ -4,6 +4,7 @@ Main Flask application for NavAgent.
 Provides the web interface and HTTP API for the
 LLM-assisted, constraint-aware 3D navigation system.
 """
+import os
 from pathlib import Path
 from flask import (
     Flask,
@@ -62,7 +63,7 @@ def create_app(
     # ========================================================
     # Core configuration
     # ========================================================
-
+    """
     app.config.from_mapping(
         APP_NAME=APP_NAME,
         APP_VERSION=APP_VERSION,
@@ -77,6 +78,58 @@ def create_app(
         DEBUG=False,
         TESTING=False,
     )
+
+    if config is not None:
+
+        app.config.update(
+            config
+        )
+    """
+
+    app.config.from_mapping(
+        APP_NAME=APP_NAME,
+        APP_VERSION=APP_VERSION,
+
+        MAX_CONTENT_LENGTH=MAX_REQUEST_BODY_SIZE,
+
+        TRUSTED_HOSTS=[
+            "127.0.0.1",
+            "localhost",
+        ],
+
+        PUBLIC_ORIGIN=None,
+
+        DEBUG=False,
+        TESTING=False,
+    )
+
+    # ========================================================
+    # Render deployment configuration
+    # ========================================================
+
+    if os.environ.get("RENDER") == "true":
+
+        render_hostname = os.environ.get(
+            "RENDER_EXTERNAL_HOSTNAME",
+            "",
+        ).strip().lower()
+
+        if (
+            not render_hostname
+            or not render_hostname.endswith(".onrender.com")
+        ):
+            raise RuntimeError(
+                "Render external hostname configuration "
+                "is missing or invalid."
+            )
+
+        app.config["TRUSTED_HOSTS"] = [
+            render_hostname,
+        ]
+
+        app.config["PUBLIC_ORIGIN"] = (
+            f"https://{render_hostname}"
+        )
 
     if config is not None:
 
@@ -154,8 +207,15 @@ def create_app(
             "Origin"
         )
 
+        """
         expected_origin = (
             request.host_url.rstrip("/")
+        )
+        """
+
+        expected_origin = (
+            app.config["PUBLIC_ORIGIN"]
+            or request.host_url.rstrip("/")
         )
 
         if (

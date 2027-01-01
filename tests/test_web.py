@@ -876,6 +876,175 @@ class TestWeb(unittest.TestCase):
             )
 
     
+
+    # ========================================================
+    # Render deployment compatibility
+    # ========================================================
+
+    def test_render_application_protections(self):
+
+        hostname = "navion-test.onrender.com"
+
+        public_origin = f"https://{hostname}"
+
+        internal_url = f"http://{hostname}"
+
+        with patch.dict(
+            "os.environ",
+            {
+                "RENDER": "true",
+                "RENDER_EXTERNAL_HOSTNAME": hostname,
+            },
+        ):
+
+            render_app = create_app(
+                config={
+                    "TESTING": True,
+                },
+                service=self.service,
+            )
+
+        client = render_app.test_client()
+
+        self.assertEqual(
+            render_app.config["TRUSTED_HOSTS"],
+            [hostname],
+        )
+
+        self.assertEqual(
+            render_app.config["PUBLIC_ORIGIN"],
+            public_origin,
+        )
+
+        # Render health check
+
+        with self.subTest("Trusted Render hostname"):
+
+            response = client.get(
+                "/api/health",
+                base_url=internal_url,
+            )
+
+            self.assertEqual(
+                response.status_code,
+                200,
+            )
+
+        # Valid HTTPS origin through reverse proxy
+
+        with self.subTest("Valid HTTPS origin"):
+
+            response = client.post(
+                "/api/sessions",
+                base_url=internal_url,
+                json={
+                    "dataset_id": "case_a",
+                },
+                headers={
+                    "Origin": public_origin,
+                },
+            )
+
+            self.assertEqual(
+                response.status_code,
+                201,
+            )
+
+        # Reject unrelated origins
+
+        with self.subTest("Cross-origin request"):
+
+            response = client.post(
+                "/api/sessions",
+                base_url=internal_url,
+                json={
+                    "dataset_id": "case_a",
+                },
+                headers={
+                    "Origin": "https://example.com",
+                },
+            )
+
+            self.assertEqual(
+                response.status_code,
+                403,
+            )
+
+        # Existing cross-site protection retained
+
+        with self.subTest("Cross-site request"):
+
+            response = client.post(
+                "/api/sessions",
+                base_url=internal_url,
+                json={
+                    "dataset_id": "case_a",
+                },
+                headers={
+                    "Origin": public_origin,
+                    "Sec-Fetch-Site": "cross-site",
+                },
+            )
+
+            self.assertEqual(
+                response.status_code,
+                403,
+            )
+
+        # Untrusted hostname rejection
+
+        with self.subTest("Untrusted hostname"):
+
+            response = client.get(
+                "/api/health",
+                base_url="http://example.com",
+            )
+
+            self.assertEqual(
+                response.status_code,
+                400,
+            )
+
+        # Forwarded hostname must not bypass validation
+
+        with self.subTest("Forged forwarded hostname"):
+
+            response = client.get(
+                "/api/health",
+                base_url="http://example.com",
+                headers={
+                    "X-Forwarded-Host": hostname,
+                },
+            )
+
+            self.assertEqual(
+                response.status_code,
+                400,
+            )
+
+    def test_render_missing_hostname_configuration(self):
+
+        with patch.dict(
+            "os.environ",
+            {
+                "RENDER": "true",
+                "RENDER_EXTERNAL_HOSTNAME": "",
+            },
+        ):
+
+            with self.assertRaisesRegex(
+                RuntimeError,
+                "Render external hostname",
+            ):
+
+                create_app(
+                    config={
+                        "TESTING": True,
+                    },
+                    service=self.service,
+                )
+
+    
     # ========================================================
     # Test 13: UI route registration
     # ========================================================
