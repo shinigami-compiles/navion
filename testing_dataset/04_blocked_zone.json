@@ -1,0 +1,44 @@
+{
+  "id": "blocked_zone",
+  "bounds": {
+    "min": [
+      0,
+      0,
+      0
+    ],
+    "max": [
+      24,
+      16,
+      8
+    ]
+  },
+  "start": [
+    2,
+    8,
+    2
+  ],
+  "goal": [
+    22,
+    8,
+    2
+  ],
+  "max_altitude": 7,
+  "max_distance": 50,
+  "clearance": 0.5,
+  "obstacles": [
+    {
+      "id": "Sealed_wall",
+      "min": [
+        10,
+        0,
+        0
+      ],
+      "max": [
+        12,
+        16,
+        8
+      ]
+    }
+  ],
+  "preference": "shortest"
+}

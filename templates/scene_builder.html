@@ -1,0 +1,875 @@
+{% extends "base.html" %}
+
+
+{% block page_description %}
+
+<p class="page-description">
+    Design custom 3D environments and navigation constraints.
+</p>
+
+{% endblock %}
+
+
+{% block header_actions %}
+
+<button
+    type="button"
+    class="button button-secondary button-small"
+    id="import-scene-button"
+>
+    Import JSON
+</button>
+
+<button
+    type="button"
+    class="button button-secondary button-small"
+    id="export-scene-button"
+    disabled
+>
+    Export JSON
+</button>
+
+<input
+    type="file"
+    id="scene-import-input"
+    accept=".json,application/json"
+    hidden
+>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script
+    defer
+    src="{{ url_for('static', filename='js/visualizer.js') }}"
+></script>
+
+<script
+    defer
+    src="{{ url_for('static', filename='js/scene_builder.js') }}"
+></script>
+
+{% endblock %}
+
+
+<!-- Reusable three-dimensional coordinate inputs -->
+
+{% macro coordinate_fields(prefix, legend, values) %}
+
+<fieldset class="coordinate-fieldset">
+
+    <legend>{{ legend }}</legend>
+
+    <div class="vector-fields">
+
+        {% for axis in ["x", "y", "z"] %}
+
+        <div class="form-group coordinate-field">
+
+            <label for="{{ prefix }}-{{ axis }}">
+
+                {{ axis | upper }}
+
+            </label>
+
+            <input
+                type="number"
+                id="{{ prefix }}-{{ axis }}"
+                class="form-input"
+                step="any"
+                value="{{ values[loop.index0] }}"
+                required
+            >
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</fieldset>
+
+{% endmacro %}
+
+
+{% block content %}
+
+<div
+    class="builder-layout"
+    id="scene-builder"
+    data-max-obstacles="{{ max_scene_obstacles }}"
+>
+
+    <!-- ================================================
+         Environment configuration form
+    ================================================= -->
+
+    <div class="builder-controls">
+
+        <form id="scene-builder-form">
+
+            <!-- ========================================
+                 Environment identification
+            ========================================= -->
+
+            <section
+                class="panel"
+                aria-labelledby="scene-identity-heading"
+            >
+
+                <div class="panel-header">
+
+                    <h2
+                        class="panel-title"
+                        id="scene-identity-heading"
+                    >
+                        Environment Identity
+                    </h2>
+
+                </div>
+
+                <div class="panel-body">
+
+                    <div class="form-group">
+
+                        <label for="builder-scene-id">
+                            Scene identifier
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-input"
+                            id="builder-scene-id"
+                            value="custom_scene"
+                            placeholder="Example: warehouse_01"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ========================================
+                 Environment boundaries
+            ========================================= -->
+
+            <section
+                class="panel"
+                aria-labelledby="bounds-heading"
+            >
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h2
+                            class="panel-title"
+                            id="bounds-heading"
+                        >
+                            Environment Bounds
+                        </h2>
+
+                        <p class="panel-subtitle">
+                            All coordinates are measured in meters.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="panel-body">
+
+                    {{ coordinate_fields(
+                        "bounds-min",
+                        "Minimum boundary",
+                        [0, 0, 0]
+                    ) }}
+
+                    {{ coordinate_fields(
+                        "bounds-max",
+                        "Maximum boundary",
+                        [10, 10, 10]
+                    ) }}
+
+                </div>
+
+            </section>
+
+            <!-- ========================================
+                 Navigation endpoints
+            ========================================= -->
+
+            <section
+                class="panel"
+                aria-labelledby="endpoints-heading"
+            >
+
+                <div class="panel-header">
+
+                    <h2
+                        class="panel-title"
+                        id="endpoints-heading"
+                    >
+                        Start and Goal
+                    </h2>
+
+                </div>
+
+                <div class="panel-body">
+
+                    <div class="endpoint-group endpoint-start">
+
+                        <div class="endpoint-heading">
+
+                            <span class="legend-marker marker-start"></span>
+
+                            <strong>Start position</strong>
+
+                        </div>
+
+                        {{ coordinate_fields(
+                            "start",
+                            "Start coordinates",
+                            [1, 5, 2]
+                        ) }}
+
+                    </div>
+
+                    <div class="endpoint-group endpoint-goal">
+
+                        <div class="endpoint-heading">
+
+                            <span class="legend-marker marker-goal"></span>
+
+                            <strong>Goal position</strong>
+
+                        </div>
+
+                        {{ coordinate_fields(
+                            "goal",
+                            "Goal coordinates",
+                            [9, 5, 2]
+                        ) }}
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ========================================
+                 Navigation constraints
+            ========================================= -->
+
+            <section
+                class="panel"
+                aria-labelledby="builder-constraints-heading"
+            >
+
+                <div class="panel-header">
+
+                    <h2
+                        class="panel-title"
+                        id="builder-constraints-heading"
+                    >
+                        Navigation Constraints
+                    </h2>
+
+                </div>
+
+                <div class="panel-body">
+
+                    <div class="form-group">
+
+                        <label for="builder-max-altitude">
+                            Maximum altitude (m)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="builder-max-altitude"
+                            class="form-input"
+                            step="any"
+                            value="9"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="builder-max-distance">
+                            Maximum route distance (m)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="builder-max-distance"
+                            class="form-input"
+                            step="any"
+                            min="0"
+                            value="30"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="builder-clearance">
+                            Minimum obstacle clearance (m)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="builder-clearance"
+                            class="form-input"
+                            step="any"
+                            min="0"
+                            value="0.5"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="builder-preference">
+                            Route preference
+                        </label>
+
+                        <select
+                            id="builder-preference"
+                            class="form-select"
+                        >
+
+                            <option value="shortest" selected>
+                                Shortest distance
+                            </option>
+
+                            <option value="clearance">
+                                Maximum obstacle clearance
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ========================================
+                 Dynamic obstacle editor
+            ========================================= -->
+
+            <section
+                class="panel obstacle-panel"
+                aria-labelledby="obstacles-heading"
+            >
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h2
+                            class="panel-title"
+                            id="obstacles-heading"
+                        >
+                            Obstacles
+                        </h2>
+
+                        <span
+                            class="panel-subtitle"
+                            id="builder-obstacle-count"
+                        >
+                            0 / {{ max_scene_obstacles }} obstacles
+                        </span>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="button button-secondary button-small"
+                        id="add-obstacle-button"
+                    >
+                        + Add Obstacle
+                    </button>
+
+                </div>
+
+                <div class="panel-body">
+
+                    <div
+                        id="obstacle-editor-list"
+                        class="obstacle-editor-list"
+                    >
+
+                        <!-- Dynamic obstacle cards
+                             are inserted here. -->
+
+                    </div>
+
+                    <div
+                        class="empty-state compact-empty"
+                        id="obstacle-empty-state"
+                    >
+
+                        <h3>No obstacles</h3>
+
+                        <p>
+                            Add a rectangular obstacle to
+                            define a restricted region.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ========================================
+                 Form actions
+            ========================================= -->
+
+            <div class="builder-form-actions">
+
+                <button
+                    type="button"
+                    class="button button-secondary"
+                    id="clear-builder-button"
+                >
+                    Reset Form
+                </button>
+
+                <button
+                    type="submit"
+                    class="button button-primary"
+                    id="validate-scene-button"
+                >
+                    Validate Scene
+                </button>
+
+            </div>
+
+            <div
+                class="inline-error"
+                id="builder-error"
+                role="alert"
+                hidden
+            ></div>
+
+        </form>
+
+    </div>
+
+    <!-- ================================================
+         Environment preview and output
+    ================================================= -->
+
+    <div class="builder-main">
+
+        <!-- ============================================
+             Interactive 3D preview
+        ============================================= -->
+
+        <section
+            class="panel viewport-panel builder-preview-panel"
+            aria-labelledby="builder-preview-heading"
+        >
+
+            <div class="panel-header viewport-header">
+
+                <div>
+
+                    <h2
+                        class="panel-title"
+                        id="builder-preview-heading"
+                    >
+                        Environment Preview
+                    </h2>
+
+                    <span
+                        class="panel-subtitle"
+                        id="builder-preview-label"
+                    >
+                        Awaiting scene validation
+                    </span>
+
+                </div>
+
+                <div
+                    class="viewport-actions"
+                    role="group"
+                    aria-label="Scene preview controls"
+                >
+
+                    <button
+                        type="button"
+                        class="button button-small builder-view-mode active"
+                        data-view="isometric"
+                        aria-pressed="true"
+                    >
+                        3D View
+                    </button>
+
+                    <button
+                        type="button"
+                        class="button button-small builder-view-mode"
+                        data-view="top"
+                        aria-pressed="false"
+                    >
+                        Top View
+                    </button>
+
+                    <button
+                        type="button"
+                        class="icon-button"
+                        id="builder-zoom-in"
+                        aria-label="Zoom in"
+                        title="Zoom in"
+                    >
+                        +
+                    </button>
+
+                    <button
+                        type="button"
+                        class="icon-button"
+                        id="builder-zoom-out"
+                        aria-label="Zoom out"
+                        title="Zoom out"
+                    >
+                        &minus;
+                    </button>
+
+                    <button
+                        type="button"
+                        class="button button-secondary button-small"
+                        id="builder-reset-view"
+                    >
+                        Reset View
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="viewport-container">
+
+                <canvas
+                    id="builder-canvas"
+                    class="navigation-canvas"
+                    width="900"
+                    height="520"
+                    aria-label="Three-dimensional custom environment preview"
+                >
+
+                    Your browser does not support
+                    Canvas visualization.
+
+                </canvas>
+
+                <div
+                    class="viewport-empty"
+                    id="builder-preview-empty"
+                >
+
+                    <div
+                        class="viewport-empty-symbol"
+                        aria-hidden="true"
+                    ></div>
+
+                    <h3>Preview your environment</h3>
+
+                    <p>
+                        Validate the scene to inspect
+                        its boundaries, endpoints
+                        and obstacles.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="viewport-footer">
+
+                <div class="viewport-legend">
+
+                    <span class="legend-item">
+
+                        <span class="legend-marker marker-start"></span>
+
+                        Start
+
+                    </span>
+
+                    <span class="legend-item">
+
+                        <span class="legend-marker marker-goal"></span>
+
+                        Goal
+
+                    </span>
+
+                    <span class="legend-item">
+
+                        <span class="legend-marker marker-obstacle"></span>
+
+                        Obstacle
+
+                    </span>
+
+                </div>
+
+                <span class="viewport-hint">
+                    Drag to rotate · Scroll to zoom
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- ============================================
+             Scene validation result
+        ============================================= -->
+
+        <section
+            class="panel validation-panel"
+            aria-labelledby="scene-validation-heading"
+        >
+
+            <div class="panel-header">
+
+                <h2
+                    class="panel-title"
+                    id="scene-validation-heading"
+                >
+                    Scene Validation
+                </h2>
+
+                <span
+                    class="status-badge status-neutral"
+                    id="builder-validation-status"
+                    role="status"
+                >
+                    Not validated
+                </span>
+
+            </div>
+
+            <div class="panel-body">
+
+                <p
+                    class="validation-message"
+                    id="builder-validation-message"
+                    aria-live="polite"
+                >
+
+                    Configure the environment and
+                    validate it before starting
+                    a navigation session.
+
+                </p>
+
+                <div
+                    class="scene-validation-summary"
+                    id="builder-validation-summary"
+                    hidden
+                >
+
+                    <div class="detail-row">
+
+                        <span>Scene identifier</span>
+
+                        <strong id="validated-scene-id">
+                            —
+                        </strong>
+
+                    </div>
+
+                    <div class="detail-row">
+
+                        <span>Obstacle count</span>
+
+                        <strong id="validated-obstacle-count">
+                            —
+                        </strong>
+
+                    </div>
+
+                    <div class="detail-row">
+
+                        <span>Route preference</span>
+
+                        <strong id="validated-preference">
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <p class="help-text">
+
+                    Scene validation checks the input
+                    structure and constraint values.
+                    Route feasibility is determined
+                    when the navigation agent executes.
+
+                </p>
+
+                <button
+                    type="button"
+                    class="button button-primary button-full"
+                    id="use-scene-button"
+                    disabled
+                >
+
+                    Use Environment
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- ============================================
+             Canonical JSON representation
+        ============================================= -->
+
+        <section
+            class="panel json-panel"
+            aria-labelledby="scene-json-heading"
+        >
+
+            <div class="panel-header">
+
+                <h2
+                    class="panel-title"
+                    id="scene-json-heading"
+                >
+                    Scene JSON
+                </h2>
+
+                <button
+                    type="button"
+                    class="button button-secondary button-small"
+                    id="copy-scene-json-button"
+                    disabled
+                >
+                    Copy JSON
+                </button>
+
+            </div>
+
+            <div class="panel-body json-panel-body">
+
+                <pre
+                    class="json-output"
+                    id="scene-json-output"
+                    tabindex="0"
+                    aria-label="Validated scene JSON"
+                >Validate an environment to generate its JSON representation.</pre>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+<!-- ====================================================
+     Dynamic obstacle card template
+===================================================== -->
+
+<template id="obstacle-card-template">
+
+    <article class="obstacle-card">
+
+        <div class="obstacle-card-header">
+
+            <span class="obstacle-card-title">
+                Obstacle
+            </span>
+
+            <button
+                type="button"
+                class="button button-danger button-small remove-obstacle-button"
+            >
+                Remove
+            </button>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>
+
+                Obstacle identifier
+
+                <input
+                    type="text"
+                    class="form-input"
+                    data-obstacle-field="id"
+                    placeholder="Obstacle ID"
+                    required
+                >
+
+            </label>
+
+        </div>
+
+        {% for boundary in ["min", "max"] %}
+
+        <fieldset class="coordinate-fieldset">
+
+            <legend>
+
+                {% if boundary == "min" %}
+
+                    Minimum coordinates
+
+                {% else %}
+
+                    Maximum coordinates
+
+                {% endif %}
+
+            </legend>
+
+            <div class="vector-fields">
+
+                {% for axis in ["x", "y", "z"] %}
+
+                <label class="form-group coordinate-field">
+
+                    {{ axis | upper }}
+
+                    <input
+                        type="number"
+                        class="form-input"
+                        data-obstacle-field="{{ boundary }}-{{ axis }}"
+                        step="any"
+                        required
+                    >
+
+                </label>
+
+                {% endfor %}
+
+            </div>
+
+        </fieldset>
+
+        {% endfor %}
+
+    </article>
+
+</template>
+
+{% endblock %}

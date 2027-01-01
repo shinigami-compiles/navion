@@ -1,0 +1,867 @@
+
+/* =========================================================
+   NAVION DEMO LAB
+   ========================================================= */
+
+.demo-page {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    min-width: 0;
+    width: 100%;
+    padding-bottom: 24px;
+}
+
+.demo-page *,
+.demo-page *::before,
+.demo-page *::after {
+    box-sizing: border-box;
+}
+
+.demo-page section[id] {
+    scroll-margin-top: 120px;
+}
+
+
+/* =========================================================
+   INTRODUCTION
+   ========================================================= */
+
+.demo-introduction {
+    position: relative;
+    overflow: hidden;
+    padding: 44px 40px;
+    border: 1px solid #3b2d4c;
+    border-radius: 18px;
+
+    background:
+        radial-gradient(
+            ellipse at top right,
+            rgba(124, 58, 237, 0.17),
+            transparent 65%
+        ),
+        linear-gradient(
+            135deg,
+            #1c152a,
+            #100d17 80%
+        );
+}
+
+.demo-introduction-content {
+    position: relative;
+    max-width: 850px;
+}
+
+.demo-main-heading {
+    margin: 0 0 18px;
+    color: #f3edf9;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 750;
+    letter-spacing: -0.045em;
+    line-height: 1.18;
+}
+
+.demo-introduction-description {
+    max-width: 780px;
+    margin: 0;
+    color: #b7accb;
+    font-size: 0.975rem;
+    line-height: 1.95;
+}
+
+.demo-introduction-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+
+/* =========================================================
+   DEMONSTRATION VIDEO
+   ========================================================= */
+
+.demo-video-panel {
+    overflow: hidden;
+}
+
+.demo-video-body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px;
+}
+
+.demo-video-player {
+    display: block;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    border: 1px solid #382d49;
+    border-radius: 12px;
+    background: #08070c;
+}
+
+.demo-video-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    width: 100%;
+    max-width: 1100px;
+    min-height: 280px;
+    aspect-ratio: 16 / 9;
+
+    margin: 0 auto;
+    padding: 30px;
+
+    border: 1px dashed #57416f;
+    border-radius: 12px;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(124, 58, 237, 0.10),
+            transparent 65%
+        ),
+        #0c0912;
+
+    text-align: center;
+}
+
+.demo-play-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 76px;
+    height: 76px;
+    padding-left: 5px;
+
+    border: 1px solid rgba(167, 139, 250, 0.35);
+    border-radius: 50%;
+
+    background: rgba(139, 92, 246, 0.10);
+    color: #c4b5fd;
+
+    font-size: 1.65rem;
+
+    box-shadow:
+        0 0 35px rgba(124, 58, 237, 0.12);
+}
+
+.demo-video-placeholder h3 {
+    margin: 0;
+    color: #e9def8;
+    font-size: 1.15rem;
+    font-weight: 650;
+}
+
+.demo-video-placeholder p {
+    max-width: 480px;
+    margin: 0;
+    color: #9b8eaf;
+    font-size: 0.875rem;
+    line-height: 1.8;
+}
+
+.demo-video-topics {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+}
+
+.demo-video-topics span {
+    padding: 7px 12px;
+    border: 1px solid rgba(167, 139, 250, 0.14);
+    border-radius: 20px;
+    background: rgba(139, 92, 246, 0.055);
+    color: #b7a7d4;
+    font-size: 0.75rem;
+}
+
+
+/* =========================================================
+   SHARED SECTION HEADINGS
+   ========================================================= */
+
+.demo-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.demo-section-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.demo-section-heading h2 {
+    margin: 0;
+    color: #eee8f6;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+.demo-section-heading p {
+    margin: 0;
+    color: #a89bbd;
+    font-size: 0.875rem;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   STEP-BY-STEP WORKFLOW CARDS
+   ========================================================= */
+
+.demo-workflow-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.demo-workflow-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+
+    min-width: 0;
+    padding: 24px;
+
+    border: 1px solid #382e46;
+    border-radius: 13px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(139, 92, 246, 0.065),
+            transparent 80%
+        ),
+        #15111e;
+
+    transition:
+        border-color 180ms ease,
+        transform 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.demo-workflow-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(167, 139, 250, 0.5);
+
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.demo-step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 45px;
+    height: 45px;
+
+    border: 1px solid rgba(167, 139, 250, 0.23);
+    border-radius: 10px;
+
+    background: rgba(139, 92, 246, 0.10);
+
+    color: #c4b5fd;
+    font-size: 1rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.demo-workflow-card h3 {
+    margin: 0;
+    color: #ece4f6;
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.5;
+}
+
+.demo-workflow-card p {
+    flex: 1;
+    margin: 0;
+    color: #ac9fbe;
+    font-size: 0.825rem;
+    line-height: 1.85;
+}
+
+.demo-text-link {
+    display: inline-block;
+    margin-top: auto;
+    color: #bba4ff;
+    font-size: 0.8125rem;
+    font-weight: 550;
+    line-height: 1.6;
+    text-decoration: none;
+
+    transition: color 150ms ease;
+}
+
+.demo-text-link:hover {
+    color: #e0d3ff;
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   SAMPLE ENVIRONMENTS
+   ========================================================= */
+
+.demo-samples-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.demo-sample-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    min-width: 0;
+    padding: 25px;
+
+    border: 1px solid #3b3049;
+    border-radius: 15px;
+
+    background:
+        linear-gradient(
+            150deg,
+            rgba(139, 92, 246, 0.045),
+            transparent 60%
+        ),
+        #14101c;
+
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.demo-sample-card:hover {
+    border-color: rgba(167, 139, 250, 0.42);
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+
+/* Sample card header */
+
+.demo-sample-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.demo-sample-category {
+    color: #ac91e9;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+}
+
+.demo-difficulty {
+    display: inline-block;
+    padding: 5px 11px;
+
+    border: 1px solid #4c3a62;
+    border-radius: 20px;
+
+    background: rgba(139, 92, 246, 0.08);
+    color: #c4b5fd;
+
+    font-size: 0.6875rem;
+    font-weight: 550;
+}
+
+
+/* Difficulty variants */
+
+.demo-difficulty[data-difficulty="beginner"] {
+    color: #6ce0b2;
+    border-color: rgba(52, 211, 153, 0.24);
+    background: rgba(52, 211, 153, 0.07);
+}
+
+.demo-difficulty[data-difficulty="intermediate"] {
+    color: #f2c675;
+    border-color: rgba(251, 191, 36, 0.24);
+    background: rgba(251, 191, 36, 0.07);
+}
+
+.demo-difficulty[data-difficulty="advanced"] {
+    color: #c4b5fd;
+    border-color: rgba(167, 139, 250, 0.30);
+    background: rgba(139, 92, 246, 0.10);
+}
+
+
+/* Sample title and description */
+
+.demo-sample-description {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.demo-sample-description h3 {
+    margin: 0;
+    color: #f0eaf8;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.demo-sample-description p {
+    margin: 0;
+    color: #a99abc;
+    font-size: 0.85rem;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   SAMPLE METRIC CARDS
+   ========================================================= */
+
+.demo-sample-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.demo-sample-metrics > div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    min-width: 0;
+    padding: 15px;
+
+    border: 1px solid #382b48;
+    border-radius: 9px;
+
+    background: rgba(139, 92, 246, 0.045);
+}
+
+.demo-sample-metrics > div > span {
+    color: #ad9fc1;
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+.demo-sample-metrics strong {
+    color: #ede5f8;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.demo-sample-metrics .demo-expected-status {
+    font-size: 1rem;
+}
+
+.demo-sample-metrics
+.demo-expected-status[data-outcome="feasible"] {
+    color: #34d399;
+}
+
+.demo-sample-metrics
+.demo-expected-status[data-outcome="infeasible"] {
+    color: #f87171;
+}
+
+
+/* =========================================================
+   SUGGESTED INSTRUCTIONS
+   ========================================================= */
+
+.demo-sample-instruction {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.demo-field-label {
+    color: #cbb9e5;
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.demo-page .demo-instruction-text {
+    display: block;
+    width: 100%;
+    min-height: 112px;
+    margin: 0;
+    padding: 14px;
+
+    resize: vertical;
+
+    border: 1px solid #453453;
+    border-radius: 9px;
+
+    background: #0e0b15;
+    color: #ded3ec;
+
+    font-family: inherit;
+    font-size: 0.8125rem;
+    line-height: 1.75;
+
+    cursor: text;
+}
+
+.demo-page .demo-instruction-text:focus {
+    border-color: #a78bfa;
+    outline: none;
+
+    box-shadow:
+        0 0 0 3px rgba(139, 92, 246, 0.10);
+}
+
+.demo-page .demo-instruction-text::selection {
+    background: rgba(139, 92, 246, 0.40);
+    color: #ffffff;
+}
+
+
+/* Copy instruction control
+   JavaScript integration will be added later. */
+
+.demo-copy-button {
+    align-self: flex-end;
+    font-size: 0.75rem;
+}
+
+.demo-copy-button[data-copied="true"] {
+    color: #34d399;
+    border-color: rgba(52, 211, 153, 0.30);
+}
+
+
+/* =========================================================
+   EXPECTED BEHAVIOR
+   ========================================================= */
+
+.demo-sample-outcome {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    padding: 15px 16px;
+
+    border: 1px solid rgba(167, 139, 250, 0.12);
+    border-left: 3px solid #8b5cf6;
+    border-radius: 8px;
+
+    background: rgba(139, 92, 246, 0.035);
+}
+
+.demo-sample-outcome h4 {
+    margin: 0;
+    color: #cbb6f5;
+    font-size: 0.8125rem;
+    font-weight: 650;
+}
+
+.demo-sample-outcome p {
+    margin: 0;
+    color: #b8aacd;
+    font-size: 0.8125rem;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   SAMPLE ACTIONS
+   ========================================================= */
+
+.demo-sample-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 10px;
+    margin-top: auto;
+}
+
+.demo-sample-actions .button {
+    flex: 1 1 140px;
+    justify-content: center;
+    text-align: center;
+}
+
+.demo-sample-unavailable {
+    flex: 1 1 140px;
+    padding: 12px;
+
+    border: 1px solid #3a3048;
+    border-radius: 8px;
+
+    color: #9c8eaf;
+    font-size: 0.8125rem;
+    text-align: center;
+}
+
+.demo-empty-state {
+    grid-column: 1 / -1;
+
+    padding: 40px 20px;
+
+    border: 1px dashed #49385f;
+    border-radius: 12px;
+
+    color: #a99bbe;
+    font-size: 0.875rem;
+    line-height: 1.8;
+    text-align: center;
+}
+
+
+/* =========================================================
+   TECHNICAL EVALUATION SECTION
+   ========================================================= */
+
+.demo-evaluation-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+
+    padding: 24px;
+}
+
+.demo-evaluation-item {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    min-width: 0;
+    padding: 20px;
+
+    border: 1px solid #382e47;
+    border-radius: 10px;
+
+    background: #110e18;
+}
+
+.demo-evaluation-item h3 {
+    margin: 0;
+    color: #cfb9f2;
+    font-size: 0.875rem;
+    font-weight: 650;
+    line-height: 1.5;
+}
+
+.demo-evaluation-item p {
+    margin: 0;
+    color: #a99abc;
+    font-size: 0.8125rem;
+    line-height: 1.85;
+}
+
+
+/* =========================================================
+   FINAL CALL TO ACTION
+   ========================================================= */
+
+.demo-launch-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 24px;
+    padding: 30px;
+
+    border: 1px solid rgba(167, 139, 250, 0.28);
+    border-radius: 14px;
+
+    background:
+        radial-gradient(
+            ellipse at right center,
+            rgba(124, 58, 237, 0.15),
+            transparent 70%
+        ),
+        #191224;
+}
+
+.demo-launch-panel h2 {
+    margin: 0 0 10px;
+    color: #f0e8f9;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.demo-launch-panel p {
+    margin: 0;
+    color: #b4a4c9;
+    font-size: 0.875rem;
+    line-height: 1.8;
+}
+
+.demo-launch-actions {
+    display: flex;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+    gap: 12px;
+}
+
+
+/* =========================================================
+   KEYBOARD ACCESSIBILITY
+   ========================================================= */
+
+.demo-page a:focus-visible,
+.demo-page button:focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 4px;
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 1200px) {
+
+    .demo-workflow-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .demo-evaluation-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .demo-launch-panel {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .demo-introduction {
+        padding: 32px 26px;
+    }
+
+    .demo-samples-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .demo-sample-card {
+        padding: 22px;
+    }
+
+}
+
+@media (max-width: 640px) {
+
+    .demo-page {
+        gap: 24px;
+    }
+
+    .demo-introduction {
+        padding: 26px 20px;
+    }
+
+    .demo-main-heading {
+        font-size: 2rem;
+    }
+
+    .demo-workflow-grid,
+    .demo-evaluation-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .demo-video-body,
+    .demo-evaluation-grid {
+        padding: 15px;
+    }
+
+    .demo-video-placeholder {
+        min-height: 240px;
+        padding: 20px;
+    }
+
+    .demo-play-icon {
+        width: 60px;
+        height: 60px;
+    }
+
+    .demo-workflow-card,
+    .demo-sample-card {
+        padding: 18px;
+    }
+
+    .demo-sample-metrics > div {
+        padding: 13px;
+    }
+
+    .demo-section-heading h2 {
+        font-size: 1.3rem;
+    }
+
+    .demo-launch-panel {
+        padding: 22px;
+    }
+
+    .demo-launch-actions,
+    .demo-introduction-actions {
+        width: 100%;
+    }
+
+    .demo-launch-actions .button,
+    .demo-introduction-actions .button {
+        flex: 1 1 140px;
+        justify-content: center;
+        text-align: center;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .demo-sample-metrics {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION PREFERENCE
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .demo-page *,
+    .demo-page *::before,
+    .demo-page *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .demo-workflow-card:hover {
+        transform: none;
+    }
+
+}

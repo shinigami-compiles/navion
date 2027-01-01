@@ -1,0 +1,25 @@
+{
+    "id": "warehouse_demo",
+    "bounds": {
+        "min": [0, 0, 0],
+        "max": [20, 15, 10]
+    },
+    "start": [2, 7.5, 2],
+    "goal": [18, 7.5, 2],
+    "max_altitude": 6,
+    "max_distance": 40,
+    "clearance": 0.5,
+    "obstacles": [
+        {
+            "id": "Rack_01",
+            "min": [6, 4, 0],
+            "max": [9, 11, 5]
+        },
+        {
+            "id": "Rack_02",
+            "min": [12, 7, 0],
+            "max": [15, 13, 7]
+        }
+    ],
+    "preference": "shortest"
+}

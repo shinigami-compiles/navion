@@ -1,0 +1,679 @@
+
+{% extends "base.html" %}
+
+
+{% block extra_styles %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/home.css') }}"
+>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="home-page">
+
+
+    <!-- ================================================
+         Hero section
+    ================================================= -->
+
+    <section
+        class="home-hero"
+        aria-labelledby="home-title"
+    >
+
+        <div class="home-hero-content">
+
+
+            <h1
+                class="home-hero-title gradient-text"
+                id="home-title"
+            >
+                NAVION
+            </h1>
+
+            <h2 class="home-hero-headline">
+
+                Intelligence in Every Direction.
+
+            </h2>
+
+            <p class="home-hero-description">
+
+                An agentic AI system that transforms natural language objectives into intelligent, constraint-aware and validated 3D navigation routes.
+
+            </p>
+
+            <div class="home-hero-actions">
+
+                <a
+                    class="button button-primary home-primary-action"
+                    href="{{ url_for('workspace') }}"
+                >
+
+                    Launch Workspace
+
+                    <span aria-hidden="true">
+                        &rarr;
+                    </span>
+
+                </a>
+
+                <a
+                    class="button button-secondary home-secondary-action"
+                    href="{{ url_for('demo') }}"
+                >
+                    <span aria-hidden="true">
+                        &#9654;
+                    </span>
+
+                    Explore Demo Lab
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- ============================================
+             Hero route visualization
+
+             Illustrative scene only.
+             Not a recorded agent execution.
+        ============================================= -->
+
+        <figure class="home-hero-visual">
+
+            <div
+                class="home-visual-glow"
+                aria-hidden="true"
+            ></div>
+
+            <div class="home-visual-frame navion-hero-frame">
+
+                <img
+                    class="navion-hero-image"
+                    src="{{ url_for('static', filename='images/navion_hero.png') }}"
+                    alt="Illustration of NAVION intelligent 3D navigation and route optimization"
+                    loading="eager"
+                    fetchpriority="high"
+                    draggable="false"
+                >
+
+            </div>
+
+        </figure>
+
+    </section>
+
+
+    <!-- ================================================
+         Platform capabilities
+    ================================================= -->
+
+    <section
+        class="home-section home-capabilities"
+        aria-labelledby="home-capabilities-title"
+    >
+
+        <div class="home-section-heading">
+
+            <h2 id="home-capabilities-title">
+                Explore the platform
+            </h2>
+
+            <p>
+
+                Build environments, instruct the agent and
+                understand its planning decisions.
+
+            </p>
+
+        </div>
+
+
+        <div class="home-bento-grid">
+
+
+            <!-- Primary workspace card -->
+
+            <a
+                class="home-feature-card home-card-workspace"
+                href="{{ url_for('workspace') }}"
+            >
+
+                <div class="home-feature-icon">
+
+                    <span
+                        class="nav-icon nav-icon-workspace"
+                        aria-hidden="true"
+                    ></span>
+
+                </div>
+
+                <div class="home-feature-content">
+
+                    <h3>Navigation Workspace</h3>
+
+                    <p>
+
+                        Describe navigation objectives in natural
+                        language, apply constraints and discover
+                        feasible routes through interactive
+                        3D environments.
+
+                    </p>
+
+                    <span class="home-feature-link">
+
+                        Open workspace
+
+                        <span aria-hidden="true">
+                            &rarr;
+                        </span>
+
+                    </span>
+
+                </div>
+
+                <div
+                    class="home-card-art home-art-routing"
+                    aria-hidden="true"
+                ></div>
+
+            </a>
+
+
+            <!-- Scene builder card -->
+
+            <a
+                class="home-feature-card home-card-scene"
+                href="{{ url_for('scene_builder') }}"
+            >
+
+                <div class="home-feature-icon">
+
+                    <span
+                        class="nav-icon nav-icon-scene"
+                        aria-hidden="true"
+                    ></span>
+
+                </div>
+
+                <div class="home-feature-content">
+
+                    <h3>Scene Builder</h3>
+
+                    <p>
+
+                        Define custom environments, obstacles,
+                        start and goal coordinates, and spatial
+                        restrictions.
+
+                    </p>
+
+                    <span class="home-feature-link">
+
+                        Build an environment
+
+                        <span aria-hidden="true">
+                            &rarr;
+                        </span>
+
+                    </span>
+
+                </div>
+
+                <div
+                    class="home-card-art home-art-scene"
+                    aria-hidden="true"
+                ></div>
+
+            </a>
+
+
+            <!-- Route analysis card -->
+
+            <a
+                class="home-feature-card home-card-analysis"
+                href="{{ url_for('analysis') }}"
+            >
+
+                <div class="home-feature-icon">
+
+                    <span
+                        class="nav-icon nav-icon-analysis"
+                        aria-hidden="true"
+                    ></span>
+
+                </div>
+
+                <div class="home-feature-content">
+
+                    <h3>Route Analysis</h3>
+
+                    <p>
+
+                        Compare route distances, obstacle
+                        clearance, altitude profiles and
+                        constraint compliance.
+
+                    </p>
+
+                    <span class="home-feature-link">
+
+                        Analyse routes
+
+                        <span aria-hidden="true">
+                            &rarr;
+                        </span>
+
+                    </span>
+
+                </div>
+
+                <div
+                    class="home-card-art home-art-analysis"
+                    aria-hidden="true"
+                ></div>
+
+            </a>
+
+
+            <!-- Execution inspector card -->
+
+            <a
+                class="home-feature-card home-card-execution"
+                href="{{ url_for('execution') }}"
+            >
+
+                <div class="home-feature-icon">
+
+                    <span
+                        class="nav-icon nav-icon-execution"
+                        aria-hidden="true"
+                    ></span>
+
+                </div>
+
+                <div class="home-feature-content">
+
+                    <h3>Execution Inspector</h3>
+
+                    <p>
+
+                        Examine agent execution events,
+                        planning attempts, tool activity
+                        and route validation evidence.
+
+                    </p>
+
+                    <span class="home-feature-link">
+
+                        Inspect executions
+
+                        <span aria-hidden="true">
+                            &rarr;
+                        </span>
+
+                    </span>
+
+                </div>
+
+                <div
+                    class="home-card-art home-art-execution"
+                    aria-hidden="true"
+                ></div>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================================
+         Technical approach
+    ================================================= -->
+
+    <section
+        class="home-section home-approach"
+        aria-labelledby="home-approach-title"
+    >
+
+        <div class="home-section-heading">
+
+            <h2 id="home-approach-title">
+
+                Intelligence meets deterministic planning
+
+            </h2>
+
+            <p>
+
+                Natural language flexibility combined with
+                computational verification.
+
+            </p>
+
+        </div>
+
+        <div class="home-approach-grid">
+
+            <!-- Language understanding -->
+
+            <article class="home-approach-card home-tech-language">
+
+                <div class="home-stage-icon" aria-hidden="true">
+                    <span class="home-symbol home-symbol-language"></span>
+                </div>
+
+                <div class="home-tech-art" aria-hidden="true"></div>
+
+                <h3>Language understanding</h3>
+
+                <p>
+                    An LLM-assisted agent interprets navigation
+                    instructions and determines the requested
+                    constraints and route preferences.
+                </p>
+
+            </article>
+
+
+            <!-- Spatial route planning -->
+
+            <article class="home-approach-card home-tech-planning">
+
+                <div class="home-stage-icon" aria-hidden="true">
+                    <span class="home-symbol home-symbol-route"></span>
+                </div>
+
+                <div class="home-tech-art" aria-hidden="true"></div>
+
+                <h3>Spatial route planning</h3>
+
+                <p>
+                    Geometric planning tools generate
+                    candidate paths through bounded
+                    three-dimensional environments.
+                </p>
+
+            </article>
+
+
+            <!-- Deterministic validation -->
+
+            <article class="home-approach-card home-tech-validation">
+
+                <div class="home-stage-icon" aria-hidden="true">
+                    <span class="home-symbol home-symbol-validate"></span>
+                </div>
+
+                <div class="home-tech-art" aria-hidden="true"></div>
+
+                <h3>Deterministic validation</h3>
+
+                <p>
+                    Computational checks evaluate obstacle
+                    clearance, environment boundaries,
+                    permitted altitude and travel distance.
+                </p>
+
+            </article>
+
+
+            <!-- Explainable recommendations -->
+
+            <article class="home-approach-card home-tech-explanation">
+
+                <div class="home-stage-icon" aria-hidden="true">
+                    <span class="nav-icon nav-icon-analysis"></span>
+                </div>
+
+                <div
+                    class="home-tech-art home-art-analysis"
+                    aria-hidden="true"
+                ></div>
+
+                <h3>Explainable recommendations</h3>
+
+                <p>
+                    Valid routes are compared according
+                    to the requested preference, with
+                    measurable results and execution records.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================================
+         Agent workflow
+    ================================================= -->
+
+    <section
+        class="home-section home-workflow"
+        aria-labelledby="home-workflow-title"
+    >
+
+        <div class="home-section-heading">
+
+            <h2 id="home-workflow-title">
+                How NAVION works
+            </h2>
+
+        </div>
+
+        <ol class="home-workflow-grid">
+
+            <!-- Stage 01: Environment definition -->
+
+            <li class="home-workflow-step home-step-define">
+
+                <span
+                    class="home-pipeline-signal"
+                    aria-hidden="true"
+                ></span>
+
+                <div class="home-stage-icon" aria-hidden="true">
+                    <span class="nav-icon nav-icon-scene"></span>
+                </div>
+
+                <span class="home-step-index">
+                    01
+                </span>
+
+                <h3>Define</h3>
+
+                <p>
+                    Load or create an environment with
+                    its obstacles and navigation endpoints.
+                </p>
+
+            </li>
+
+
+            <!-- Stage 02: Natural language instructions -->
+
+            <li class="home-workflow-step home-step-instruct">
+
+                <span
+                    class="home-pipeline-signal"
+                    aria-hidden="true"
+                ></span>
+
+                <div class="home-stage-icon" aria-hidden="true">
+                    <span class="home-symbol home-symbol-language"></span>
+                </div>
+
+                <span class="home-step-index">
+                    02
+                </span>
+
+                <h3>Instruct</h3>
+
+                <p>
+                    Specify the navigation objective
+                    and constraints using natural language.
+                </p>
+
+            </li>
+
+
+            <!-- Stage 03: Candidate route planning -->
+
+            <li class="home-workflow-step home-step-plan">
+
+                <span
+                    class="home-pipeline-signal"
+                    aria-hidden="true"
+                ></span>
+
+                <div class="home-stage-icon" aria-hidden="true">
+                    <span class="home-symbol home-symbol-route"></span>
+                </div>
+
+                <span class="home-step-index">
+                    03
+                </span>
+
+                <h3>Plan</h3>
+
+                <p>
+                    Generate and evaluate candidate
+                    routes through the environment.
+                </p>
+
+            </li>
+
+
+            <!-- Stage 04: Deterministic validation -->
+
+            <li class="home-workflow-step home-step-validate">
+
+                <span
+                    class="home-pipeline-signal"
+                    aria-hidden="true"
+                ></span>
+
+                <div class="home-stage-icon" aria-hidden="true">
+                    <span class="home-symbol home-symbol-validate"></span>
+                </div>
+
+                <span class="home-step-index">
+                    04
+                </span>
+
+                <h3>Validate</h3>
+
+                <p>
+                    Check feasibility and recommend a
+                    route based on the requested preference.
+                </p>
+
+            </li>
+
+
+            <!-- Stage 05: Route and execution analysis -->
+
+            <li class="home-workflow-step home-step-analyse">
+
+                <div class="home-stage-icon" aria-hidden="true">
+                    <span class="nav-icon nav-icon-analysis"></span>
+                </div>
+
+                <span class="home-step-index">
+                    05
+                </span>
+
+                <h3>Analyse</h3>
+
+                <p>
+                    Inspect waypoints, route metrics
+                    and execution evidence.
+                </p>
+
+            </li>
+
+        </ol>
+
+    </section>
+
+
+    <!-- ================================================
+         Application entry point
+    ================================================= -->
+
+    <section class="home-cta">
+
+        <div class="home-cta-content">
+
+            <h2>
+
+                Start planning your next route.
+
+            </h2>
+
+            <p>
+
+                Explore an existing environment or build
+                a custom navigation scenario.
+
+            </p>
+
+        </div>
+
+        <a
+            class="button button-primary"
+            href="{{ url_for('workspace') }}"
+        >
+
+            Open Navigation Workspace
+
+            <span aria-hidden="true">
+                &rarr;
+            </span>
+
+        </a>
+
+    </section>
+
+
+    <!-- ================================================
+         Home page footer
+    ================================================= -->
+
+    <footer class="home-footer">
+
+        <div class="home-footer-brand">
+
+            <strong>{{ app_name }}</strong>
+
+            <span>
+
+                LLM-assisted 3D Navigation System
+
+            </span>
+
+        </div>
+
+        <span class="home-footer-version">
+
+            Local application &middot; v{{ app_version }}
+
+        </span>
+
+    </footer>
+
+
+</div>
+
+{% endblock %}

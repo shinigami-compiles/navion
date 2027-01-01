@@ -1,0 +1,66 @@
+
+{
+  "id": "staggered_warehouse_10_racks",
+  "bounds": {
+    "min": [0, 0, 0],
+    "max": [60, 26, 9]
+  },
+  "start": [2, 13, 2],
+  "goal": [58, 13, 2],
+  "max_altitude": 4,
+  "max_distance": 85,
+  "clearance": 0.8,
+  "obstacles": [
+    {
+      "id": "L1_outer",
+      "min": [6, 19.5, 0],
+      "max": [12, 22.5, 6]
+    },
+    {
+      "id": "L1_inner",
+      "min": [6, 14.5, 0],
+      "max": [12, 17, 5.5]
+    },
+    {
+      "id": "R1_outer",
+      "min": [16, 2.5, 0],
+      "max": [22, 5, 6.5]
+    },
+    {
+      "id": "R1_middle",
+      "min": [16, 7, 0],
+      "max": [22, 9.5, 5.5]
+    },
+    {
+      "id": "R1_inner",
+      "min": [16, 11, 0],
+      "max": [22, 12.5, 6]
+    },
+    {
+      "id": "L2_outer",
+      "min": [26, 20, 0],
+      "max": [32, 23, 6]
+    },
+    {
+      "id": "L2_inner",
+      "min": [26, 13.5, 0],
+      "max": [32, 16.5, 5]
+    },
+    {
+      "id": "Center_rack",
+      "min": [37, 10, 0],
+      "max": [42, 16, 6.5]
+    },
+    {
+      "id": "R2_outer",
+      "min": [46, 3, 0],
+      "max": [52, 6, 6]
+    },
+    {
+      "id": "R2_inner",
+      "min": [46, 9.5, 0],
+      "max": [52, 12.5, 5.5]
+    }
+  ],
+  "preference": "shortest"
+}

@@ -1,0 +1,724 @@
+{% extends "base.html" %}
+
+
+{% block extra_styles %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/demo.css') }}"
+>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script
+    defer
+    src="{{ url_for('static', filename='js/demo.js') }}"
+></script>
+
+{% endblock %}
+
+
+
+{% block page_description %}
+
+<p class="page-description">
+    Learn, explore and independently evaluate NAVION.
+</p>
+
+{% endblock %}
+
+
+{% block header_actions %}
+
+<a
+    class="button button-primary button-small"
+    href="{{ url_for('workspace') }}"
+>
+    Launch Workspace
+</a>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="demo-page" id="demo-lab">
+
+
+    <!-- ================================================
+         Introduction
+    ================================================= -->
+
+    <section
+        class="demo-introduction"
+        aria-labelledby="demo-heading"
+    >
+
+        <div class="demo-introduction-content">
+
+            <h2
+                class="demo-main-heading"
+                id="demo-heading"
+            >
+                Experience NAVION
+            </h2>
+
+            <p class="demo-introduction-description">
+
+                Explore how natural language objectives
+                are transformed into constraint-aware,
+                independently validated 3D navigation routes.
+
+                Follow the demonstration or test the agent
+                using the sample environments provided below.
+
+            </p>
+
+            <div class="demo-introduction-actions">
+
+                <a
+                    class="button button-primary"
+                    href="#demo-video-section"
+                >
+                    Watch Demonstration
+                </a>
+
+                <a
+                    class="button button-secondary"
+                    href="#demo-samples"
+                >
+                    Explore Test Scenarios
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================================
+         Demonstration video
+    ================================================= -->
+
+    <section
+        class="panel demo-video-panel"
+        id="demo-video-section"
+        aria-labelledby="demo-video-heading"
+    >
+
+        <div class="panel-header">
+
+            <div>
+
+                <h2
+                    class="panel-title"
+                    id="demo-video-heading"
+                >
+                    NAVION in Action
+                </h2>
+
+                <p class="panel-subtitle">
+
+                    A complete walkthrough of the navigation
+                    workflow, from environment creation
+                    to validated route analysis.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="demo-video-body">
+
+            {% if demo_video_available %}
+
+                <video
+                    class="demo-video-player"
+                    controls
+                    playsinline
+                    preload="metadata"
+                    poster="{{ url_for(
+                        'static',
+                        filename='demo/navion-demo-thumbnail.png'
+                    ) }}"
+                    aria-label="NAVION application demonstration"
+                >
+
+                    <source
+                        src="{{ url_for(
+                            'static',
+                            filename='demo/navion-demo.mp4'
+                        ) }}"
+                        type="video/mp4"
+                    >
+
+                    Your browser does not support
+                    embedded video playback.
+
+                </video>
+
+            {% else %}
+
+                <div class="demo-video-placeholder">
+
+                    <div
+                        class="demo-play-icon"
+                        aria-hidden="true"
+                    >
+                        &#9654;
+                    </div>
+
+                    <h3>Application Demonstration</h3>
+
+                    <p>
+
+                        The demonstration video has not
+                        been added to this installation.
+
+                        You can still follow the interactive
+                        workflow and sample scenarios below.
+
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+
+            <div class="demo-video-topics">
+
+                <span>Environment setup</span>
+
+                <span>Natural language instructions</span>
+
+                <span>Route planning</span>
+
+                <span>Constraint validation</span>
+
+                <span>Execution analysis</span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================================
+         Step-by-step user workflow
+    ================================================= -->
+
+    <section
+        class="demo-section"
+        aria-labelledby="demo-workflow-heading"
+    >
+
+        <div class="demo-section-heading">
+
+            <h2 id="demo-workflow-heading">
+                How to Use NAVION
+            </h2>
+
+            <p>
+
+                Follow these four steps to complete
+                your first navigation task.
+
+            </p>
+
+        </div>
+
+
+        <div class="demo-workflow-grid">
+
+
+            <!-- Step 1 -->
+
+            <article class="demo-workflow-card">
+
+                <span class="demo-step-number">
+                    01
+                </span>
+
+                <h3>Import an Environment</h3>
+
+                <p>
+
+                    Download one of the sample JSON
+                    environments or prepare your own
+                    3D scene configuration.
+
+                    Open the Scene Builder and select
+                    Import JSON.
+
+                </p>
+
+                <a
+                    class="demo-text-link"
+                    href="#demo-samples"
+                >
+                    Browse sample environments &rarr;
+                </a>
+
+            </article>
+
+
+            <!-- Step 2 -->
+
+            <article class="demo-workflow-card">
+
+                <span class="demo-step-number">
+                    02
+                </span>
+
+                <h3>Validate the Scene</h3>
+
+                <p>
+
+                    Review the environment boundaries,
+                    obstacle coordinates, start and goal
+                    positions, and navigation constraints.
+
+                    Select Validate Scene, followed by
+                    Use Environment after validation succeeds.
+
+                </p>
+
+                <a
+                    class="demo-text-link"
+                    href="{{ url_for('scene_builder') }}"
+                >
+                    Open Scene Builder &rarr;
+                </a>
+
+            </article>
+
+
+            <!-- Step 3 -->
+
+            <article class="demo-workflow-card">
+
+                <span class="demo-step-number">
+                    03
+                </span>
+
+                <h3>Give an Instruction</h3>
+
+                <p>
+
+                    Describe your navigation objective
+                    in natural language.
+
+                    Request the shortest route, maximum
+                    obstacle clearance, or changes to
+                    the existing navigation constraints.
+
+                </p>
+
+                <a
+                    class="demo-text-link"
+                    href="{{ url_for('workspace') }}"
+                >
+                    Open Workspace &rarr;
+                </a>
+
+            </article>
+
+
+            <!-- Step 4 -->
+
+            <article class="demo-workflow-card">
+
+                <span class="demo-step-number">
+                    04
+                </span>
+
+                <h3>Run and Inspect</h3>
+
+                <p>
+
+                    Run the agent and examine the
+                    generated routes, recommendation
+                    reasoning, constraint compliance,
+                    and recorded validation evidence.
+
+                </p>
+
+                <a
+                    class="demo-text-link"
+                    href="{{ url_for('analysis') }}"
+                >
+                    Open Route Analysis &rarr;
+                </a>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================================
+         Downloadable sample environments
+    ================================================= -->
+
+    <section
+        class="demo-section"
+        id="demo-samples"
+        aria-labelledby="demo-samples-heading"
+    >
+
+        <div class="demo-section-heading">
+
+            <h2 id="demo-samples-heading">
+                Test NAVION Yourself
+            </h2>
+
+            <p>
+
+                Select a sample environment and open it directly
+                in Scene Builder, or download its JSON configuration
+                for manual import. Follow the suggested navigation
+                instruction to evaluate NAVION.
+
+            </p>
+
+        </div>
+
+
+        <div class="demo-samples-grid">
+
+            {% for sample in demo_samples | default([]) %}
+
+            <article class="demo-sample-card">
+
+                <div class="demo-sample-header">
+
+                    <span class="demo-sample-category">
+
+                        {{ sample.category }}
+
+                    </span>
+
+                    <span
+                        class="demo-difficulty"
+                        data-difficulty="{{ sample.difficulty | lower }}"
+                    >
+
+                        {{ sample.difficulty }}
+
+                    </span>
+
+                </div>
+
+
+                <div class="demo-sample-description">
+
+                    <h3>{{ sample.title }}</h3>
+
+                    <p>{{ sample.description }}</p>
+
+                </div>
+
+
+                <!-- Environment metrics -->
+
+                <div class="demo-sample-metrics">
+
+                    <div>
+
+                        <span>Obstacles</span>
+
+                        <strong>
+                            {{ sample.obstacle_count }}
+                        </strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>Expected scenario</span>
+
+                        <strong
+                            class="demo-expected-status"
+                            data-outcome="{{ sample.outcome }}"
+                        >
+                            {{ sample.expected_status }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Suggested natural language instruction -->
+
+                <div class="demo-sample-instruction">
+
+                    <label
+                        class="demo-field-label"
+                        for="demo-instruction-{{ loop.index }}"
+                    >
+                        Suggested Instruction
+                    </label>
+
+                    <textarea
+                        class="form-textarea demo-instruction-text"
+                        id="demo-instruction-{{ loop.index }}"
+                        readonly
+                        rows="4"
+                        spellcheck="false"
+                    >{{ sample.instruction }}</textarea>
+
+                </div>
+
+
+                <!-- Expected agent behavior -->
+
+                <div class="demo-sample-outcome">
+
+                    <h4>What to Observe</h4>
+
+                    <p>{{ sample.expected_behavior }}</p>
+
+                </div>
+
+
+                <!-- Sample actions -->
+
+                <div class="demo-sample-actions">
+
+                    {% if sample.available %}
+
+                    <a
+                        class="button button-primary"
+                        href="{{ url_for(
+                            'static',
+                            filename=sample.filename
+                        ) }}"
+                        download
+                    >
+                        Download JSON
+                    </a>
+
+                    {% else %}
+
+                    <span class="demo-sample-unavailable">
+
+                        Sample file unavailable
+
+                    </span>
+
+                    {% endif %}
+
+                    {% if sample.available %}
+
+                    <a
+                        class="button button-secondary"
+                        href="{{ url_for(
+                            'scene_builder',
+                            sample=sample.filename.split('/')[-1][:-5]
+                        ) }}"
+                    >
+                        Open in Scene Builder &rarr;
+                    </a>
+
+                    {% endif %}
+
+                </div>
+
+            </article>
+
+            {% else %}
+
+                <div class="demo-empty-state">
+
+                    No sample environments have been
+                    configured for this installation.
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================================
+         Evaluation guidance
+    ================================================= -->
+
+    <section
+        class="panel demo-evaluation-panel"
+        aria-labelledby="demo-evaluation-heading"
+    >
+
+        <div class="panel-header">
+
+            <div>
+
+                <h2
+                    class="panel-title"
+                    id="demo-evaluation-heading"
+                >
+                    What to Evaluate
+                </h2>
+
+                <p class="panel-subtitle">
+
+                    Key system behaviors to observe
+                    while testing NAVION.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="demo-evaluation-grid">
+
+            <article class="demo-evaluation-item">
+
+                <h3>Instruction Understanding</h3>
+
+                <p>
+
+                    Verify whether natural language
+                    instructions correctly update route
+                    preferences and numerical constraints.
+
+                </p>
+
+            </article>
+
+
+            <article class="demo-evaluation-item">
+
+                <h3>Deterministic Validation</h3>
+
+                <p>
+
+                    Inspect whether returned routes
+                    satisfy obstacle clearance,
+                    environment bounds, altitude and
+                    maximum travel distance restrictions.
+
+                </p>
+
+            </article>
+
+
+            <article class="demo-evaluation-item">
+
+                <h3>Explainable Recommendations</h3>
+
+                <p>
+
+                    Compare alternative routes and
+                    examine the recorded evidence used
+                    to justify the recommended route.
+
+                </p>
+
+            </article>
+
+
+            <article class="demo-evaluation-item">
+
+                <h3>Failure Handling</h3>
+
+                <p>
+
+                    Introduce impossible constraints
+                    and observe whether NAVION distinguishes
+                    mathematical infeasibility from
+                    unsuccessful route searches.
+
+                </p>
+
+            </article>
+
+
+            <article class="demo-evaluation-item">
+
+                <h3>Session Awareness</h3>
+
+                <p>
+
+                    Modify constraints in successive
+                    instructions and inspect which
+                    requirements were preserved or changed.
+
+                </p>
+
+            </article>
+
+
+            <article class="demo-evaluation-item">
+
+                <h3>Execution Transparency</h3>
+
+                <p>
+
+                    Review the planning strategies,
+                    execution duration, validation records
+                    and rejected candidates.
+
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================================
+         Launch application
+    ================================================= -->
+
+    <section class="demo-launch-panel">
+
+        <div>
+
+            <h2>Ready to Explore?</h2>
+
+            <p>
+
+                Start with a sample environment or
+                create your own navigation challenge.
+
+            </p>
+
+        </div>
+
+        <div class="demo-launch-actions">
+
+            <a
+                class="button button-secondary"
+                href="{{ url_for('scene_builder') }}"
+            >
+                Create Environment
+            </a>
+
+            <a
+                class="button button-primary"
+                href="{{ url_for('workspace') }}"
+            >
+                Launch Workspace &rarr;
+            </a>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

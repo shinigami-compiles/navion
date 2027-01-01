@@ -1,0 +1,544 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="NAVION - Agentic AI for Constraint-Aware 3D Navigation and Route Optimization."
+    >
+
+    <meta
+        name="theme-color"
+        content="#08080c"
+    >
+
+    <title>{{ page_title }} | {{ app_name }}</title>
+
+    <link
+        rel="icon"
+        type="image/png"
+        href="{{ url_for('static', filename='images/icon.png') }}"
+    >
+
+    <!-- Global application styles -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/components.css') }}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/workspace.css') }}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/rotary.css') }}"
+    >
+
+    {% block extra_styles %}{% endblock %}
+
+    <!-- Shared JavaScript modules -->
+
+    <script
+        defer
+        src="{{ url_for('static', filename='js/api.js') }}"
+    ></script>
+
+    <script
+        defer
+        src="{{ url_for('static', filename='js/main.js') }}"
+    ></script>
+
+    <script
+        defer
+        src="{{ url_for('static', filename='js/rotary_nav.js') }}"
+    ></script>
+
+    {% block scripts %}{% endblock %}
+
+</head>
+
+<body
+    class="navagent-v2"
+    data-page="{{ active_page }}"
+>
+
+    <a
+        class="skip-link"
+        href="#main-content"
+    >
+        Skip to main content
+    </a>
+
+    <!-- ================================================
+         Navigation configuration
+    ================================================= -->
+
+    
+{% set navigation_items = [
+    (
+        'home',
+        'Home',
+        'Home',
+        'home'
+    ),
+    (
+        'scene_builder',
+        'Scene Builder',
+        'Scene Builder',
+        'scene'
+    ),
+    (
+        'workspace',
+        'Navigation Workspace',
+        'Workspace',
+        'workspace'
+    ),
+    (
+        'analysis',
+        'Route Analysis',
+        'Route Analysis',
+        'analysis'
+    ),
+    (
+        'execution',
+        'Execution Inspector',
+        'Execution',
+        'execution'
+    ),
+    (
+        'demo',
+        'Demo Lab',
+        'Demo Lab',
+        'analysis'
+    )
+] %}
+
+
+    <div class="app-shell">
+
+        <!-- ============================================
+             Global application masthead
+        ============================================= -->
+
+        <header class="app-masthead">
+
+            <!-- Application identity -->
+
+            <div class="masthead-brand">
+
+                <a
+                    class="brand"
+                    href="{{ url_for('home') }}"
+                    aria-label="{{ app_name }} Home"
+                >
+
+                    <img
+                        class="navion-brand-logo"
+                        src="{{ url_for('static', filename='images/icon.png') }}"
+                        alt="NAVION Logo"
+                        width="44"
+                        height="44"
+                    >
+
+                    <span class="brand-text">
+
+                        <strong class="brand-name">
+                            {{ app_name }}
+                        </strong>
+
+                        <span class="brand-description">
+                            3D Navigation System
+                        </span>
+
+                    </span>
+
+                </a>
+
+            </div>
+
+            <!-- ========================================
+                 Upper-center rotary navigation
+            ========================================= -->
+
+            <div class="masthead-navigation">
+
+                <nav
+                    class="rotary-navigation"
+                    id="rotary-navigation"
+                    aria-label="Main navigation"
+                    data-active-page="{{ active_page }}"
+                >
+
+                    <!-- Accessible fallback navigation -->
+
+                    <div
+                        class="rotary-fallback page-heading-actions"
+                        id="rotary-fallback"
+                        style="justify-content: center;"
+                    >
+
+                        {% for endpoint, label, short_label, icon_name
+                            in navigation_items %}
+
+                            <a
+                                class="button button-small button-secondary{% if active_page == endpoint %} active{% endif %}"
+                                href="{{ url_for(endpoint) }}"
+                                data-page="{{ endpoint }}"
+                                data-label="{{ label }}"
+                                data-short-label="{{ short_label }}"
+                                data-icon="{{ icon_name }}"
+                                aria-label="{{ label }}"
+                                {% if active_page == endpoint %}
+                                aria-current="page"
+                                {% endif %}
+                            >
+
+                                <span
+                                    class="nav-icon nav-icon-{{ icon_name }}"
+                                    aria-hidden="true"
+                                ></span>
+
+                                <span>
+                                    {{ short_label }}
+                                </span>
+
+                            </a>
+
+                        {% endfor %}
+
+                    </div>
+
+                    <!-- Enhanced rotational navigation -->
+
+                    <div
+                        class="rotary-wheel"
+                        id="rotary-wheel"
+                        hidden
+                    >
+
+                        <button
+                            type="button"
+                            class="rotary-control rotary-control-prev"
+                            id="rotary-prev"
+                            aria-label="Rotate navigation backward"
+                        >
+
+                            <span aria-hidden="true">
+                                &#8249;
+                            </span>
+
+                        </button>
+
+                        <svg
+                            class="rotary-wheel-svg"
+                            id="rotary-wheel-svg"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 520 124"
+                            aria-label="Rotational page selector"
+                        >
+
+
+                            <defs>
+
+                                <!-- Recessed graphite surface -->
+
+                                <linearGradient
+                                    id="rotary-metal-surface"
+                                    x1="0"
+                                    y1="0"
+                                    x2="0"
+                                    y2="115"
+                                    gradientUnits="userSpaceOnUse"
+                                >
+                                    <stop offset="0%" stop-color="#302739"/>
+                                    <stop offset="32%" stop-color="#211a2b"/>
+                                    <stop offset="72%" stop-color="#17131f"/>
+                                    <stop offset="100%" stop-color="#251c32"/>
+                                </linearGradient>
+
+
+                                <!-- Centered segment surface -->
+
+                                <linearGradient
+                                    id="rotary-centered-surface"
+                                    x1="0"
+                                    y1="0"
+                                    x2="0"
+                                    y2="115"
+                                    gradientUnits="userSpaceOnUse"
+                                >
+                                    <stop offset="0%" stop-color="#39294c"/>
+                                    <stop offset="60%" stop-color="#30213f"/>
+                                    <stop offset="100%" stop-color="#49305f"/>
+                                </linearGradient>
+
+
+                                <!-- Illuminated active surface -->
+
+                                <linearGradient
+                                    id="rotary-active-surface"
+                                    x1="0"
+                                    y1="0"
+                                    x2="0"
+                                    y2="115"
+                                    gradientUnits="userSpaceOnUse"
+                                >
+                                    <stop offset="0%" stop-color="#291b40"/>
+                                    <stop offset="45%" stop-color="#48276e"/>
+                                    <stop offset="82%" stop-color="#604096"/>
+                                    <stop offset="100%" stop-color="#8254c1"/>
+                                </linearGradient>
+
+
+                                <!-- Metallic outer rim -->
+
+                                <linearGradient
+                                    id="rotary-metal-rim"
+                                    x1="0"
+                                    y1="0"
+                                    x2="0"
+                                    y2="120"
+                                    gradientUnits="userSpaceOnUse"
+                                >
+                                    <stop offset="0%" stop-color="#302839"/>
+                                    <stop offset="45%" stop-color="#645477"/>
+                                    <stop offset="78%" stop-color="#89719f"/>
+                                    <stop offset="100%" stop-color="#483656"/>
+                                </linearGradient>
+
+
+                                <!-- Illuminated active edge -->
+
+                                <linearGradient
+                                    id="rotary-light-edge"
+                                    x1="0%"
+                                    y1="0%"
+                                    x2="100%"
+                                    y2="0%"
+                                >
+                                    <stop offset="0%" stop-color="#9662e8"/>
+                                    <stop offset="22%" stop-color="#c3a2ff"/>
+                                    <stop offset="50%" stop-color="#f1e5ff"/>
+                                    <stop offset="78%" stop-color="#c3a2ff"/>
+                                    <stop offset="100%" stop-color="#9662e8"/>
+                                </linearGradient>
+
+                            </defs>
+
+                            <g id="rotary-track"></g>
+
+                            <g id="rotary-segments"></g>
+
+                            <g id="rotary-indicators"></g>
+
+                        </svg>
+
+                        <button
+                            type="button"
+                            class="rotary-control rotary-control-next"
+                            id="rotary-next"
+                            aria-label="Rotate navigation forward"
+                        >
+
+                            <span aria-hidden="true">
+                                &#8250;
+                            </span>
+
+                        </button>
+
+                        <span
+                            class="sr-only"
+                            id="rotary-selection"
+                            role="status"
+                            aria-live="polite"
+                        ></span>
+
+                    </div>
+
+                </nav>
+
+            </div>
+
+            <!-- ========================================
+                 Application status
+            ========================================= -->
+
+            <div class="masthead-status" style="visibility: hidden !important;">
+
+                <div
+                    class="connection-status"
+                    id="api-status"
+                    data-status="checking"
+                    role="status"
+                    aria-live="polite"
+                >
+
+                    <span
+                        class="status-indicator"
+                        aria-hidden="true"
+                    ></span>
+
+                    <span id="api-status-text">
+                        Checking API...
+                    </span>
+
+                </div>
+
+                <span class="masthead-version" style="visibility: hidden;">
+                    v{{ app_version }}
+                </span>
+
+            </div>
+
+        </header>
+
+        <!-- ============================================
+             Full-width application content
+        ============================================= -->
+
+        <div class="app-main">
+
+            <main
+                class="page-content"
+                id="main-content"
+                tabindex="-1"
+            >
+
+                <!-- Page heading and actions -->
+
+                {% if active_page != 'home' %}
+
+                <div class="page-heading-bar">
+
+                    <div class="page-heading">
+
+                        <h1 class="page-title">
+                            {{ page_title }}
+                        </h1>
+
+                        {% block page_description %}
+                        {% endblock %}
+
+                    </div>
+
+                    <div class="page-heading-actions">
+
+                        <!-- Active navigation session -->
+
+                        <div
+                            class="session-indicator"
+                            id="session-indicator"
+                            data-status="inactive"
+                        >
+
+                            <span
+                                class="session-status-dot"
+                                aria-hidden="true"
+                            ></span>
+
+                            <div class="session-indicator-text">
+
+                                <span class="session-label">
+                                    Session
+                                </span>
+
+                                <span
+                                    class="session-value"
+                                    id="active-session-label"
+                                >
+                                    No active session
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        {% block header_actions %}
+                        {% endblock %}
+
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+                <!-- Page-specific content -->
+
+                {% block content %}
+                {% endblock %}
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- ================================================
+         Global application notifications
+    ================================================= -->
+
+    <div
+        class="app-notice"
+        id="app-notice"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        hidden
+    >
+
+        <div class="notice-content">
+
+            <strong
+                class="notice-title"
+                id="notice-title"
+            ></strong>
+
+            <p
+                class="notice-message"
+                id="notice-message"
+            ></p>
+
+        </div>
+
+        <button
+            type="button"
+            class="notice-close"
+            id="notice-close"
+            aria-label="Dismiss notification"
+        >
+            &times;
+        </button>
+
+    </div>
+
+    <noscript>
+
+        <div class="noscript-notice">
+
+            JavaScript is required to execute navigation
+            requests, build scenes and inspect routes.
+
+        </div>
+
+    </noscript>
+
+</body>
+
+</html>

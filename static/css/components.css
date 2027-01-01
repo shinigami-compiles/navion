@@ -1,0 +1,2565 @@
+/* ==========================================================
+   NavAgent - Reusable UI components
+   ========================================================== */
+
+
+/* ==========================================================
+   01. Panels
+   ========================================================== */
+
+.panel {
+
+    min-width: 0;
+
+    background: var(--color-surface);
+
+    border:
+        1px solid var(--color-border);
+
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-panel);
+
+    overflow: hidden;
+}
+
+.panel-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    min-width: 0;
+
+    padding: 16px 18px;
+
+    border-bottom:
+        1px solid var(--color-border);
+}
+
+.panel-title {
+
+    color: var(--color-text);
+
+    font-size: var(--font-base);
+
+    font-weight: 650;
+
+    line-height: 1.4;
+
+    letter-spacing: -0.15px;
+}
+
+.panel-subtitle {
+
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--color-text-muted);
+
+    font-size: var(--font-xs);
+
+    line-height: 1.5;
+}
+
+.panel-body {
+
+    min-width: 0;
+
+    padding: 18px;
+}
+
+.panel-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+
+/* ==========================================================
+   02. Buttons
+   ========================================================== */
+
+.button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 38px;
+
+    padding: 9px 15px;
+
+    border:
+        1px solid transparent;
+
+    border-radius: var(--radius-md);
+
+    color: var(--color-text-secondary);
+
+    background: transparent;
+
+    font-size: var(--font-sm);
+
+    font-weight: 550;
+
+    line-height: 1.4;
+
+    text-align: center;
+
+    white-space: nowrap;
+
+    user-select: none;
+
+    transition:
+        background var(--transition-fast),
+        color var(--transition-fast),
+        border-color var(--transition-fast),
+        opacity var(--transition-fast);
+}
+
+.button:not(:disabled):hover {
+
+    color: var(--color-text);
+
+    background: var(--color-surface-hover);
+}
+
+.button:disabled {
+
+    opacity: 0.45;
+
+    cursor: not-allowed;
+}
+
+.button-primary {
+
+    color: #ffffff;
+
+    background: var(--color-primary-hover);
+
+    border-color:
+        var(--color-primary-hover);
+}
+
+.button-primary:not(:disabled):hover {
+
+    color: #ffffff;
+
+    background: #1d4ed8;
+
+    border-color: #3b82f6;
+}
+
+.button-primary:not(:disabled):active {
+
+    background: #1e40af;
+}
+
+.button-secondary {
+
+    color: var(--color-text);
+
+    background: var(--color-surface-raised);
+
+    border-color: var(--color-border);
+}
+
+.button-secondary:not(:disabled):hover {
+
+    background: var(--color-surface-hover);
+
+    border-color:
+        var(--color-border-strong);
+}
+
+.button-danger {
+
+    color: var(--color-danger);
+
+    background: var(--color-danger-soft);
+
+    border-color:
+        rgba(248, 113, 113, 0.22);
+}
+
+.button-danger:not(:disabled):hover {
+
+    color: #fca5a5;
+
+    background:
+        rgba(248, 113, 113, 0.18);
+
+    border-color:
+        rgba(248, 113, 113, 0.40);
+}
+
+.button-small {
+
+    min-height: 32px;
+
+    padding: 7px 11px;
+
+    font-size: var(--font-xs);
+}
+
+.button-full {
+
+    width: 100%;
+}
+
+.button.active,
+
+.button[aria-pressed="true"] {
+
+    color: #a8ccff;
+
+    background: var(--color-primary-soft);
+
+    border-color:
+        rgba(59, 130, 246, 0.35);
+}
+
+
+/* ==========================================================
+   03. Icon buttons
+   ========================================================== */
+
+.icon-button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex: 0 0 34px;
+
+    width: 34px;
+
+    height: 34px;
+
+    padding: 0;
+
+    border:
+        1px solid var(--color-border);
+
+    border-radius: var(--radius-md);
+
+    background: var(--color-surface-raised);
+
+    color: var(--color-text-secondary);
+
+    font-size: 1.125rem;
+
+    font-weight: 500;
+
+    line-height: 1;
+
+    transition:
+        background var(--transition-fast),
+        border-color var(--transition-fast),
+        color var(--transition-fast);
+}
+
+.icon-button:not(:disabled):hover {
+
+    color: var(--color-text);
+
+    background: var(--color-surface-hover);
+
+    border-color: var(--color-border-strong);
+}
+
+.icon-button:disabled {
+
+    opacity: 0.45;
+}
+
+
+/* ==========================================================
+   04. Form groups and labels
+   ========================================================== */
+
+.form-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+    min-width: 0;
+
+    margin-bottom: 15px;
+}
+
+.form-group:last-child {
+
+    margin-bottom: 0;
+}
+
+.form-group label,
+
+.form-group > label,
+
+.coordinate-fieldset legend {
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-xs);
+
+    font-weight: 550;
+}
+
+.form-group label > .form-input,
+
+.form-group label > .form-select {
+
+    display: block;
+
+    margin-top: 7px;
+}
+
+
+/* ==========================================================
+   05. Input fields
+   ========================================================== */
+
+.form-input,
+
+.form-select,
+
+.form-textarea {
+
+    width: 100%;
+
+    min-width: 0;
+
+    border:
+
+        1px solid var(--color-border-strong);
+
+    border-radius: var(--radius-md);
+
+    background: var(--color-input);
+
+    color: var(--color-text);
+
+    font-size: var(--font-sm);
+
+    outline: none;
+
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast),
+        background var(--transition-fast);
+}
+
+.form-input,
+
+.form-select {
+
+    min-height: 39px;
+
+    padding: 9px 11px;
+}
+
+.form-textarea {
+
+    display: block;
+
+    min-height: 90px;
+
+    padding: 12px;
+
+    line-height: 1.6;
+
+    resize: vertical;
+}
+
+.form-input::placeholder,
+
+.form-textarea::placeholder {
+
+    color: var(--color-text-muted);
+
+    opacity: 0.8;
+}
+
+.form-input:focus,
+
+.form-select:focus,
+
+.form-textarea:focus {
+
+    border-color: var(--color-primary);
+
+    box-shadow:
+        0 0 0 3px var(--color-primary-soft);
+}
+
+.form-input:disabled,
+
+.form-select:disabled,
+
+.form-textarea:disabled {
+
+    opacity: 0.65;
+
+    cursor: not-allowed;
+}
+
+.form-input[aria-invalid="true"],
+
+.form-select[aria-invalid="true"],
+
+.form-textarea[aria-invalid="true"],
+
+.form-input.is-invalid {
+
+    border-color: var(--color-danger);
+}
+
+.form-input[readonly] {
+
+    color: var(--color-text-muted);
+
+    background: var(--color-surface);
+}
+
+.form-select {
+
+    cursor: pointer;
+}
+
+.form-select option {
+
+    background: var(--color-surface);
+
+    color: var(--color-text);
+}
+
+.monospace-input {
+
+    font-family: var(--font-mono);
+
+    font-size: var(--font-xs);
+}
+
+
+/* ==========================================================
+   06. Coordinate form inputs
+   ========================================================== */
+
+.coordinate-fieldset {
+
+    display: block;
+
+    min-width: 0;
+
+    margin-bottom: 15px;
+}
+
+.coordinate-fieldset:last-child {
+
+    margin-bottom: 0;
+}
+
+.coordinate-fieldset legend {
+
+    margin-bottom: 9px;
+}
+
+.vector-fields {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 10px;
+}
+
+.coordinate-field {
+
+    margin-bottom: 0;
+
+    min-width: 0;
+}
+
+.coordinate-field .form-input {
+
+    font-family: var(--font-mono);
+
+    font-size: var(--font-xs);
+}
+
+.coordinate-field label {
+
+    color: var(--color-text-muted);
+}
+
+
+/* ==========================================================
+   07. Status badges
+   ========================================================== */
+
+.status-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 5px;
+
+    padding: 4px 9px;
+
+    min-height: 23px;
+
+    max-width: 100%;
+
+    border: 1px solid transparent;
+
+    border-radius: var(--radius-full);
+
+    font-size: 0.6875rem;
+
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    white-space: nowrap;
+}
+
+.status-neutral {
+
+    color: var(--color-text-secondary);
+
+    background: var(--color-surface-raised);
+
+    border-color: var(--color-border);
+}
+
+.status-success,
+
+.status-ok,
+
+.status-valid {
+
+    color: var(--color-success);
+
+    background: var(--color-success-soft);
+
+    border-color:
+        rgba(52, 211, 153, 0.20);
+}
+
+.status-warning,
+
+.status-partial,
+
+.status-not-found {
+
+    color: var(--color-warning);
+
+    background: var(--color-warning-soft);
+
+    border-color:
+        rgba(245, 158, 11, 0.20);
+}
+
+.status-danger,
+
+.status-error,
+
+.status-infeasible,
+
+.status-rejected {
+
+    color: var(--color-danger);
+
+    background: var(--color-danger-soft);
+
+    border-color:
+        rgba(248, 113, 113, 0.20);
+}
+
+.status-info,
+
+.status-running {
+
+    color: var(--color-info);
+
+    background: var(--color-info-soft);
+
+    border-color:
+        rgba(96, 165, 250, 0.20);
+}
+
+.status-purple {
+
+    color: var(--color-route-tertiary);
+
+    background:
+        rgba(167, 139, 250, 0.12);
+
+    border-color:
+        rgba(167, 139, 250, 0.22);
+}
+
+
+/* ==========================================================
+   08. Neutral count indicators
+   ========================================================== */
+
+.neutral-count {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-width: 25px;
+
+    min-height: 25px;
+
+    padding: 3px 8px;
+
+    border-radius: var(--radius-md);
+
+    color: var(--color-text-secondary);
+
+    background: var(--color-surface-raised);
+
+    font-family: var(--font-mono);
+
+    font-size: var(--font-xs);
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================================
+   09. Metric cards
+   ========================================================== */
+
+.metric-card {
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    min-width: 0;
+
+    min-height: 88px;
+
+    padding: 15px;
+
+    border:
+        1px solid var(--color-border);
+
+    border-radius: var(--radius-md);
+
+    background: var(--color-surface-raised);
+}
+
+.metric-label {
+
+    display: block;
+
+    color: var(--color-text-muted);
+
+    font-size: var(--font-xs);
+
+    font-weight: 500;
+
+    line-height: 1.4;
+}
+
+.metric-value {
+
+    display: block;
+
+    color: var(--color-text);
+
+    font-size: 1.375rem;
+
+    font-weight: 650;
+
+    line-height: 1.2;
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+}
+
+.metric-unit {
+
+    color: var(--color-text-muted);
+
+    font-size: var(--font-xs);
+
+    font-weight: 500;
+}
+
+.metric-success {
+
+    color: var(--color-success);
+}
+
+.metric-danger {
+
+    color: var(--color-danger);
+}
+
+.metric-warning {
+
+    color: var(--color-warning);
+}
+
+.metric-info {
+
+    color: var(--color-info);
+}
+
+
+/* ==========================================================
+   10. Detail rows
+   ========================================================== */
+
+.detail-row {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 16px;
+
+    min-width: 0;
+
+    padding: 10px 0;
+
+    border-bottom:
+        1px solid var(--color-border);
+
+    font-size: var(--font-sm);
+}
+
+.detail-row:last-child {
+
+    border-bottom: none;
+}
+
+.detail-row > span:first-child,
+
+.detail-row > dt {
+
+    color: var(--color-text-muted);
+}
+
+.detail-row > strong,
+
+.detail-row > dd {
+
+    min-width: 0;
+
+    color: var(--color-text);
+
+    font-weight: 550;
+
+    text-align: right;
+
+    overflow-wrap: anywhere;
+}
+
+.detail-label {
+
+    display: block;
+
+    color: var(--color-text-muted);
+
+    font-size: var(--font-xs);
+}
+
+.coordinate-value {
+
+    font-family: var(--font-mono);
+
+    font-size: var(--font-xs);
+
+    font-variant-numeric: tabular-nums;
+}
+
+.detail-row .coordinate-start {
+
+    color: var(--color-start);
+}
+
+.detail-row .coordinate-goal {
+
+    color: var(--color-goal);
+}
+
+
+/* ==========================================================
+   11. Tables
+   ========================================================== */
+
+.table-container {
+
+    width: 100%;
+
+    min-width: 0;
+
+    overflow-x: auto;
+}
+
+.data-table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    border-spacing: 0;
+
+    font-size: var(--font-sm);
+}
+
+.data-table thead {
+
+    background: var(--color-surface-raised);
+}
+
+.data-table th {
+
+    padding: 13px 16px;
+
+    border-bottom:
+        1px solid var(--color-border);
+
+    color: var(--color-text-muted);
+
+    text-align: left;
+
+    font-size: var(--font-xs);
+
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.data-table td {
+
+    padding: 13px 16px;
+
+    border-bottom:
+        1px solid var(--color-border);
+
+    color: var(--color-text-secondary);
+
+    line-height: 1.5;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.data-table tbody tr:last-child td {
+
+    border-bottom: none;
+}
+
+.data-table tbody tr:hover {
+
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.data-table tbody tr.recommended-row {
+
+    background: var(--color-success-soft);
+}
+
+.data-table tbody tr.selected-row {
+
+    background: var(--color-primary-soft);
+}
+
+.data-table tbody tr.recommended-row td:first-child {
+
+    color: var(--color-success);
+
+    font-weight: 650;
+}
+
+.data-table td.table-empty-cell {
+
+    padding: 30px 16px;
+
+    color: var(--color-text-muted);
+
+    font-size: var(--font-sm);
+
+    text-align: center;
+}
+
+
+/* ==========================================================
+   12. Inline messages
+   ========================================================== */
+
+.inline-error,
+
+.inline-warning,
+
+.inline-success,
+
+.inline-info {
+
+    padding: 12px 14px;
+
+    margin-top: 14px;
+
+    border: 1px solid transparent;
+
+    border-radius: var(--radius-md);
+
+    font-size: var(--font-sm);
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.inline-error {
+
+    color: #fca5a5;
+
+    background: var(--color-danger-soft);
+
+    border-color:
+        rgba(248, 113, 113, 0.25);
+}
+
+.inline-warning {
+
+    color: #fbbf24;
+
+    background: var(--color-warning-soft);
+
+    border-color:
+        rgba(245, 158, 11, 0.25);
+}
+
+.inline-success {
+
+    color: var(--color-success);
+
+    background: var(--color-success-soft);
+
+    border-color:
+        rgba(52, 211, 153, 0.25);
+}
+
+.inline-info {
+
+    color: var(--color-info);
+
+    background: var(--color-info-soft);
+
+    border-color:
+        rgba(96, 165, 250, 0.25);
+}
+
+.inline-error strong,
+
+.inline-warning strong {
+
+    display: block;
+
+    margin-bottom: 4px;
+}
+
+
+/* ==========================================================
+   13. Help text and links
+   ========================================================== */
+
+.help-text {
+
+    margin-top: 12px;
+
+    color: var(--color-text-muted);
+
+    font-size: var(--font-xs);
+
+    line-height: 1.65;
+}
+
+.text-link {
+
+    display: inline-block;
+
+    color: var(--color-info);
+
+    font-size: var(--font-sm);
+
+    font-weight: 500;
+
+    transition: color var(--transition-fast);
+}
+
+.text-link:hover {
+
+    color: #bfdbfe;
+
+    text-decoration: underline;
+}
+
+.empty-text {
+
+    color: var(--color-text-muted);
+
+    font-size: var(--font-sm);
+}
+
+
+/* ==========================================================
+   14. Empty states
+   ========================================================== */
+
+.empty-state {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    min-height: 180px;
+
+    padding: 28px 20px;
+
+    text-align: center;
+}
+
+.empty-state h3 {
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-base);
+
+    font-weight: 600;
+}
+
+.empty-state p {
+
+    max-width: 330px;
+
+    color: var(--color-text-muted);
+
+    font-size: var(--font-sm);
+
+    line-height: 1.6;
+}
+
+.empty-state .button {
+
+    margin-top: 4px;
+}
+
+.compact-empty {
+
+    min-height: 100px;
+
+    padding: 18px 12px;
+}
+
+.empty-symbol {
+
+    position: relative;
+
+    width: 44px;
+
+    height: 44px;
+
+    border:
+        1px solid var(--color-border-strong);
+
+    border-radius: var(--radius-lg);
+
+    background: var(--color-surface-raised);
+
+    color: var(--color-text-muted);
+}
+
+.empty-symbol-timeline::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 10px;
+
+    bottom: 10px;
+
+    left: 21px;
+
+    width: 1px;
+
+    background: currentColor;
+}
+
+.empty-symbol-timeline::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 11px;
+
+    left: 18px;
+
+    width: 7px;
+
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: currentColor;
+
+    box-shadow:
+        0 8px 0 currentColor,
+        0 16px 0 currentColor;
+}
+
+
+/* ==========================================================
+   15. Loading states
+   ========================================================== */
+
+@keyframes navagent-spin {
+
+    from {
+
+        transform: rotate(0deg);
+    }
+
+    to {
+
+        transform: rotate(360deg);
+    }
+}
+
+.loading-spinner,
+
+.button-spinner {
+
+    display: inline-block;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    animation:
+        navagent-spin 800ms linear infinite;
+}
+
+.loading-spinner {
+
+    width: 32px;
+
+    height: 32px;
+
+    border:
+        3px solid rgba(96, 165, 250, 0.16);
+
+    border-top-color: var(--color-info);
+}
+
+.button-spinner {
+
+    width: 16px;
+
+    height: 16px;
+
+    border:
+        2px solid rgba(255, 255, 255, 0.35);
+
+    border-top-color: #ffffff;
+}
+
+
+/* ==========================================================
+   16. JSON and structured output
+   ========================================================== */
+
+.json-output {
+
+    display: block;
+
+    width: 100%;
+
+    max-height: 420px;
+
+    padding: 16px;
+
+    margin: 0;
+
+    border:
+        1px solid var(--color-border);
+
+    border-radius: var(--radius-md);
+
+    background: var(--color-input);
+
+    color: #b7d4fe;
+
+    font-family: var(--font-mono);
+
+    font-size: var(--font-xs);
+
+    line-height: 1.7;
+
+    white-space: pre;
+
+    overflow: auto;
+
+    tab-size: 4;
+}
+
+.json-output:focus-visible {
+
+    outline-offset: 0;
+}
+
+.json-panel-body {
+
+    min-width: 0;
+}
+
+
+/* ==========================================================
+   17. Visualization legends
+   ========================================================== */
+
+.legend-item {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    flex-shrink: 0;
+
+    gap: 7px;
+
+    color: var(--color-text-muted);
+
+    font-size: 0.6875rem;
+
+    line-height: 1.4;
+}
+
+.legend-marker {
+
+    display: inline-block;
+
+    flex: 0 0 9px;
+
+    width: 9px;
+
+    height: 9px;
+
+    border-radius: 50%;
+}
+
+.marker-start {
+
+    background: var(--color-start);
+}
+
+.marker-goal {
+
+    background: var(--color-goal);
+}
+
+.marker-obstacle {
+
+    border-radius: 2px;
+
+    background: var(--color-obstacle);
+}
+
+.legend-line {
+
+    display: inline-block;
+
+    flex: 0 0 20px;
+
+    width: 20px;
+
+    height: 0;
+
+    border-top: 2px solid currentColor;
+}
+
+.line-recommended {
+
+    color: var(--color-route-primary);
+}
+
+.line-alternative {
+
+    color: var(--color-route-secondary);
+
+    border-top-style: dashed;
+}
+
+.line-limit {
+
+    color: var(--color-altitude-limit);
+
+    border-top-style: dashed;
+}
+
+
+/* ==========================================================
+   18. Instruction example chips
+   ========================================================== */
+
+.example-chip {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    min-height: 28px;
+
+    padding: 5px 10px;
+
+    border:
+        1px solid var(--color-border);
+
+    border-radius: var(--radius-full);
+
+    color: var(--color-text-secondary);
+
+    background: var(--color-surface-raised);
+
+    font-size: 0.6875rem;
+
+    line-height: 1.4;
+
+    transition:
+        border-color var(--transition-fast),
+        color var(--transition-fast),
+        background var(--transition-fast);
+}
+
+.example-chip:not(:disabled):hover {
+
+    color: var(--color-info);
+
+    border-color:
+        rgba(96, 165, 250, 0.35);
+
+    background: var(--color-info-soft);
+}
+
+.example-chip:disabled {
+
+    opacity: 0.45;
+}
+
+
+/* ==========================================================
+   19. Reusable validation indicator
+   ========================================================== */
+
+.validation-dot {
+
+    flex: 0 0 9px;
+
+    display: inline-block;
+
+    width: 9px;
+
+    height: 9px;
+
+    border-radius: 50%;
+
+    background: var(--color-text-muted);
+}
+
+.validation-valid {
+
+    background: var(--color-success);
+}
+
+.validation-rejected {
+
+    background: var(--color-danger);
+}
+
+.validation-final {
+
+    background: var(--color-info);
+}
+
+
+/* ==========================================================
+   20. Responsive component adjustments
+   ========================================================== */
+
+@media (max-width: 640px) {
+
+    .panel-header {
+
+        padding: 13px 14px;
+
+        gap: 10px;
+    }
+
+    .panel-body {
+
+        padding: 14px;
+    }
+
+    .panel-title {
+
+        font-size: var(--font-sm);
+    }
+
+    .button {
+
+        font-size: var(--font-xs);
+
+        padding-right: 12px;
+
+        padding-left: 12px;
+    }
+
+    .metric-card {
+
+        min-height: 76px;
+
+        padding: 12px;
+    }
+
+    .metric-value {
+
+        font-size: var(--font-lg);
+    }
+
+    .vector-fields {
+
+        gap: 6px;
+    }
+
+    .coordinate-field .form-input {
+
+        padding-right: 6px;
+
+        padding-left: 6px;
+    }
+
+    .data-table th,
+
+    .data-table td {
+
+        padding: 10px 12px;
+    }
+
+    .detail-row {
+
+        gap: 10px;
+
+        font-size: var(--font-xs);
+    }
+
+    .json-output {
+
+        padding: 12px;
+
+        font-size: 0.6875rem;
+    }
+
+    .status-badge {
+
+        font-size: 0.625rem;
+    }
+}
+
+
+
+
+
+/* ==========================================================
+   NavAgent V2
+   Premium Shared Component Styling
+
+   Append after the existing component definitions.
+
+   21. Premium panels
+   22. Buttons and controls
+   23. Form fields
+   24. Metric cards
+   25. Status indicators
+   26. Detail rows and tables
+   27. Messages and secondary links
+   28. Empty and loading states
+   29. Structured output and legends
+   30. Instruction example chips
+   31. Home fallback navigation icon
+   32. Responsive adjustments
+   33. Accessibility
+   ========================================================== */
+
+
+/* ==========================================================
+   21. Premium panels
+   ========================================================== */
+
+:where(.navagent-v2:not([data-page="home"])) .panel {
+
+    background:
+        linear-gradient(
+            145deg,
+            #17131f,
+            #14111a
+        );
+
+    border: 1px solid var(--color-border);
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+
+:where(.navagent-v2:not([data-page="home"])) .panel-header {
+
+    gap: 16px;
+
+    padding: 20px 24px;
+
+    border-bottom: 1px solid #302738;
+
+    background: rgba(255, 255, 255, 0.012);
+}
+
+
+:where(.navagent-v2:not([data-page="home"])) .panel-title {
+
+    color: #f0ecf6;
+
+    font-size: 1.0625rem;
+
+    font-weight: 650;
+
+    line-height: 1.4;
+
+    letter-spacing: -0.025em;
+}
+
+
+:where(.navagent-v2:not([data-page="home"])) .panel-subtitle {
+
+    margin-top: 6px;
+
+    color: #a79db3;
+
+    font-size: 0.8125rem;
+
+    line-height: 1.6;
+}
+
+
+:where(.navagent-v2:not([data-page="home"])) .panel-body {
+
+    padding: 24px;
+}
+
+
+:where(.navagent-v2:not([data-page="home"])) .panel-actions {
+
+    gap: 10px;
+}
+
+
+/* ==========================================================
+   22. Buttons and controls
+   ========================================================== */
+
+:where(.navagent-v2 .page-content:not(:where([hidden]))) .button {
+
+    min-height: 40px;
+
+    gap: 9px;
+
+    padding: 10px 16px;
+
+    border-radius: 9px;
+
+    font-size: 0.875rem;
+
+    font-weight: 600;
+
+    transition:
+        background 180ms ease,
+        color 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        opacity 180ms ease;
+}
+
+
+:where(.navagent-v2:not([data-page="home"]) .page-content)
+.button-primary {
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            115deg,
+            #6d28d9,
+            #7c3aed
+        );
+
+    border-color: #8b5cf6;
+
+    box-shadow:
+        0 4px 14px rgba(109, 40, 217, 0.15);
+}
+
+
+:where(.navagent-v2:not([data-page="home"]) .page-content)
+.button-primary:not(:disabled):hover {
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            115deg,
+            #7c3aed,
+            #8b5cf6
+        );
+
+    border-color: #a78bfa;
+
+    box-shadow:
+        0 4px 18px rgba(124, 58, 237, 0.25);
+}
+
+
+:where(.navagent-v2:not([data-page="home"]) .page-content)
+.button-primary:not(:disabled):active {
+
+    background: #6d28d9;
+
+    border-color: #8b5cf6;
+}
+
+
+:where(.navagent-v2:not([data-page="home"]) .page-content)
+.button-secondary {
+
+    color: #e0d8ec;
+
+    background: #211a2a;
+
+    border-color: #3b3047;
+}
+
+
+:where(.navagent-v2:not([data-page="home"]) .page-content)
+.button-secondary:not(:disabled):hover {
+
+    color: #ffffff;
+
+    background: #2b203b;
+
+    border-color: #725696;
+}
+
+
+:where(.navagent-v2 .page-content) .button-small {
+
+    min-height: 34px;
+
+    padding: 7px 12px;
+
+    border-radius: 8px;
+
+    font-size: 0.8125rem;
+}
+
+
+:where(.navagent-v2 .page-content) .button-full {
+
+    width: 100%;
+}
+
+
+:where(.navagent-v2 .page-content) .button.active,
+
+:where(.navagent-v2 .page-content) .button[aria-pressed="true"] {
+
+    color: #ddd0ff;
+
+    background: rgba(139, 92, 246, 0.14);
+
+    border-color: rgba(167, 139, 250, 0.4);
+}
+
+
+:where(.navagent-v2 .page-content) .button:disabled {
+
+    opacity: 0.45;
+
+    cursor: not-allowed;
+
+    box-shadow: none;
+}
+
+
+:where(.navagent-v2 .page-content) .icon-button {
+
+    background: #1c1725;
+
+    border-color: #392d46;
+
+    border-radius: 9px;
+
+    color: #b9adc9;
+}
+
+
+:where(.navagent-v2 .page-content)
+.icon-button:not(:disabled):hover {
+
+    color: #e6d8ff;
+
+    background: #2a2039;
+
+    border-color: #785a9c;
+}
+
+
+/* ==========================================================
+   23. Form fields
+   ========================================================== */
+
+:where(.navagent-v2 .page-content) .form-group {
+
+    gap: 9px;
+
+    margin-bottom: 20px;
+}
+
+
+:where(.navagent-v2 .page-content) .form-group:last-child {
+
+    margin-bottom: 0;
+}
+
+
+:where(.navagent-v2 .page-content) .form-group label,
+
+:where(.navagent-v2 .page-content) .coordinate-fieldset legend {
+
+    color: #cdc4da;
+
+    font-size: 0.8125rem;
+
+    font-weight: 550;
+}
+
+
+:where(.navagent-v2 .page-content) .form-input,
+
+:where(.navagent-v2 .page-content) .form-select,
+
+:where(.navagent-v2 .page-content) .form-textarea {
+
+    background: #0e0c14;
+
+    border: 1px solid #40334f;
+
+    border-radius: 9px;
+
+    color: #eee9f4;
+
+    font-size: 0.875rem;
+
+    color-scheme: dark;
+}
+
+
+:where(.navagent-v2 .page-content) .form-input,
+
+:where(.navagent-v2 .page-content) .form-select {
+
+    min-height: 42px;
+
+    padding: 10px 12px;
+}
+
+
+:where(.navagent-v2 .page-content) .form-textarea {
+
+    min-height: 104px;
+
+    padding: 14px;
+
+    line-height: 1.75;
+}
+
+
+:where(.navagent-v2 .page-content) .form-input::placeholder,
+
+:where(.navagent-v2 .page-content) .form-textarea::placeholder {
+
+    color: #8d829b;
+
+    opacity: 1;
+}
+
+
+:where(.navagent-v2 .page-content) .form-input:focus,
+
+:where(.navagent-v2 .page-content) .form-select:focus,
+
+:where(.navagent-v2 .page-content) .form-textarea:focus {
+
+    border-color: #a78bfa;
+
+    box-shadow:
+        0 0 0 3px rgba(139, 92, 246, 0.13);
+}
+
+
+:where(.navagent-v2 .page-content)
+.form-input[aria-invalid="true"],
+
+:where(.navagent-v2 .page-content)
+.form-select[aria-invalid="true"],
+
+:where(.navagent-v2 .page-content)
+.form-textarea[aria-invalid="true"],
+
+:where(.navagent-v2 .page-content)
+.form-input.is-invalid {
+
+    border-color: var(--color-danger);
+}
+
+
+:where(.navagent-v2 .page-content) .form-select option {
+
+    color: #e8e2f0;
+
+    background: #18131f;
+}
+
+
+:where(.navagent-v2 .page-content) .coordinate-fieldset {
+
+    margin-bottom: 20px;
+}
+
+
+:where(.navagent-v2 .page-content) .vector-fields {
+
+    gap: 12px;
+}
+
+
+:where(.navagent-v2 .page-content) .coordinate-field {
+
+    margin-bottom: 0;
+}
+
+
+:where(.navagent-v2 .page-content) .coordinate-field .form-input,
+
+:where(.navagent-v2 .page-content) .monospace-input {
+
+    font-family: var(--font-mono);
+
+    font-size: 0.8125rem;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================================
+   24. Metric cards
+   ========================================================== */
+
+:where(.navagent-v2 .page-content) .metric-card {
+
+    position: relative;
+
+    gap: 12px;
+
+    min-height: 100px;
+
+    padding: 20px;
+
+    border: 1px solid #362c43;
+
+    border-radius: 13px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #20192b,
+            #191520
+        );
+}
+
+
+:where(.navagent-v2 .page-content) .metric-label {
+
+    color: #aa9db9;
+
+    font-size: 0.8125rem;
+
+    font-weight: 500;
+
+    line-height: 1.5;
+}
+
+
+:where(.navagent-v2 .page-content) .metric-value {
+
+    color: #f0eafa;
+
+    font-size: 1.65rem;
+
+    font-weight: 650;
+
+    letter-spacing: -0.035em;
+
+    line-height: 1.2;
+}
+
+
+:where(.navagent-v2 .page-content) .metric-unit {
+
+    color: #aa9db9;
+
+    font-size: 0.8125rem;
+}
+
+
+/* Preserve semantic metric colours */
+
+:where(.navagent-v2 .page-content) .metric-success {
+
+    color: var(--color-success);
+}
+
+
+:where(.navagent-v2 .page-content) .metric-danger {
+
+    color: var(--color-danger);
+}
+
+
+:where(.navagent-v2 .page-content) .metric-warning {
+
+    color: var(--color-warning);
+}
+
+
+:where(.navagent-v2 .page-content) .metric-info {
+
+    color: var(--color-info);
+}
+
+
+/* ==========================================================
+   25. Status indicators
+   ========================================================== */
+
+:where(.navagent-v2 .page-content) .status-badge {
+
+    min-height: 25px;
+
+    padding: 4px 10px;
+
+    font-size: 0.75rem;
+
+    font-weight: 600;
+}
+
+
+:where(.navagent-v2 .page-content) .status-neutral {
+
+    color: #c4b8d2;
+
+    background: #211a2b;
+
+    border-color: #3b3048;
+}
+
+
+:where(.navagent-v2 .page-content) .status-purple {
+
+    color: #c4b5fd;
+
+    background: rgba(139, 92, 246, 0.12);
+
+    border-color: rgba(167, 139, 250, 0.28);
+}
+
+
+:where(.navagent-v2 .page-content) .neutral-count {
+
+    color: #c6b8db;
+
+    background: #241b32;
+
+    border: 1px solid #3a2d4a;
+
+    border-radius: 7px;
+}
+
+
+/* ==========================================================
+   26. Detail rows and tables
+   ========================================================== */
+
+:where(.navagent-v2 .page-content) .detail-row {
+
+    gap: 18px;
+
+    padding: 13px 0;
+
+    border-bottom: 1px solid #302638;
+
+    font-size: 0.875rem;
+
+    line-height: 1.55;
+}
+
+
+:where(.navagent-v2 .page-content) .detail-row:last-child {
+
+    border-bottom: none;
+}
+
+
+:where(.navagent-v2 .page-content) .detail-row > span:first-child,
+
+:where(.navagent-v2 .page-content) .detail-row > dt {
+
+    color: #a89cb6;
+}
+
+
+:where(.navagent-v2 .page-content) .detail-row > strong,
+
+:where(.navagent-v2 .page-content) .detail-row > dd {
+
+    color: #e9e1f1;
+}
+
+
+:where(.navagent-v2 .page-content) .detail-row .coordinate-start {
+
+    color: var(--color-start);
+}
+
+
+:where(.navagent-v2 .page-content) .detail-row .coordinate-goal {
+
+    color: var(--color-goal);
+}
+
+
+:where(.navagent-v2 .page-content) .table-container {
+
+    scrollbar-color: #51415f #100d16;
+
+    scrollbar-width: thin;
+}
+
+
+:where(.navagent-v2 .page-content) .data-table {
+
+    font-size: 0.875rem;
+
+    line-height: 1.6;
+}
+
+
+:where(.navagent-v2 .page-content) .data-table thead {
+
+    background: #211a2c;
+}
+
+
+:where(.navagent-v2 .page-content) .data-table th {
+
+    padding: 15px 20px;
+
+    color: #b5a7c5;
+
+    border-bottom: 1px solid #40324e;
+
+    font-size: 0.8125rem;
+
+    font-weight: 600;
+}
+
+
+:where(.navagent-v2 .page-content) .data-table td {
+
+    padding: 15px 20px;
+
+    color: #d3cadf;
+
+    border-bottom: 1px solid #302738;
+}
+
+
+:where(.navagent-v2 .page-content)
+.data-table tbody tr:last-child td {
+
+    border-bottom: none;
+}
+
+
+:where(.navagent-v2 .page-content)
+.data-table tbody tr:hover {
+
+    background: rgba(139, 92, 246, 0.04);
+}
+
+
+:where(.navagent-v2 .page-content)
+.data-table tbody tr.recommended-row {
+
+    background: rgba(45, 212, 191, 0.07);
+}
+
+
+:where(.navagent-v2 .page-content)
+.data-table tbody tr.selected-row {
+
+    background: rgba(139, 92, 246, 0.14);
+}
+
+
+:where(.navagent-v2 .page-content)
+.data-table tbody tr.recommended-row td:first-child {
+
+    color: var(--color-success);
+
+    font-weight: 650;
+}
+
+
+/* ==========================================================
+   27. Messages and secondary links
+   ========================================================== */
+
+:where(.navagent-v2 .page-content) .inline-error,
+
+:where(.navagent-v2 .page-content) .inline-warning,
+
+:where(.navagent-v2 .page-content) .inline-success,
+
+:where(.navagent-v2 .page-content) .inline-info {
+
+    padding: 14px 16px;
+
+    margin-top: 16px;
+
+    border-radius: 10px;
+
+    line-height: 1.7;
+}
+
+
+:where(.navagent-v2 .page-content) .help-text {
+
+    color: #a99db6;
+
+    margin-top: 14px;
+
+    font-size: 0.8125rem;
+
+    line-height: 1.75;
+}
+
+
+:where(.navagent-v2 .page-content) .text-link {
+
+    color: #bda7fc;
+
+    font-weight: 600;
+}
+
+
+:where(.navagent-v2 .page-content) .text-link:hover {
+
+    color: #e2d5ff;
+
+    text-decoration: underline;
+}
+
+
+:where(.navagent-v2 .page-content) .empty-text {
+
+    color: #a397b0;
+
+    line-height: 1.6;
+}
+
+
+/* ==========================================================
+   28. Empty and loading states
+   ========================================================== */
+
+:where(.navagent-v2 .page-content) .empty-state {
+
+    gap: 12px;
+
+    min-height: 200px;
+
+    padding: 32px 24px;
+}
+
+
+:where(.navagent-v2 .page-content) .empty-state h3 {
+
+    color: #d4c9e2;
+
+    font-size: 1rem;
+
+    font-weight: 600;
+}
+
+
+:where(.navagent-v2 .page-content) .empty-state p {
+
+    max-width: 390px;
+
+    color: #a99db6;
+
+    line-height: 1.75;
+}
+
+
+:where(.navagent-v2 .page-content) .compact-empty {
+
+    min-height: 110px;
+
+    padding: 20px 14px;
+}
+
+
+:where(.navagent-v2 .page-content) .empty-symbol {
+
+    width: 44px;
+
+    height: 44px;
+
+    color: #b29acb;
+
+    background: #21182e;
+
+    border-color: #49365d;
+
+    border-radius: 13px;
+}
+
+
+:where(.navagent-v2 .page-content) .loading-spinner {
+
+    border-color: rgba(167, 139, 250, 0.15);
+
+    border-top-color: #a78bfa;
+}
+
+
+/* ==========================================================
+   29. Structured output and legends
+   ========================================================== */
+
+:where(.navagent-v2 .page-content) .json-output {
+
+    max-height: 460px;
+
+    background: #0c0a12;
+
+    color: #d4c4f7;
+
+    border-color: #392d47;
+
+    border-radius: 11px;
+
+    padding: 18px;
+
+    font-family: var(--font-mono);
+
+    font-size: 0.8125rem;
+
+    line-height: 1.8;
+}
+
+
+:where(.navagent-v2 .page-content) .legend-item {
+
+    gap: 8px;
+
+    color: #a99db6;
+
+    font-size: 0.75rem;
+}
+
+
+/* ==========================================================
+   30. Instruction example chips
+   ========================================================== */
+
+:where(.navagent-v2 .page-content) .example-chip {
+
+    min-height: 30px;
+
+    padding: 6px 12px;
+
+    color: #c2b6d0;
+
+    background: #211a2b;
+
+    border-color: #392e46;
+
+    font-size: 0.75rem;
+}
+
+
+:where(.navagent-v2 .page-content)
+.example-chip:not(:disabled):hover {
+
+    color: #ddd0ff;
+
+    background: rgba(139, 92, 246, 0.13);
+
+    border-color: rgba(167, 139, 250, 0.38);
+}
+
+
+/* ==========================================================
+   31. Home fallback navigation icon
+   ========================================================== */
+
+.navagent-v2 .nav-icon-home::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 2px;
+
+    left: 4px;
+
+    width: 10px;
+
+    height: 10px;
+
+    border-top: 1.5px solid currentColor;
+
+    border-left: 1.5px solid currentColor;
+
+    transform: rotate(45deg);
+}
+
+
+.navagent-v2 .nav-icon-home::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 8px;
+
+    left: 4px;
+
+    width: 10px;
+
+    height: 8px;
+
+    border: 1.5px solid currentColor;
+
+    border-top: none;
+
+    border-radius: 0 0 2px 2px;
+}
+
+
+/* ==========================================================
+   32. Responsive adjustments
+   ========================================================== */
+
+@media (max-width: 1100px) {
+
+    :where(.navagent-v2:not([data-page="home"])) .panel-header {
+
+        padding: 18px 20px;
+    }
+
+    :where(.navagent-v2:not([data-page="home"])) .panel-body {
+
+        padding: 20px;
+    }
+
+    :where(.navagent-v2 .page-content) .metric-card {
+
+        padding: 16px;
+    }
+
+    :where(.navagent-v2 .page-content) .data-table th,
+
+    :where(.navagent-v2 .page-content) .data-table td {
+
+        padding: 13px 16px;
+    }
+
+}
+
+
+@media (max-width: 640px) {
+
+    :where(.navagent-v2:not([data-page="home"])) .panel {
+
+        border-radius: 13px;
+    }
+
+    :where(.navagent-v2:not([data-page="home"])) .panel-header,
+
+    :where(.navagent-v2:not([data-page="home"])) .panel-body {
+
+        padding: 16px;
+    }
+
+    :where(.navagent-v2 .page-content) .form-input,
+
+    :where(.navagent-v2 .page-content) .form-select {
+
+        min-height: 40px;
+    }
+
+    :where(.navagent-v2 .page-content) .vector-fields {
+
+        gap: 7px;
+    }
+
+    :where(.navagent-v2 .page-content)
+    .coordinate-field .form-input {
+
+        padding-left: 7px;
+
+        padding-right: 7px;
+    }
+
+    :where(.navagent-v2 .page-content) .metric-card {
+
+        min-height: 84px;
+
+        padding: 14px;
+    }
+
+    :where(.navagent-v2 .page-content) .metric-value {
+
+        font-size: 1.375rem;
+    }
+
+    :where(.navagent-v2 .page-content) .data-table th,
+
+    :where(.navagent-v2 .page-content) .data-table td {
+
+        padding: 11px 13px;
+    }
+
+    :where(.navagent-v2 .page-content) .json-output {
+
+        padding: 14px;
+
+        font-size: 0.75rem;
+    }
+
+    :where(.navagent-v2 .page-content) .status-badge {
+
+        font-size: 0.6875rem;
+    }
+
+}
+
+
+/* ==========================================================
+   33. Accessibility
+   ========================================================== */
+
+:where(.navagent-v2 .page-content) .button:focus-visible,
+
+:where(.navagent-v2 .page-content) .icon-button:focus-visible,
+
+:where(.navagent-v2 .page-content) .example-chip:focus-visible {
+
+    outline: 2px solid #c4b5fd;
+
+    outline-offset: 3px;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    :where(.navagent-v2 .page-content) .button,
+
+    :where(.navagent-v2 .page-content) .icon-button,
+
+    :where(.navagent-v2 .page-content) .form-input,
+
+    :where(.navagent-v2 .page-content) .form-select,
+
+    :where(.navagent-v2 .page-content) .form-textarea,
+
+    :where(.navagent-v2 .page-content) .example-chip {
+
+        transition: none !important;
+    }
+
+}

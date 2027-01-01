@@ -1,0 +1,765 @@
+{% extends "base.html" %}
+
+
+{% block page_description %}
+
+<p class="page-description">
+    Inspect actual agent decisions, tool calls and validation events.
+</p>
+
+{% endblock %}
+
+
+{% block header_actions %}
+
+<button
+    type="button"
+    class="button button-secondary button-small"
+    id="execution-refresh-button"
+>
+    Load Latest Run
+</button>
+
+<button
+    type="button"
+    class="button button-secondary button-small"
+    id="export-execution-button"
+    disabled
+>
+    Export Execution
+</button>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script
+    defer
+    src="{{ url_for('static', filename='js/analysis.js') }}"
+></script>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div
+    class="execution-page"
+    id="execution-inspector"
+>
+
+    <!-- ================================================
+         Execution selection
+    ================================================= -->
+
+    <section
+        class="panel execution-selection-panel"
+        aria-labelledby="execution-selection-heading"
+    >
+
+        <div class="panel-header">
+
+            <div>
+
+                <h2
+                    class="panel-title"
+                    id="execution-selection-heading"
+                >
+                    Execution Record
+                </h2>
+
+                <p class="panel-subtitle">
+
+                    Inspect a recorded navigation execution
+                    from the active session.
+
+                </p>
+
+            </div>
+
+            <span
+                class="status-badge status-neutral"
+                id="execution-record-status"
+            >
+                No execution loaded
+            </span>
+
+        </div>
+
+        <div class="panel-body">
+
+            <form
+                class="execution-lookup-form"
+                id="execution-lookup-form"
+            >
+
+                <div class="form-group execution-id-field">
+
+                    <label for="execution-run-id">
+                        Run identifier
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-input monospace-input"
+                        id="execution-run-id"
+                        placeholder="Enter an execution run ID"
+                        maxlength="32"
+                        pattern="[a-f0-9]{32}"
+                        required
+                    >
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="button button-secondary"
+                    id="execution-load-button"
+                >
+                    Load Run
+                </button>
+
+            </form>
+
+            <div
+                class="inline-error"
+                id="execution-page-error"
+                role="alert"
+                hidden
+            ></div>
+
+            <div
+                class="execution-summary"
+                id="execution-summary"
+                hidden
+            >
+
+                <div class="execution-request">
+
+                    <span class="detail-label">
+                        Navigation instruction
+                    </span>
+
+                    <p id="execution-request-text"></p>
+
+                </div>
+
+                <div class="execution-metadata-grid">
+
+                    <div class="execution-metadata-item">
+
+                        <span class="detail-label">
+                            Scene
+                        </span>
+
+                        <strong id="execution-scene-id">
+                            —
+                        </strong>
+
+                    </div>
+
+                    <div class="execution-metadata-item">
+
+                        <span class="detail-label">
+                            Result status
+                        </span>
+
+                        <strong id="execution-result-status">
+                            —
+                        </strong>
+
+                    </div>
+
+                    <div class="execution-metadata-item">
+
+                        <span class="detail-label">
+                            Started
+                        </span>
+
+                        <strong id="execution-started-at">
+                            —
+                        </strong>
+
+                    </div>
+
+                    <div class="execution-metadata-item">
+
+                        <span class="detail-label">
+                            Duration
+                        </span>
+
+                        <strong id="execution-duration">
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================================================
+         Execution statistics
+    ================================================= -->
+
+    <section
+        class="execution-statistics"
+        aria-label="Execution statistics"
+    >
+
+        <div class="metric-card execution-metric">
+
+            <span class="metric-label">
+                Recorded events
+            </span>
+
+            <strong
+                class="metric-value metric-info"
+                id="execution-total-events"
+            >
+                —
+            </strong>
+
+        </div>
+
+        <div class="metric-card execution-metric">
+
+            <span class="metric-label">
+                LLM calls
+            </span>
+
+            <strong
+                class="metric-value"
+                id="execution-llm-calls"
+            >
+                —
+            </strong>
+
+        </div>
+
+        <div class="metric-card execution-metric">
+
+            <span class="metric-label">
+                Tool calls
+            </span>
+
+            <strong
+                class="metric-value"
+                id="execution-tool-calls"
+            >
+                —
+            </strong>
+
+        </div>
+
+        <div class="metric-card execution-metric">
+
+            <span class="metric-label">
+                Validation events
+            </span>
+
+            <strong
+                class="metric-value"
+                id="execution-validations"
+            >
+                —
+            </strong>
+
+        </div>
+
+        <div class="metric-card execution-metric">
+
+            <span class="metric-label">
+                Retry events
+            </span>
+
+            <strong
+                class="metric-value metric-warning"
+                id="execution-retries"
+            >
+                —
+            </strong>
+
+        </div>
+
+        <div class="metric-card execution-metric">
+
+            <span class="metric-label">
+                Planning attempts
+            </span>
+
+            <strong
+                class="metric-value"
+                id="execution-attempts"
+            >
+                —
+            </strong>
+
+        </div>
+
+    </section>
+
+    <!-- ================================================
+         Candidate validation summary
+    ================================================= -->
+
+    <section
+        class="panel candidate-summary-panel"
+        aria-labelledby="candidate-validation-heading"
+    >
+
+        <div class="panel-header">
+
+            <h2
+                class="panel-title"
+                id="candidate-validation-heading"
+            >
+                Candidate Validation
+            </h2>
+
+        </div>
+
+        <div class="panel-body">
+
+            <div class="validation-metrics">
+
+                <div class="validation-metric">
+
+                    <span class="validation-dot validation-valid"></span>
+
+                    <div>
+
+                        <span class="metric-label">
+                            Passed validations
+                        </span>
+
+                        <strong
+                            class="metric-value metric-success"
+                            id="execution-passed-validations"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="validation-metric">
+
+                    <span class="validation-dot validation-rejected"></span>
+
+                    <div>
+
+                        <span class="metric-label">
+                            Rejected validations
+                        </span>
+
+                        <strong
+                            class="metric-value metric-danger"
+                            id="execution-rejected-validations"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="validation-metric">
+
+                    <span class="validation-dot validation-final"></span>
+
+                    <div>
+
+                        <span class="metric-label">
+                            Final valid routes
+                        </span>
+
+                        <strong
+                            class="metric-value"
+                            id="execution-final-routes"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================================================
+         Execution timeline and event inspector
+    ================================================= -->
+
+    <div class="execution-inspector-layout">
+
+        <!-- ============================================
+             Event timeline
+        ============================================= -->
+
+        <section
+            class="panel timeline-panel"
+            aria-labelledby="timeline-heading"
+        >
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2
+                        class="panel-title"
+                        id="timeline-heading"
+                    >
+                        Execution Timeline
+                    </h2>
+
+                    <span
+                        class="panel-subtitle"
+                        id="timeline-event-count"
+                    >
+                        No events loaded
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="timeline-toolbar">
+
+                <div class="form-group timeline-filter">
+
+                    <label
+                        class="sr-only"
+                        for="event-type-filter"
+                    >
+                        Filter event category
+                    </label>
+
+                    <select
+                        class="form-select"
+                        id="event-type-filter"
+                    >
+
+                        <option value="all">
+                            All events
+                        </option>
+
+                        <option value="llm">
+                            LLM interactions
+                        </option>
+
+                        <option value="tool">
+                            Tool operations
+                        </option>
+
+                        <option value="validation">
+                            Route validations
+                        </option>
+
+                        <option value="retry">
+                            Retries and corrections
+                        </option>
+
+                        <option value="decision">
+                            Decisions and infeasibility
+                        </option>
+
+                        <option value="lifecycle">
+                            Execution lifecycle
+                        </option>
+
+                        <option value="other">
+                            Other events
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group timeline-search">
+
+                    <label
+                        class="sr-only"
+                        for="event-search-input"
+                    >
+                        Search execution events
+                    </label>
+
+                    <input
+                        type="search"
+                        class="form-input"
+                        id="event-search-input"
+                        placeholder="Search events..."
+                        autocomplete="off"
+                    >
+
+                </div>
+
+            </div>
+
+            <div
+                class="timeline-content"
+                id="execution-timeline"
+                aria-label="Recorded execution events"
+            >
+
+                <div class="empty-state">
+
+                    <div
+                        class="empty-symbol empty-symbol-timeline"
+                        aria-hidden="true"
+                    ></div>
+
+                    <h3>No execution events</h3>
+
+                    <p>
+
+                        Run the navigation agent from
+                        the Workspace to inspect its
+                        recorded execution.
+
+                    </p>
+
+                    <a
+                        class="button button-secondary"
+                        href="{{ url_for('workspace') }}"
+                    >
+                        Open Workspace
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ============================================
+             Selected event details
+        ============================================= -->
+
+        <section
+            class="panel event-detail-panel"
+            aria-labelledby="event-detail-heading"
+        >
+
+            <div class="panel-header">
+
+                <h2
+                    class="panel-title"
+                    id="event-detail-heading"
+                >
+                    Event Details
+                </h2>
+
+                <button
+                    type="button"
+                    class="button button-secondary button-small"
+                    id="copy-event-json-button"
+                    disabled
+                >
+                    Copy JSON
+                </button>
+
+            </div>
+
+            <div
+                class="panel-body event-detail-body"
+                id="event-detail-content"
+            >
+
+                <!-- Empty detail state -->
+
+                <div
+                    class="empty-state compact-empty"
+                    id="event-detail-empty"
+                >
+
+                    <h3>Select an event</h3>
+
+                    <p>
+
+                        Choose a recorded event from
+                        the execution timeline.
+
+                    </p>
+
+                </div>
+
+                <!-- Event information -->
+
+                <div
+                    class="selected-event"
+                    id="selected-event"
+                    hidden
+                >
+
+                    <span
+                        class="status-badge status-neutral"
+                        id="selected-event-category"
+                    >
+                        Event
+                    </span>
+
+                    <h3 id="selected-event-title">
+                        —
+                    </h3>
+
+                    <p
+                        class="event-description"
+                        id="selected-event-description"
+                    ></p>
+
+                    <dl class="event-metadata">
+
+                        <div class="detail-row">
+
+                            <dt>Recorded event</dt>
+
+                            <dd id="selected-event-name">
+                                —
+                            </dd>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <dt>Timestamp</dt>
+
+                            <dd id="selected-event-time">
+                                —
+                            </dd>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <dt>Event position</dt>
+
+                            <dd id="selected-event-index">
+                                —
+                            </dd>
+
+                        </div>
+
+                    </dl>
+
+                    <h4 class="event-json-heading">
+                        Recorded Event Data
+                    </h4>
+
+                    <pre
+                        class="json-output event-json-output"
+                        id="selected-event-json"
+                        tabindex="0"
+                        aria-label="Selected event JSON data"
+                    ></pre>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- ================================================
+         Final recorded outcome
+    ================================================= -->
+
+    <section
+        class="panel final-outcome-panel"
+        id="execution-final-outcome"
+        aria-labelledby="final-outcome-heading"
+        hidden
+    >
+
+        <div class="panel-header">
+
+            <h2
+                class="panel-title"
+                id="final-outcome-heading"
+            >
+                Final Outcome
+            </h2>
+
+            <a
+                class="button button-secondary button-small"
+                id="execution-analysis-link"
+                href="{{ url_for('analysis') }}"
+            >
+                Route Analysis
+            </a>
+
+        </div>
+
+        <div class="panel-body">
+
+            <p
+                class="outcome-explanation"
+                id="execution-outcome-explanation"
+            ></p>
+
+            <div
+                class="outcome-error"
+                id="execution-outcome-error"
+                role="status"
+                hidden
+            ></div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- ====================================================
+     Dynamic timeline event template
+===================================================== -->
+
+<template id="timeline-event-template">
+
+    <button
+        type="button"
+        class="timeline-event"
+        aria-pressed="false"
+    >
+
+        <span
+            class="timeline-marker"
+            aria-hidden="true"
+        ></span>
+
+        <span class="timeline-event-content">
+
+            <span class="timeline-event-heading">
+
+                <strong class="timeline-event-title"></strong>
+
+                <span class="timeline-event-time"></span>
+
+            </span>
+
+            <span class="timeline-event-description"></span>
+
+            <span
+                class="timeline-event-category status-badge"
+            ></span>
+
+        </span>
+
+    </button>
+
+</template>
+
+{% endblock %}

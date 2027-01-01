@@ -1,0 +1,44 @@
+{
+  "id": "vertical_bypass",
+  "bounds": {
+    "min": [
+      0,
+      0,
+      0
+    ],
+    "max": [
+      20,
+      14,
+      8
+    ]
+  },
+  "start": [
+    2,
+    7,
+    1.5
+  ],
+  "goal": [
+    18,
+    7,
+    1.5
+  ],
+  "max_altitude": 5,
+  "max_distance": 35,
+  "clearance": 0.5,
+  "obstacles": [
+    {
+      "id": "Low_partition",
+      "min": [
+        8,
+        0,
+        0
+      ],
+      "max": [
+        12,
+        14,
+        3
+      ]
+    }
+  ],
+  "preference": "shortest"
+}

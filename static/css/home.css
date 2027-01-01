@@ -1,0 +1,3955 @@
+
+/* ==========================================================
+   NavAgent V2
+   Home Page Design System
+
+   01. Page foundation
+   02. Hero section
+   03. Hero typography and actions
+   04. Navigation illustration
+   05. SVG illustration styling
+   06. Section headings
+   07. Bento feature grid
+   08. Feature card decoration
+   09. Technical approach
+   10. Agent workflow
+   11. Call to action
+   12. Footer
+   13. Responsive layout
+   14. Accessibility
+   ========================================================== */
+
+
+/* ==========================================================
+   01. Page foundation
+   ========================================================== */
+
+.home-page {
+
+    --home-violet: #a78bfa;
+
+    --home-lavender: #c4b5fd;
+
+    --home-purple: #7c3aed;
+
+    --home-teal: #2dd4bf;
+
+    --home-border: #302739;
+
+    --home-surface: #14111b;
+
+    --home-section-gap: 64px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: var(--home-section-gap);
+
+    width: 100%;
+
+    max-width: 1480px;
+
+    min-width: 0;
+
+    margin: 0 auto;
+
+    padding: 8px 0 0;
+}
+
+
+.home-page a {
+
+    text-decoration: none;
+}
+
+
+/* ==========================================================
+   02. Hero section
+   ========================================================== */
+
+.home-hero {
+
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.05fr);
+
+    align-items: center;
+
+    gap: clamp(28px, 4vw, 64px);
+
+    min-height: 430px;
+
+    padding: clamp(28px, 4vw, 60px);
+
+    border: 1px solid #30263c;
+
+    border-radius: 24px;
+
+    background:
+
+        radial-gradient(
+            ellipse at 94% 0%,
+            rgba(124, 58, 237, 0.18),
+            transparent 58%
+        ),
+
+        radial-gradient(
+            ellipse at 76% 100%,
+            rgba(20, 184, 166, 0.06),
+            transparent 55%
+        ),
+
+        linear-gradient(
+            135deg,
+            #110e18,
+            #0c0a12 52%,
+            #100d18
+        );
+
+    overflow: hidden;
+}
+
+
+.home-hero-content {
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 18px;
+
+    min-width: 0;
+
+    z-index: 1;
+}
+
+
+/* ==========================================================
+   03. Hero typography and actions
+   ========================================================== */
+
+.home-hero-eyebrow {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    color: var(--home-lavender);
+
+    font-size: 0.8125rem;
+
+    font-weight: 550;
+
+    letter-spacing: 0.025em;
+}
+
+
+.home-hero-status {
+
+    display: inline-block;
+
+    flex: 0 0 7px;
+
+    width: 7px;
+
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--home-violet);
+
+    box-shadow:
+        0 0 10px rgba(167, 139, 250, 0.4);
+}
+
+
+.home-hero-title {
+
+    color: #f3eaff;
+
+    font-size: clamp(3.6rem, 6.6vw, 6.5rem);
+
+    font-weight: 750;
+
+    line-height: 0.98;
+
+    letter-spacing: -0.065em;
+
+    background:
+        linear-gradient(
+            110deg,
+            #ffffff 5%,
+            #e9e0ff 35%,
+            #c4b5fd 65%,
+            #a78bfa 100%
+        );
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    margin: 4px 0 0;
+}
+
+
+.home-hero-headline {
+
+    color: #f5f3f8;
+
+    font-size: clamp(1.6rem, 2.5vw, 2.45rem);
+
+    font-weight: 650;
+
+    line-height: 1.2;
+
+    letter-spacing: -0.035em;
+}
+
+
+.home-hero-description {
+
+    max-width: 520px;
+
+    color: #b6adbf;
+
+    font-size: 0.96875rem;
+
+    line-height: 1.85;
+}
+
+
+.home-hero-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 8px;
+}
+
+
+.home-primary-action,
+
+.home-secondary-action {
+
+    min-height: 46px;
+
+    padding: 12px 20px;
+
+    border-radius: 10px;
+
+    font-size: 0.875rem;
+
+    font-weight: 600;
+}
+
+
+.home-page .button-primary {
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            110deg,
+            #6d28d9,
+            #7c3aed
+        );
+
+    border: 1px solid #8b5cf6;
+
+    box-shadow:
+        0 5px 20px rgba(109, 40, 217, 0.12);
+
+    transition:
+        background 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        transform 180ms ease;
+}
+
+
+.home-page .button-primary:hover {
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            110deg,
+            #7c3aed,
+            #8b5cf6
+        );
+
+    border-color: #a78bfa;
+
+    box-shadow:
+        0 6px 24px rgba(124, 58, 237, 0.25);
+
+    transform: translateY(-2px);
+}
+
+
+.home-page .button-primary:active {
+
+    transform: translateY(0);
+}
+
+
+.home-secondary-action {
+
+    color: #e0d6ef;
+
+    background: rgba(255, 255, 255, 0.025);
+
+    border-color: #44354f;
+}
+
+
+.home-secondary-action:hover {
+
+    color: #ffffff;
+
+    background: #241a32;
+
+    border-color: #8062ac;
+}
+
+
+/* ==========================================================
+   04. Navigation illustration
+   ========================================================== */
+
+.home-hero-visual {
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    gap: 14px;
+
+    min-width: 0;
+
+    margin: 0;
+
+    isolation: isolate;
+}
+
+
+.home-visual-glow {
+
+    position: absolute;
+
+    inset: -40px;
+
+    z-index: -1;
+
+    pointer-events: none;
+
+    background:
+
+        radial-gradient(
+            ellipse at 65% 25%,
+            rgba(124, 58, 237, 0.23),
+            transparent 60%
+        ),
+
+        radial-gradient(
+            ellipse at 30% 80%,
+            rgba(45, 212, 191, 0.12),
+            transparent 60%
+        );
+}
+
+
+.home-visual-frame {
+
+    position: relative;
+
+    min-width: 0;
+
+    padding: 18px 18px 14px;
+
+    border: 1px solid #4b3760;
+
+    border-radius: 18px;
+
+    background:
+
+        radial-gradient(
+            ellipse at 50% 35%,
+            rgba(124, 58, 237, 0.08),
+            transparent 65%
+        ),
+
+        linear-gradient(
+            145deg,
+            #100d18,
+            #0b0a11
+        );
+
+    box-shadow:
+
+        0 12px 35px rgba(0, 0, 0, 0.24),
+
+        0 0 30px rgba(124, 58, 237, 0.08),
+
+        inset 0 0 30px rgba(255, 255, 255, 0.015);
+
+    overflow: hidden;
+}
+
+
+.home-navigation-art {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    aspect-ratio: 14 / 9;
+}
+
+
+.home-visual-caption {
+
+    color: #93899f;
+
+    font-size: 0.75rem;
+
+    text-align: center;
+
+    line-height: 1.5;
+}
+
+
+.home-visual-legend {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px 24px;
+
+    padding-top: 14px;
+
+    border-top: 1px solid #282132;
+}
+
+
+.home-legend-item {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    color: #a79db4;
+
+    font-size: 0.6875rem;
+
+    white-space: nowrap;
+}
+
+
+.home-legend-line {
+
+    display: inline-block;
+
+    width: 19px;
+
+    height: 0;
+
+    border-top: 2px solid;
+}
+
+
+.home-legend-primary {
+
+    border-color: var(--home-teal);
+}
+
+
+.home-legend-alternative {
+
+    border-color: var(--home-violet);
+
+    border-top-style: dashed;
+}
+
+
+.home-legend-obstacle {
+
+    width: 9px;
+
+    height: 9px;
+
+    border: 1px solid #a78bfa;
+
+    border-radius: 2px;
+
+    background: rgba(139, 92, 246, 0.22);
+}
+
+
+/* ==========================================================
+   05. SVG illustration styling
+   ========================================================== */
+
+.home-art-floor {
+
+    fill: rgba(124, 58, 237, 0.045);
+
+    stroke: rgba(167, 139, 250, 0.16);
+
+    stroke-width: 1;
+}
+
+
+.home-art-grid {
+
+    fill: none;
+
+    stroke: #392d50;
+
+    stroke-width: 0.8;
+
+    opacity: 0.7;
+}
+
+
+.home-art-bounds {
+
+    fill: none;
+
+    stroke: #68577e;
+
+    stroke-width: 1.15;
+
+    opacity: 0.7;
+}
+
+
+.home-art-obstacle-front {
+
+    fill: rgba(124, 58, 237, 0.20);
+
+    stroke: #ac91df;
+
+    stroke-width: 1.2;
+}
+
+
+.home-art-obstacle-side {
+
+    fill: rgba(99, 64, 166, 0.14);
+
+    stroke: #957ac7;
+
+    stroke-width: 1.2;
+}
+
+
+.home-art-obstacle-top {
+
+    fill: rgba(167, 139, 250, 0.13);
+
+    stroke: #bea5f0;
+
+    stroke-width: 1.2;
+}
+
+
+.home-art-obstacle-outline {
+
+    fill: none;
+
+    stroke: #88739f;
+
+    stroke-width: 0.8;
+
+    opacity: 0.6;
+}
+
+
+.home-art-route-alternative {
+
+    fill: none;
+
+    stroke: #a78bfa;
+
+    stroke-width: 1.8;
+
+    stroke-dasharray: 6 5;
+
+    stroke-linejoin: round;
+
+    opacity: 0.8;
+}
+
+
+.home-art-route-glow {
+
+    fill: none;
+
+    stroke: rgba(45, 212, 191, 0.16);
+
+    stroke-width: 9;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+}
+
+
+.home-art-route-primary {
+
+    fill: none;
+
+    stroke: #42e5cd;
+
+    stroke-width: 2.8;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+}
+
+
+.home-art-waypoints {
+
+    fill: #72f4e1;
+
+    stroke: #123b38;
+
+    stroke-width: 1.1;
+}
+
+
+.home-art-start-ring {
+
+    fill: rgba(45, 212, 191, 0.08);
+
+    stroke: #2dd4bf;
+
+    stroke-width: 0.9;
+}
+
+
+.home-art-start {
+
+    fill: #2dd4bf;
+
+    stroke: #c0fff4;
+
+    stroke-width: 1;
+}
+
+
+.home-art-goal-ring {
+
+    fill: rgba(255, 255, 255, 0.06);
+
+    stroke: #bdb2d1;
+
+    stroke-width: 0.9;
+}
+
+
+.home-art-goal {
+
+    fill: #f5f1ff;
+
+    stroke: #c4b5fd;
+
+    stroke-width: 1;
+}
+
+
+.home-art-label {
+
+    fill: #e2dcec;
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    font-family: var(--font-sans);
+}
+
+
+.home-art-label-start {
+
+    fill: #5eead4;
+}
+
+
+.home-art-axes {
+
+    fill: none;
+
+    stroke-width: 1.6;
+
+    stroke-linecap: round;
+}
+
+
+.home-art-axis-x {
+
+    stroke: #8b5cf6;
+}
+
+
+.home-art-axis-y {
+
+    stroke: #2dd4bf;
+}
+
+
+.home-art-axis-z {
+
+    stroke: #c4b5fd;
+}
+
+
+.home-art-axis-label {
+
+    fill: #a99abb;
+
+    font-size: 10px;
+
+    stroke: none;
+}
+
+
+/* ==========================================================
+   06. Section headings
+   ========================================================== */
+
+.home-section {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 26px;
+
+    min-width: 0;
+}
+
+
+.home-section-heading {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 9px;
+
+    max-width: 850px;
+}
+
+
+.home-section-heading h2 {
+
+    color: #f2eff7;
+
+    font-size: clamp(1.55rem, 2.5vw, 2.3rem);
+
+    font-weight: 650;
+
+    letter-spacing: -0.04em;
+
+    line-height: 1.25;
+}
+
+
+.home-section-heading p {
+
+    max-width: 760px;
+
+    color: #a79db2;
+
+    font-size: 0.9375rem;
+
+    line-height: 1.7;
+}
+
+
+/* ==========================================================
+   07. Bento feature grid
+   ========================================================== */
+
+.home-bento-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.35fr)
+        minmax(0, 1fr);
+
+    grid-template-areas:
+
+        "workspace scene"
+
+        "workspace analysis"
+
+        "execution execution";
+
+    gap: 20px;
+}
+
+
+.home-feature-card {
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    min-width: 0;
+
+    min-height: 210px;
+
+    padding: 28px;
+
+    border: 1px solid var(--home-border);
+
+    border-radius: 18px;
+
+    background: var(--home-surface);
+
+    overflow: hidden;
+
+    transition:
+        border-color 200ms ease,
+        background-color 200ms ease,
+        transform 200ms ease,
+        box-shadow 200ms ease;
+}
+
+
+.home-feature-card:hover {
+
+    border-color: #7855a8;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+
+.home-card-workspace {
+
+    grid-area: workspace;
+
+    min-height: 440px;
+
+    padding: 36px;
+
+    background:
+
+        radial-gradient(
+            ellipse at 100% 5%,
+            rgba(124, 58, 237, 0.22),
+            transparent 65%
+        ),
+
+        linear-gradient(
+            145deg,
+            #1c1429,
+            #110e19 75%
+        );
+}
+
+
+.home-card-scene {
+
+    grid-area: scene;
+
+    background:
+        linear-gradient(
+            125deg,
+            #181320,
+            #121019
+        );
+}
+
+
+.home-card-analysis {
+
+    grid-area: analysis;
+
+    border-color: #25413e;
+
+    background:
+
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(20, 184, 166, 0.13),
+            transparent 60%
+        ),
+
+        linear-gradient(
+            135deg,
+            #12171c,
+            #101216
+        );
+}
+
+
+.home-card-analysis:hover {
+
+    border-color: #378c82;
+}
+
+
+.home-card-execution {
+
+    grid-area: execution;
+
+    display: grid;
+
+    grid-template-columns:
+        auto
+        minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 24px;
+
+    min-height: 150px;
+
+    background:
+        linear-gradient(
+            110deg,
+            #17121f,
+            #121019
+        );
+}
+
+
+.home-feature-icon {
+
+    position: relative;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-shrink: 0;
+
+    width: 48px;
+
+    height: 48px;
+
+    color: #c4b5fd;
+
+    background: rgba(139, 92, 246, 0.12);
+
+    border: 1px solid rgba(167, 139, 250, 0.25);
+
+    border-radius: 13px;
+
+    z-index: 1;
+}
+
+
+.home-feature-icon .nav-icon {
+
+    transform: scale(1.15);
+}
+
+
+.home-card-workspace .home-feature-icon {
+
+    width: 68px;
+
+    height: 68px;
+
+    border-radius: 18px;
+}
+
+
+.home-card-workspace .home-feature-icon .nav-icon {
+
+    transform: scale(1.6);
+}
+
+
+.home-card-analysis .home-feature-icon {
+
+    color: #5eead4;
+
+    background: rgba(45, 212, 191, 0.08);
+
+    border-color: rgba(45, 212, 191, 0.2);
+}
+
+
+.home-feature-content {
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 11px;
+
+    min-width: 0;
+
+    z-index: 1;
+}
+
+
+.home-feature-content h3 {
+
+    color: #f0edf6;
+
+    font-size: 1.3rem;
+
+    font-weight: 650;
+
+    line-height: 1.3;
+
+    letter-spacing: -0.025em;
+}
+
+
+.home-card-workspace h3 {
+
+    font-size: clamp(1.6rem, 2.7vw, 2.25rem);
+}
+
+
+.home-feature-content p {
+
+    max-width: 600px;
+
+    color: #ada3b9;
+
+    font-size: 0.875rem;
+
+    line-height: 1.7;
+}
+
+
+.home-card-workspace .home-feature-content p {
+
+    max-width: 470px;
+
+    font-size: 0.96875rem;
+}
+
+
+.home-card-execution .home-feature-content p {
+
+    max-width: 900px;
+}
+
+
+.home-feature-link {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: #bca7ff;
+
+    font-size: 0.8125rem;
+
+    font-weight: 600;
+
+    margin-top: 6px;
+}
+
+
+.home-feature-link span {
+
+    transition: transform 200ms ease;
+}
+
+
+.home-feature-card:hover .home-feature-link span {
+
+    transform: translateX(4px);
+}
+
+
+.home-card-analysis .home-feature-link {
+
+    color: #5eead4;
+}
+
+
+/* ==========================================================
+   08. Feature card decoration
+   ========================================================== */
+
+.home-card-decoration {
+
+    position: absolute;
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+
+.home-decoration-workspace {
+
+    top: 8px;
+
+    right: -55px;
+
+    width: 310px;
+
+    height: 310px;
+
+    opacity: 0.5;
+}
+
+
+.home-orbit {
+
+    position: absolute;
+
+    top: 50%;
+
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border: 1px solid rgba(167, 139, 250, 0.25);
+
+    border-radius: 50%;
+}
+
+
+.home-orbit-one {
+
+    width: 290px;
+
+    height: 290px;
+}
+
+
+.home-orbit-two {
+
+    width: 230px;
+
+    height: 230px;
+
+    border-style: dashed;
+}
+
+
+.home-orbit-three {
+
+    width: 165px;
+
+    height: 165px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(124, 58, 237, 0.12),
+            transparent 70%
+        );
+}
+
+
+.home-orbit-core {
+
+    position: absolute;
+
+    top: 50%;
+
+    left: 50%;
+
+    width: 75px;
+
+    height: 75px;
+
+    transform:
+        translate(-50%, -50%)
+        rotate(45deg);
+
+    background: rgba(124, 58, 237, 0.08);
+
+    border: 1px solid rgba(167, 139, 250, 0.42);
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 0 45px rgba(124, 58, 237, 0.12);
+}
+
+
+/* ==========================================================
+   09. Technical approach
+   ========================================================== */
+
+.home-approach-grid {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+}
+
+
+.home-approach-card {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+    min-width: 0;
+
+    min-height: 170px;
+
+    padding: 26px;
+
+    border: 1px solid #2c2636;
+
+    border-left: 2px solid #7650ad;
+
+    border-radius: 14px;
+
+    background: #131019;
+}
+
+
+.home-approach-card:nth-child(3) {
+
+    border-left-color: #2dd4bf;
+}
+
+
+.home-approach-card h3 {
+
+    color: #e9e3f1;
+
+    font-size: 1.0625rem;
+
+    font-weight: 600;
+
+    line-height: 1.4;
+}
+
+
+.home-approach-card p {
+
+    color: #aaa0b6;
+
+    font-size: 0.875rem;
+
+    line-height: 1.75;
+}
+
+
+/* ==========================================================
+   10. Agent workflow
+   ========================================================== */
+
+.home-workflow-grid {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(5, minmax(0, 1fr));
+
+    gap: 16px;
+
+    list-style: none;
+}
+
+
+.home-workflow-step {
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+    min-width: 0;
+
+    min-height: 210px;
+
+    padding: 22px;
+
+    border: 1px solid #30273b;
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #18121f,
+            #110f16
+        );
+}
+
+
+.home-step-index {
+
+    color: #af91ed;
+
+    font-size: 1.6rem;
+
+    font-weight: 650;
+
+    line-height: 1;
+
+    letter-spacing: -0.06em;
+}
+
+
+.home-workflow-step h3 {
+
+    color: #ece7f5;
+
+    font-size: 1.05rem;
+
+    font-weight: 600;
+}
+
+
+.home-workflow-step p {
+
+    color: #aaa0b5;
+
+    font-size: 0.8125rem;
+
+    line-height: 1.75;
+}
+
+
+/* ==========================================================
+   11. Application entry point
+   ========================================================== */
+
+.home-cta {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 24px;
+
+    min-width: 0;
+
+    padding: clamp(26px, 4vw, 44px);
+
+    border: 1px solid #48345e;
+
+    border-radius: 18px;
+
+    background:
+
+        radial-gradient(
+            ellipse at 100% 50%,
+            rgba(124, 58, 237, 0.18),
+            transparent 65%
+        ),
+
+        #17111f;
+}
+
+
+.home-cta-content {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    min-width: 0;
+}
+
+
+.home-cta h2 {
+
+    color: #f3edf8;
+
+    font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+
+    font-weight: 650;
+
+    letter-spacing: -0.03em;
+
+    line-height: 1.3;
+}
+
+
+.home-cta p {
+
+    color: #b4a9c2;
+
+    font-size: 0.875rem;
+
+    line-height: 1.7;
+}
+
+
+.home-cta .button {
+
+    min-height: 46px;
+
+    padding: 12px 20px;
+
+    border-radius: 9px;
+}
+
+
+/* ==========================================================
+   12. Home page footer
+   ========================================================== */
+
+.home-footer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    padding: 24px 0 8px;
+
+    border-top: 1px solid #2c2534;
+}
+
+
+.home-footer-brand {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+
+.home-footer-brand strong {
+
+    color: #e5dcef;
+
+    font-size: 1.1rem;
+
+    font-weight: 650;
+}
+
+
+.home-footer-brand span,
+
+.home-footer-version {
+
+    color: #968ba3;
+
+    font-size: 0.75rem;
+
+    line-height: 1.5;
+}
+
+
+/* ==========================================================
+   13. Responsive layout
+   ========================================================== */
+
+@media (max-width: 1200px) {
+
+    .home-page {
+
+        --home-section-gap: 52px;
+    }
+
+    .home-hero {
+
+        min-height: 390px;
+
+        gap: 30px;
+
+        padding: 36px;
+    }
+
+    .home-hero-title {
+
+        font-size: clamp(3.5rem, 6.5vw, 5.5rem);
+    }
+
+    .home-workflow-step {
+
+        padding: 18px;
+    }
+
+}
+
+
+@media (max-width: 1000px) {
+
+    .home-hero {
+
+        grid-template-columns:
+
+            minmax(0, 1fr)
+
+            minmax(0, 0.95fr);
+
+        padding: 30px;
+
+        gap: 24px;
+    }
+
+    .home-hero-description {
+
+        font-size: 0.875rem;
+    }
+
+    .home-visual-frame {
+
+        padding: 10px;
+    }
+
+    .home-visual-legend {
+
+        gap: 8px 13px;
+    }
+
+    .home-workflow-grid {
+
+        grid-template-columns:
+
+            repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+@media (max-width: 800px) {
+
+    .home-page {
+
+        --home-section-gap: 42px;
+    }
+
+    .home-hero {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 35px;
+    }
+
+    .home-hero-content {
+
+        gap: 16px;
+    }
+
+    .home-hero-title {
+
+        font-size: clamp(3.5rem, 10vw, 5rem);
+    }
+
+    .home-hero-visual {
+
+        max-width: 580px;
+
+        width: 100%;
+
+        margin: 0 auto;
+    }
+
+    .home-bento-grid {
+
+        grid-template-columns:
+
+            repeat(2, minmax(0, 1fr));
+
+        grid-template-areas:
+
+            "workspace workspace"
+
+            "scene analysis"
+
+            "execution execution";
+    }
+
+    .home-card-workspace {
+
+        min-height: 320px;
+    }
+
+    .home-feature-card {
+
+        padding: 24px;
+    }
+
+}
+
+
+@media (max-width: 560px) {
+
+    .home-page {
+
+        --home-section-gap: 36px;
+
+        padding-top: 0;
+    }
+
+    .home-hero {
+
+        padding: 24px 20px;
+
+        gap: 26px;
+
+        border-radius: 18px;
+    }
+
+    .home-hero-title {
+
+        font-size: clamp(2.8rem, 12vw, 4.1rem);
+    }
+
+    .home-hero-headline {
+
+        font-size: 1.5rem;
+    }
+
+    .home-hero-actions {
+
+        align-items: stretch;
+
+        width: 100%;
+
+        flex-direction: column;
+    }
+
+    .home-primary-action,
+
+    .home-secondary-action {
+
+        width: 100%;
+    }
+
+    .home-visual-frame {
+
+        padding: 8px;
+
+        border-radius: 12px;
+    }
+
+    .home-visual-legend {
+
+        gap: 8px 12px;
+
+        padding-top: 10px;
+    }
+
+    .home-legend-item {
+
+        font-size: 0.625rem;
+    }
+
+    .home-bento-grid {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        grid-template-areas:
+
+            "workspace"
+
+            "scene"
+
+            "analysis"
+
+            "execution";
+
+        gap: 14px;
+    }
+
+    .home-card-workspace {
+
+        min-height: 300px;
+    }
+
+    .home-card-execution {
+
+        display: flex;
+
+        align-items: flex-start;
+    }
+
+    .home-decoration-workspace {
+
+        right: -90px;
+
+        opacity: 0.3;
+    }
+
+    .home-approach-grid,
+
+    .home-workflow-grid {
+
+        grid-template-columns:
+
+            minmax(0, 1fr);
+
+        gap: 14px;
+    }
+
+    .home-approach-card,
+
+    .home-workflow-step {
+
+        min-height: 0;
+    }
+
+    .home-cta {
+
+        padding: 24px;
+    }
+
+    .home-cta .button {
+
+        width: 100%;
+
+        white-space: normal;
+    }
+
+    .home-footer {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+}
+
+
+/* ==========================================================
+   14. Accessibility
+   ========================================================== */
+
+.home-feature-card:focus-visible,
+
+.home-page .button:focus-visible {
+
+    outline: 2px solid #c4b5fd;
+
+    outline-offset: 4px;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .home-feature-card,
+
+    .home-feature-link span,
+
+    .home-page .button {
+
+        transition: none !important;
+    }
+
+    .home-feature-card:hover,
+
+    .home-page .button:hover,
+
+    .home-feature-card:hover .home-feature-link span {
+
+        transform: none;
+    }
+
+}
+
+
+
+
+/* ============================================================
+   NAVION - Premium Hero Artwork
+   ============================================================ */
+
+.home-hero-visual {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+.home-visual-frame.navion-hero-frame {
+    position: relative;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 24px;
+}
+
+.navion-hero-image {
+    position: relative;
+    display: block;
+
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    border-radius: 24px;
+    user-select: none;
+
+    transition: transform 0.45s ease;
+    transform: scale(1.17);
+    transform-origin: center center;
+}
+
+.navion-hero-frame:hover .navion-hero-image {
+    transform: scale(1.23);
+}
+
+@media (max-width: 768px) {
+
+    .home-visual-frame.navion-hero-frame,
+    .navion-hero-image {
+        border-radius: 16px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .navion-hero-image {
+        transition: none;
+    }
+
+    .navion-hero-frame:hover .navion-hero-image {
+        transform: none;
+    }
+
+}
+
+
+
+/* ============================================================
+   NAVION - Premium Launch Workspace Animation
+   ============================================================ */
+
+.home-page .home-primary-action {
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+
+}
+
+@media (hover: hover) {
+
+    .home-page .home-primary-action:hover {
+
+        background-image: repeating-linear-gradient(
+            45deg,
+            rgba(255, 255, 255, 0.055) 0px,
+            rgba(255, 255, 255, 0.055) 5px,
+            transparent 5px,
+            transparent 20px
+        );
+
+        background-color: #7c3aed;
+        border-color: #c4b5fd;
+        color: #ffffff;
+
+        transform: translateY(-2px);
+
+        animation: navion-violet-pulse 2s infinite ease-in-out;
+
+    }
+
+}
+
+@keyframes navion-violet-pulse {
+
+    0%, 100% {
+
+        background-color: #7c3aed;
+
+        box-shadow:
+            0 0 12px rgba(139, 92, 246, 0.35),
+            0 0 24px rgba(139, 92, 246, 0.15);
+
+    }
+
+    50% {
+
+        background-color: #8b5cf6;
+
+        box-shadow:
+            0 0 18px rgba(167, 139, 250, 0.55),
+            0 0 35px rgba(139, 92, 246, 0.30);
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .home-page .home-primary-action:hover {
+        animation: none;
+        transform: none;
+    }
+
+}
+
+
+/* ============================================================
+   NAVION - Premium Interactive Card Animations
+   ============================================================ */
+
+.home-page .home-approach-card,
+.home-page .home-workflow-step,
+.home-page .home-cta {
+
+    transition:
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.35s ease,
+        border-color 0.35s ease,
+        background-color 0.35s ease;
+
+}
+
+/* Technical approach cards */
+
+@media (hover: hover) {
+
+    .home-page .home-approach-card:hover {
+
+        transform: translateY(-6px);
+
+        border-color: rgba(167, 139, 250, 0.65);
+
+        background-image: linear-gradient(
+            145deg,
+            rgba(139, 92, 246, 0.13),
+            rgba(139, 92, 246, 0.02)
+        );
+
+        box-shadow:
+            0 15px 35px rgba(0, 0, 0, 0.35),
+            0 0 28px rgba(139, 92, 246, 0.16),
+            inset 0 1px 0 rgba(196, 181, 253, 0.15);
+
+    }
+
+    /* Workflow cards */
+
+    .home-page .home-workflow-step:hover {
+
+        transform: translateY(-6px);
+
+        border-color: rgba(129, 140, 248, 0.65);
+
+        background-image: linear-gradient(
+            145deg,
+            rgba(139, 92, 246, 0.12),
+            rgba(34, 211, 238, 0.05)
+        );
+
+        box-shadow:
+            0 15px 35px rgba(0, 0, 0, 0.35),
+            0 0 25px rgba(129, 140, 248, 0.18);
+
+    }
+
+    /* Final call-to-action card */
+
+    .home-page .home-cta:hover {
+
+        transform: translateY(-4px);
+
+        border-color: rgba(167, 139, 250, 0.65);
+
+        box-shadow:
+            0 15px 40px rgba(0, 0, 0, 0.3),
+            0 0 40px rgba(139, 92, 246, 0.18);
+
+    }
+
+}
+
+/* Card heading animation */
+
+.home-page .home-approach-card h3,
+.home-page .home-workflow-step h3 {
+
+    transition: color 0.3s ease;
+
+}
+
+.home-page .home-approach-card:hover h3,
+.home-page .home-workflow-step:hover h3 {
+
+    color: #c4b5fd;
+
+}
+
+/* Workflow step number illumination */
+
+.home-page .home-step-index {
+
+    transition:
+        transform 0.35s ease,
+        color 0.35s ease,
+        text-shadow 0.35s ease;
+
+}
+
+.home-page .home-workflow-step:hover .home-step-index {
+
+    transform: translateY(-3px);
+    color: #c4b5fd;
+
+    text-shadow: 0 0 16px rgba(139, 92, 246, 0.65);
+
+}
+
+/* Accessibility and reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .home-page .home-primary-action,
+    .home-page .home-approach-card,
+    .home-page .home-workflow-step,
+    .home-page .home-cta,
+    .home-page .home-step-index {
+
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+
+    }
+
+}
+
+
+/* ==========================================================
+   NAVION - Final Premium Homepage Integration
+   ========================================================== */
+
+
+/* Premium hero container */
+
+.home-page .home-hero {
+
+    border-color: #49365d;
+
+    background:
+        radial-gradient(
+            ellipse at 94% 0%,
+            rgba(124, 58, 237, 0.20),
+            transparent 58%
+        ),
+        radial-gradient(
+            ellipse at 76% 100%,
+            rgba(20, 184, 166, 0.07),
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #110e18,
+            #0c0a12 52%,
+            #100d18
+        );
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.20),
+        inset 0 1px 0 rgba(190, 157, 245, 0.09),
+        0 0 24px rgba(124, 58, 237, 0.035);
+}
+
+
+/* Soft ambient illumination around the artwork */
+
+.home-visual-glow {
+
+    background:
+        radial-gradient(
+            ellipse at 66% 30%,
+            rgba(139, 72, 246, 0.20),
+            transparent 66%
+        ),
+        radial-gradient(
+            ellipse at 28% 80%,
+            rgba(45, 212, 191, 0.09),
+            transparent 64%
+        );
+}
+
+
+/* Blend artwork edges into the hero background */
+
+.home-visual-frame.navion-hero-frame {
+
+    -webkit-mask-image:
+        linear-gradient(
+            to right,
+            transparent 0%,
+            #000 8%,
+            #000 95%,
+            transparent 100%
+        ),
+        linear-gradient(
+            to bottom,
+            transparent 0%,
+            #000 5%,
+            #000 96%,
+            transparent 100%
+        );
+
+    -webkit-mask-composite: source-in;
+
+    mask-image:
+        linear-gradient(
+            to right,
+            transparent 0%,
+            #000 8%,
+            #000 95%,
+            transparent 100%
+        ),
+        linear-gradient(
+            to bottom,
+            transparent 0%,
+            #000 5%,
+            #000 96%,
+            transparent 100%
+        );
+
+    mask-composite: intersect;
+}
+
+
+/* Refined desktop hero spacing */
+
+@media (min-width: 1201px) {
+
+    .home-page .home-hero {
+
+        padding-top: clamp(
+            24px,
+            2.7vw,
+            40px
+        );
+
+        padding-bottom: clamp(
+            24px,
+            2.7vw,
+            40px
+        );
+    }
+}
+
+
+/* Primary action - resting premium finish */
+
+.home-page .home-primary-action {
+
+    box-shadow:
+        0 5px 18px rgba(109, 40, 217, 0.22),
+        inset 0 1px 0 rgba(235, 216, 255, 0.20);
+
+    border-color: #a178ed;
+}
+
+
+/* Secondary action - recessed glass surface */
+
+.home-page .home-secondary-action {
+
+    color: #e8dff5;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(167, 139, 250, 0.075),
+            rgba(255, 255, 255, 0.015)
+        );
+
+    border-color: #524060;
+
+    box-shadow:
+        inset 0 1px 0 rgba(211, 188, 255, 0.07),
+        0 4px 10px rgba(0, 0, 0, 0.14);
+
+    transition:
+        background 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        transform 180ms ease;
+}
+
+
+@media (hover: hover) {
+
+    .home-page .home-secondary-action:hover {
+
+        color: #ffffff;
+
+        background:
+            linear-gradient(
+                145deg,
+                #302044,
+                #21182d
+            );
+
+        border-color: #9c77ca;
+
+        box-shadow:
+            0 0 14px rgba(139, 92, 246, 0.12),
+            inset 0 1px 0 rgba(218, 192, 255, 0.12);
+
+        transform: translateY(-2px);
+    }
+}
+
+
+.home-page .home-secondary-action:active {
+
+    transform: translateY(0) scale(0.98);
+}
+
+
+/* Accessible focus states */
+
+.home-page .home-hero-actions .button:focus-visible {
+
+    outline: 2px solid #ddc7ff;
+
+    outline-offset: 4px;
+}
+
+
+/* Preserve image scale under reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .home-page .home-secondary-action {
+
+        transition: none !important;
+
+        transform: none !important;
+    }
+
+    .navion-hero-frame:hover .navion-hero-image {
+
+        transform: scale(1.17);
+    }
+}
+
+
+/* ==========================================================
+   HP.1 - Premium Platform Bento Cards
+   Inspired by illuminated technical instrument panels
+   ========================================================== */
+
+
+/* Shared card materials */
+
+.home-page .home-feature-card {
+
+    --feature-accent: #b495ef;
+    --feature-border-start: #8056bd;
+    --feature-border-end: #49364f;
+    --feature-glow: rgba(139, 92, 246, 0.17);
+
+    isolation: isolate;
+
+    border: 1px solid transparent;
+
+    background:
+        radial-gradient(
+            ellipse at 100% 0%,
+            var(--feature-glow),
+            transparent 65%
+        ) padding-box,
+        linear-gradient(
+            145deg,
+            #1d1726,
+            #14111c 72%,
+            #1b1525
+        ) padding-box,
+        linear-gradient(
+            135deg,
+            var(--feature-border-start),
+            var(--feature-border-end) 48%,
+            #362b40 75%,
+            var(--feature-border-start)
+        ) border-box;
+
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0 rgba(220, 198, 255, 0.045);
+
+    transition:
+        transform 280ms ease,
+        box-shadow 280ms ease;
+}
+
+
+/* Feature-specific colour identities */
+
+.home-page .home-card-workspace {
+
+    --feature-accent: #c9a8ff;
+    --feature-border-start: #9b6be0;
+    --feature-border-end: #4faeb6;
+    --feature-glow: rgba(139, 92, 246, 0.21);
+}
+
+
+.home-page .home-card-scene {
+
+    --feature-accent: #bda2ee;
+    --feature-border-start: #8566be;
+    --feature-border-end: #4b385e;
+}
+
+
+.home-page .home-card-analysis {
+
+    --feature-accent: #80ddd9;
+    --feature-border-start: #4eb5bb;
+    --feature-border-end: #345f6b;
+    --feature-glow: rgba(45, 180, 190, 0.14);
+}
+
+
+.home-page .home-card-execution {
+
+    --feature-accent: #c5b0f1;
+    --feature-border-start: #8b70c1;
+    --feature-border-end: #55466c;
+}
+
+
+/* Premium illuminated icon containers */
+
+.home-page .home-feature-card .home-feature-icon {
+
+    color: var(--feature-accent);
+
+    background:
+        radial-gradient(
+            circle at 30% 20%,
+            var(--feature-glow),
+            transparent 80%
+        ),
+        linear-gradient(
+            145deg,
+            #2b2237,
+            #1c1727
+        );
+
+    border: 1px solid var(--feature-border-start);
+
+    box-shadow:
+        0 0 12px var(--feature-glow),
+        inset 0 1px 0 rgba(224, 202, 255, 0.12);
+}
+
+
+/* Clear separation between information and navigation */
+
+.home-page .home-feature-content {
+
+    width: 100%;
+}
+
+
+.home-page .home-feature-link {
+
+    display: flex;
+
+    width: 100%;
+
+    justify-content: space-between;
+
+    margin-top: 8px;
+
+    padding-top: 14px;
+
+    border-top: 1px solid rgba(
+        190, 165, 220, 0.15
+    );
+
+    color: var(--feature-accent);
+}
+
+
+/* Premium hover response */
+
+@media (hover: hover) {
+
+    .home-page .home-feature-card:hover {
+
+        border-color: transparent;
+
+        transform: translateY(-4px);
+
+        box-shadow:
+            0 16px 32px rgba(0, 0, 0, 0.30),
+            0 0 24px var(--feature-glow),
+            inset 0 1px 0 rgba(220, 198, 255, 0.12);
+    }
+
+}
+
+
+
+/* ==========================================================
+   Technical card illustrations
+   ========================================================== */
+
+
+/* Shared decorative artwork */
+
+.home-card-art {
+
+    position: absolute;
+
+    top: 14px;
+
+    right: 8px;
+
+    width: min(55%, 230px);
+
+    height: 160px;
+
+    z-index: 0;
+
+    pointer-events: none;
+
+    opacity: 0.48;
+
+    -webkit-mask-image:
+        linear-gradient(
+            to left,
+            #000 40%,
+            transparent 100%
+        );
+
+    mask-image:
+        linear-gradient(
+            to left,
+            #000 40%,
+            transparent 100%
+        );
+
+    transition: opacity 280ms ease;
+}
+
+
+/* ----------------------------------------------------------
+   Navigation Workspace - illustrated 3D route
+   ---------------------------------------------------------- */
+
+.home-art-routing {
+
+    top: 16px;
+
+    right: 12px;
+
+    width: min(70%, 340px);
+
+    height: 245px;
+
+    opacity: 0.78;
+
+    background:
+        repeating-linear-gradient(
+            32deg,
+            transparent 0,
+            transparent 24px,
+            rgba(162, 130, 215, 0.17) 25px,
+            transparent 26px
+        ),
+        repeating-linear-gradient(
+            -32deg,
+            transparent 0,
+            transparent 24px,
+            rgba(162, 130, 215, 0.17) 25px,
+            transparent 26px
+        );
+}
+
+
+.home-art-routing::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            45deg,
+            #9856e4,
+            #ba8cff 45%,
+            #6bd9df
+        );
+
+    clip-path: polygon(
+        27% 80%,
+        61% 58%,
+        37% 43%,
+        75% 19%,
+        77% 21%,
+        41% 43%,
+        65% 58%,
+        29% 82%
+    );
+}
+
+
+.home-art-routing::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 28% 81%,
+            #d7a6ff 0 4px,
+            rgba(171, 99, 249, 0.35) 5px,
+            transparent 15px
+        ),
+        radial-gradient(
+            circle at 76% 20%,
+            #87fff0 0 4px,
+            rgba(65, 222, 218, 0.35) 5px,
+            transparent 15px
+        );
+}
+
+
+/* ----------------------------------------------------------
+   Scene Builder - geometric environment illustration
+   ---------------------------------------------------------- */
+
+.home-art-scene {
+
+    background:
+        repeating-linear-gradient(
+            30deg,
+            transparent 0 22px,
+            rgba(155, 125, 201, 0.15) 23px,
+            transparent 24px
+        ),
+        repeating-linear-gradient(
+            -30deg,
+            transparent 0 22px,
+            rgba(155, 125, 201, 0.15) 23px,
+            transparent 24px
+        );
+}
+
+
+.home-art-scene::before,
+
+.home-art-scene::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 38%;
+
+    height: 42%;
+
+    border: 1px solid rgba(
+        196, 163, 255, 0.65
+    );
+
+    background: rgba(123, 81, 185, 0.12);
+
+    transform:
+        rotate(-30deg)
+        skewX(22deg);
+
+    box-shadow:
+
+        8px 8px 0 -1px
+        rgba(148, 109, 210, 0.18),
+
+        inset 0 0 15px
+        rgba(139, 92, 246, 0.08);
+}
+
+
+.home-art-scene::before {
+
+    top: 22%;
+
+    right: 15%;
+}
+
+
+.home-art-scene::after {
+
+    top: 47%;
+
+    right: 44%;
+}
+
+
+/* ----------------------------------------------------------
+   Route Analysis - abstract comparison chart
+   ---------------------------------------------------------- */
+
+.home-art-analysis {
+
+    background:
+        repeating-linear-gradient(
+            to right,
+            transparent 0 24px,
+            rgba(96, 186, 187, 0.15) 25px,
+            transparent 26px
+        ),
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0 24px,
+            rgba(96, 186, 187, 0.15) 25px,
+            transparent 26px
+        );
+}
+
+
+.home-art-analysis::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            45deg,
+            #377d91,
+            #75f0df
+        );
+
+    clip-path: polygon(
+        10% 83%,
+        30% 56%,
+        48% 68%,
+        68% 31%,
+        90% 12%,
+        92% 14%,
+        70% 34%,
+        49% 71%,
+        31% 59%,
+        12% 85%
+    );
+}
+
+
+.home-art-analysis::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 30% 57%,
+            #99efe9 0 3px,
+            transparent 5px
+        ),
+        radial-gradient(
+            circle at 49% 69%,
+            #99efe9 0 3px,
+            transparent 5px
+        ),
+        radial-gradient(
+            circle at 69% 32%,
+            #99efe9 0 3px,
+            transparent 5px
+        ),
+        radial-gradient(
+            circle at 91% 13%,
+            #a7fff1 0 3px,
+            transparent 7px
+        );
+}
+
+
+/* ----------------------------------------------------------
+   Execution Inspector - connected execution event nodes
+   ---------------------------------------------------------- */
+
+.home-art-execution {
+
+    top: 0;
+
+    right: 10px;
+
+    width: min(35%, 300px);
+
+    height: 100%;
+
+    opacity: 0.36;
+
+    background:
+        linear-gradient(
+            rgba(179, 148, 233, 0.28),
+            rgba(179, 148, 233, 0.28)
+        ) 30% 30% / 1px 45% no-repeat,
+        linear-gradient(
+            rgba(179, 148, 233, 0.28),
+            rgba(179, 148, 233, 0.28)
+        ) 65% 30% / 1px 45% no-repeat,
+        linear-gradient(
+            rgba(179, 148, 233, 0.28),
+            rgba(179, 148, 233, 0.28)
+        ) 50% 50% / 70% 1px no-repeat;
+}
+
+
+.home-art-execution::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 30% 50%,
+            #c7a8ff 0 3px,
+            transparent 7px
+        ),
+        radial-gradient(
+            circle at 65% 50%,
+            #c7a8ff 0 3px,
+            transparent 7px
+        ),
+        radial-gradient(
+            circle at 65% 20%,
+            #9d7ad5 0 3px,
+            transparent 6px
+        ),
+        radial-gradient(
+            circle at 30% 77%,
+            #9d7ad5 0 3px,
+            transparent 6px
+        );
+}
+
+
+/* Subtle artwork highlights during interaction */
+
+@media (hover: hover) {
+
+    .home-feature-card:hover .home-card-art {
+
+        opacity: 0.85;
+    }
+
+    .home-card-execution:hover .home-card-art {
+
+        opacity: 0.50;
+    }
+
+}
+
+
+/* Responsive illustration adjustments */
+
+@media (max-width: 560px) {
+
+    .home-card-art {
+
+        width: 48%;
+
+        height: 135px;
+
+        opacity: 0.34;
+    }
+
+    .home-art-routing {
+
+        width: 64%;
+
+        height: 175px;
+
+        opacity: 0.45;
+    }
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .home-page .home-feature-card,
+
+    .home-card-art {
+
+        transition: none !important;
+
+        transform: none !important;
+    }
+}
+
+
+/* ==========================================================
+   HP.2 - Premium deterministic architecture cards
+   ========================================================== */
+
+
+/* Shared architecture card surface */
+
+.home-page .home-approach-card {
+
+    --stage-accent: #b491f2;
+
+    --stage-border: #8961bd;
+
+    --stage-glow: rgba(139, 92, 246, 0.15);
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    min-height: 215px;
+
+    gap: 14px;
+
+    padding: 28px;
+
+    border: 1px solid #40344d;
+
+    border-left: 3px solid var(--stage-accent);
+
+    border-radius: 18px;
+
+    background:
+        radial-gradient(
+            ellipse at 100% 0%,
+            var(--stage-glow),
+            transparent 65%
+        ),
+        linear-gradient(
+            145deg,
+            #1c1727,
+            #15121d 75%
+        );
+
+    box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.14),
+        inset 0 1px 0 rgba(218, 193, 255, 0.05);
+}
+
+
+/* Individual technical identities */
+
+.home-page .home-tech-planning {
+
+    --stage-accent: #a89ae9;
+
+    --stage-border: #8173ba;
+
+    --stage-glow: rgba(129, 140, 248, 0.13);
+}
+
+
+.home-page .home-tech-validation {
+
+    --stage-accent: #66d2d5;
+
+    --stage-border: #45989f;
+
+    --stage-glow: rgba(45, 212, 191, 0.12);
+}
+
+
+.home-page .home-tech-explanation {
+
+    --stage-accent: #c1a4f4;
+
+    --stage-border: #9070c1;
+
+    --stage-glow: rgba(167, 139, 250, 0.15);
+}
+
+
+/* Keep content above decorative artwork */
+
+.home-page .home-approach-card h3,
+
+.home-page .home-approach-card p {
+
+    position: relative;
+
+    z-index: 1;
+}
+
+
+.home-page .home-approach-card h3 {
+
+    color: #f1eaf8;
+
+    font-size: 1.15rem;
+
+    font-weight: 650;
+
+    margin-top: 5px;
+}
+
+
+.home-page .home-approach-card p {
+
+    color: #b9afc5;
+
+    line-height: 1.7;
+}
+
+
+/* Recessed illuminated icon frame */
+
+.home-stage-icon {
+
+    position: relative;
+
+    z-index: 1;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 52px;
+
+    height: 52px;
+
+    border-radius: 13px;
+
+    color: var(--stage-accent, #b491f2);
+
+    background:
+        radial-gradient(
+            circle at 25% 15%,
+            var(--stage-glow, rgba(139, 92, 246, 0.15)),
+            transparent 85%
+        ),
+        linear-gradient(
+            145deg,
+            #2c233a,
+            #1c1727
+        );
+
+    border: 1px solid var(--stage-border, #8961bd);
+
+    box-shadow:
+        0 0 12px var(--stage-glow),
+        inset 0 1px 0 rgba(218, 195, 255, 0.15);
+}
+
+
+.home-stage-icon .nav-icon {
+
+    transform: scale(1.25);
+}
+
+
+
+
+/* ==========================================================
+   Reusable technical stage symbols
+   ========================================================== */
+
+.home-symbol {
+
+    position: relative;
+
+    display: block;
+
+    width: 25px;
+
+    height: 25px;
+}
+
+
+/* Language understanding - message symbol */
+
+.home-symbol-language::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 3px 2px 5px;
+
+    border: 1.6px solid currentColor;
+
+    border-radius: 5px;
+}
+
+
+.home-symbol-language::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 6px;
+
+    height: 6px;
+
+    left: 5px;
+
+    bottom: 2px;
+
+    border-left: 1.6px solid currentColor;
+
+    border-bottom: 1.6px solid currentColor;
+
+    background: #282034;
+
+    transform: skewY(-35deg);
+}
+
+
+.home-symbol-language {
+
+    background:
+        radial-gradient(
+            circle at 28% 42%,
+            currentColor 0 1px,
+            transparent 1.6px
+        ),
+        radial-gradient(
+            circle at 50% 42%,
+            currentColor 0 1px,
+            transparent 1.6px
+        ),
+        radial-gradient(
+            circle at 72% 42%,
+            currentColor 0 1px,
+            transparent 1.6px
+        );
+}
+
+
+/* Spatial route planning - waypoints and path */
+
+.home-symbol-route::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: currentColor;
+
+    clip-path: polygon(
+        16% 20%,
+        80% 20%,
+        80% 55%,
+        28% 55%,
+        28% 80%,
+        82% 80%,
+        82% 87%,
+        21% 87%,
+        21% 48%,
+        73% 48%,
+        73% 27%,
+        16% 27%
+    );
+}
+
+
+.home-symbol-route::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 15% 23%,
+            currentColor 0 2.5px,
+            transparent 3px
+        ),
+        radial-gradient(
+            circle at 84% 83%,
+            currentColor 0 2.5px,
+            transparent 3px
+        );
+}
+
+
+/* Deterministic validation - shield and verification */
+
+.home-symbol-validate::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 2px;
+
+    background: currentColor;
+
+    clip-path: polygon(
+        50% 0%,
+        96% 20%,
+        90% 64%,
+        72% 85%,
+        50% 100%,
+        28% 85%,
+        10% 64%,
+        4% 20%,
+        50% 0%,
+        50% 9%,
+        13% 25%,
+        18% 60%,
+        35% 79%,
+        50% 90%,
+        65% 79%,
+        82% 60%,
+        87% 25%,
+        50% 9%
+    );
+}
+
+
+.home-symbol-validate::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 9px;
+
+    height: 5px;
+
+    left: 8px;
+
+    top: 9px;
+
+    border-left: 1.8px solid currentColor;
+
+    border-bottom: 1.8px solid currentColor;
+
+    transform: rotate(-45deg);
+}
+
+
+
+
+/* ==========================================================
+   Architecture card technical background patterns
+   ========================================================== */
+
+
+/* Shared artwork layer */
+
+.home-tech-art {
+
+    position: absolute;
+
+    top: 0;
+
+    right: 0;
+
+    width: min(48%, 240px);
+
+    height: 145px;
+
+    opacity: 0.35;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+    -webkit-mask-image:
+        linear-gradient(
+            225deg,
+            #000 15%,
+            transparent 85%
+        );
+
+    mask-image:
+        linear-gradient(
+            225deg,
+            #000 15%,
+            transparent 85%
+        );
+
+    transition: opacity 280ms ease;
+}
+
+
+/* Language understanding - abstract instruction lines */
+
+.home-tech-language .home-tech-art {
+
+    background:
+        repeating-linear-gradient(
+            30deg,
+            transparent 0 22px,
+            rgba(167, 139, 250, 0.15) 23px,
+            transparent 24px
+        ),
+        repeating-linear-gradient(
+            -30deg,
+            transparent 0 22px,
+            rgba(167, 139, 250, 0.15) 23px,
+            transparent 24px
+        );
+}
+
+
+.home-tech-language .home-tech-art::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 20px;
+
+    background:
+        linear-gradient(#b491ee, #b491ee)
+            15% 12% / 32% 4px no-repeat,
+
+        linear-gradient(#9476c6, #9476c6)
+            15% 27% / 68% 4px no-repeat,
+
+        linear-gradient(#9476c6, #9476c6)
+            15% 42% / 47% 4px no-repeat,
+
+        linear-gradient(#9476c6, #9476c6)
+            15% 57% / 59% 4px no-repeat,
+
+        linear-gradient(#9476c6, #9476c6)
+            15% 72% / 38% 4px no-repeat;
+
+    opacity: 0.55;
+}
+
+
+/* Spatial planning - isometric geometry */
+
+.home-tech-planning .home-tech-art {
+
+    background:
+        repeating-linear-gradient(
+            32deg,
+            transparent 0 23px,
+            rgba(174, 156, 239, 0.35) 24px,
+            transparent 25px
+        ),
+        repeating-linear-gradient(
+            -32deg,
+            transparent 0 23px,
+            rgba(174, 156, 239, 0.35) 24px,
+            transparent 25px
+        );
+}
+
+
+/* Validation - computational verification arcs */
+
+.home-tech-validation .home-tech-art {
+
+    background:
+        repeating-radial-gradient(
+            circle at 100% 0%,
+            transparent 0 28px,
+            rgba(94, 234, 212, 0.37) 29px,
+            transparent 30px
+        );
+}
+
+
+/* Explanation - abstract recommendation chart */
+
+.home-tech-explanation .home-tech-art {
+
+    background:
+        repeating-linear-gradient(
+            to right,
+            transparent 0 24px,
+            rgba(185, 152, 240, 0.19) 25px,
+            transparent 26px
+        ),
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0 24px,
+            rgba(185, 152, 240, 0.19) 25px,
+            transparent 26px
+        );
+}
+
+
+.home-tech-explanation .home-tech-art::before {
+
+    background:
+        linear-gradient(
+            45deg,
+            #7555b5,
+            #cbb0ff
+        );
+}
+
+
+.home-tech-explanation .home-tech-art::after {
+
+    background:
+        radial-gradient(
+            circle at 30% 57%,
+            #bda0ff 0 3px,
+            transparent 5px
+        ),
+        radial-gradient(
+            circle at 49% 69%,
+            #bda0ff 0 3px,
+            transparent 5px
+        ),
+        radial-gradient(
+            circle at 69% 32%,
+            #d5bfff 0 3px,
+            transparent 5px
+        ),
+        radial-gradient(
+            circle at 91% 13%,
+            #e0ceff 0 3px,
+            transparent 7px
+        );
+}
+
+
+
+/* ==========================================================
+   Architecture interaction and accessibility
+   ========================================================== */
+
+
+@media (hover: hover) {
+
+    .home-page .home-approach-card:hover {
+
+        transform: translateY(-4px);
+
+        border-color: var(--stage-border);
+
+        border-left-color: var(--stage-accent);
+
+        background:
+            radial-gradient(
+                ellipse at 100% 0%,
+                var(--stage-glow),
+                transparent 65%
+            ),
+            linear-gradient(
+                145deg,
+                #211a2d,
+                #181320 75%
+            );
+
+        box-shadow:
+            0 14px 28px rgba(0, 0, 0, 0.25),
+            0 0 20px var(--stage-glow),
+            inset 0 1px 0 rgba(218, 195, 255, 0.10);
+    }
+
+    .home-page .home-approach-card:hover
+    .home-tech-art {
+
+        opacity: 0.52;
+    }
+
+    .home-page .home-approach-card:hover h3 {
+
+        color: var(--stage-accent);
+    }
+}
+
+
+/* Preserve compact mobile cards */
+
+@media (max-width: 560px) {
+
+    .home-page .home-approach-card {
+
+        min-height: 0;
+
+        padding: 22px;
+    }
+
+    .home-tech-art {
+
+        width: 42%;
+
+        height: 110px;
+
+        opacity: 0.25;
+    }
+}
+
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .home-page .home-approach-card,
+
+    .home-tech-art {
+
+        transition: none !important;
+
+        transform: none !important;
+    }
+}
+
+
+
+
+/* ==========================================================
+   HP.3 - Premium connected agent workflow
+   ========================================================== */
+
+
+/* Shared workflow geometry */
+
+.home-workflow-grid {
+
+    --workflow-gap: 18px;
+
+    --connector-height: 44px;
+
+    gap: var(--workflow-gap);
+}
+
+
+/* Premium workflow card */
+
+.home-page .home-workflow-step {
+
+    --stage-accent: #b491f2;
+
+    --stage-border: #8961bd;
+
+    --stage-glow: rgba(139, 92, 246, 0.14);
+
+    position: relative;
+
+    min-height: 265px;
+
+    padding: 22px;
+
+    gap: 13px;
+
+    border: 1px solid #42364d;
+
+    border-radius: 17px;
+
+    background:
+        radial-gradient(
+            ellipse at 100% 0%,
+            var(--stage-glow),
+            transparent 65%
+        ),
+        linear-gradient(
+            145deg,
+            #1e1828,
+            #16131e 78%
+        );
+
+    box-shadow:
+        0 7px 20px rgba(0, 0, 0, 0.14),
+        inset 0 1px 0 rgba(215, 191, 255, 0.05);
+}
+
+
+/* Stage-specific illumination */
+
+.home-page .home-step-define {
+
+    --stage-accent: #a980f2;
+
+    --stage-border: #825bbd;
+}
+
+
+.home-page .home-step-instruct {
+
+    --stage-accent: #ad85ed;
+
+    --stage-border: #8762bf;
+}
+
+
+.home-page .home-step-plan {
+
+    --stage-accent: #b184f1;
+
+    --stage-border: #9565cc;
+}
+
+
+.home-page .home-step-validate {
+
+    --stage-accent: #54d4dc;
+
+    --stage-border: #468d9e;
+
+    --stage-glow: rgba(45, 212, 191, 0.11);
+}
+
+
+.home-page .home-step-analyse {
+
+    --stage-accent: #65cbdc;
+
+    --stage-border: #468697;
+
+    --stage-glow: rgba(34, 211, 238, 0.11);
+}
+
+
+/* Position icons at the upper right */
+
+.home-workflow-step .home-stage-icon {
+
+    align-self: flex-end;
+
+    width: 44px;
+
+    height: 44px;
+
+    border-radius: 11px;
+}
+
+
+/* Large stage numbers */
+
+.home-page .home-step-index {
+
+    font-size: clamp(2rem, 3.2vw, 3rem);
+
+    font-weight: 700;
+
+    color: var(--stage-accent);
+
+    letter-spacing: -0.06em;
+
+    margin: 7px 0 2px;
+
+    text-shadow:
+        0 0 16px var(--stage-glow);
+}
+
+
+/* Refined typography */
+
+.home-page .home-workflow-step h3 {
+
+    color: #f1eaf7;
+
+    font-size: 1.13rem;
+
+    font-weight: 650;
+}
+
+
+.home-page .home-workflow-step p {
+
+    color: #b8afc4;
+
+    font-size: 0.85rem;
+
+    line-height: 1.75;
+}
+
+
+
+
+/* ==========================================================
+   Illuminated workflow connections
+   Desktop five-column layout only
+   ========================================================== */
+
+@media (min-width: 1001px) {
+
+    /* Reserve space above the cards for connections */
+
+    .home-workflow-grid {
+
+        padding-top:
+            calc(var(--connector-height) + 8px);
+    }
+
+
+    /* Illuminated connection node above each card */
+
+    .home-workflow-step::before {
+
+        content: "";
+
+        position: absolute;
+
+        top: -1px;
+
+        left: 50%;
+
+        width: 10px;
+
+        height: 10px;
+
+        transform: translate(-50%, -50%);
+
+        background: var(--stage-accent);
+
+        border-radius: 50%;
+
+        box-shadow:
+            0 0 7px var(--stage-accent),
+            0 0 18px var(--stage-glow);
+
+        pointer-events: none;
+
+        z-index: 2;
+    }
+
+
+    /* Connect the center of each card to the next */
+
+    .home-workflow-step:not(:last-child)::after {
+
+        content: "";
+
+        position: absolute;
+
+        top: calc(-1 * var(--connector-height));
+
+        left: 50%;
+
+        width: calc(
+            100% + var(--workflow-gap) + 2px
+        );
+
+        height: var(--connector-height);
+
+        box-sizing: border-box;
+
+        border: 1.5px solid var(--stage-border);
+
+        border-bottom: none;
+
+        border-radius: 18px 18px 0 0;
+
+        opacity: 0.85;
+
+        pointer-events: none;
+
+        z-index: 0;
+    }
+
+
+    /* Transition from violet planning to cyan validation */
+
+    .home-step-plan::after {
+
+        border-left-color: #9565cc;
+
+        border-top-color: #7a91bc;
+
+        border-right-color: #468d9e;
+    }
+
+
+    /* Small illuminated signal along each connection */
+
+    .home-pipeline-signal {
+
+        position: absolute;
+
+        top: calc(-1 * var(--connector-height) + 1px);
+
+        left: calc(
+            100% + var(--workflow-gap) / 2
+        );
+
+        width: 5px;
+
+        height: 5px;
+
+        transform: translate(-50%, -50%);
+
+        border-radius: 50%;
+
+        background: var(--stage-accent);
+
+        box-shadow:
+            0 0 7px var(--stage-accent),
+            0 0 13px var(--stage-glow);
+
+        pointer-events: none;
+
+        opacity: 0.75;
+
+        z-index: 3;
+    }
+}
+
+
+
+
+/* ==========================================================
+   Workflow interaction animation
+   ========================================================== */
+
+
+/* Preserve connected card positions during interaction */
+
+@media (hover: hover) {
+
+    .home-page .home-workflow-step:hover {
+
+        transform: none;
+
+        border-color: var(--stage-border);
+
+        background:
+            radial-gradient(
+                ellipse at 100% 0%,
+                var(--stage-glow),
+                transparent 65%
+            ),
+            linear-gradient(
+                145deg,
+                #231b30,
+                #181420 78%
+            );
+
+        box-shadow:
+            0 12px 28px rgba(0, 0, 0, 0.24),
+            0 0 18px var(--stage-glow),
+            inset 0 1px 0 rgba(223, 201, 255, 0.10);
+    }
+
+
+    .home-page .home-workflow-step:hover
+    .home-step-index {
+
+        color: var(--stage-accent);
+
+        transform: translateY(-2px);
+
+        text-shadow:
+            0 0 18px var(--stage-glow);
+    }
+
+}
+
+
+/* One-time transfer of light on hover */
+
+@media (min-width: 1001px) and (hover: hover) {
+
+    .home-workflow-step:hover::before {
+
+        box-shadow:
+            0 0 12px var(--stage-accent),
+            0 0 22px var(--stage-glow);
+    }
+
+
+    .home-workflow-step:hover::after {
+
+        opacity: 1;
+    }
+
+
+    .home-workflow-step:hover .home-pipeline-signal {
+
+        animation:
+            navion-workflow-signal
+            700ms
+            ease-in-out
+            1;
+    }
+}
+
+
+@keyframes navion-workflow-signal {
+
+    0% {
+
+        left: calc(50% + 18px);
+
+        opacity: 0;
+    }
+
+    18% {
+
+        opacity: 1;
+    }
+
+    82% {
+
+        opacity: 1;
+    }
+
+    100% {
+
+        left: calc(
+            150% + var(--workflow-gap) - 16px
+        );
+
+        opacity: 0;
+    }
+}
+
+
+
+/* ==========================================================
+   Responsive pipeline and accessibility
+   ========================================================== */
+
+
+/* Connectors are hidden when cards wrap */
+
+@media (max-width: 1000px) {
+
+    .home-workflow-grid {
+
+        padding-top: 0;
+    }
+
+    .home-pipeline-signal {
+
+        display: none;
+    }
+
+    .home-page .home-workflow-step {
+
+        min-height: 225px;
+    }
+}
+
+
+/* Compact mobile workflow cards */
+
+@media (max-width: 560px) {
+
+    .home-page .home-workflow-step {
+
+        min-height: 0;
+
+        padding: 22px;
+    }
+
+    .home-page .home-step-index {
+
+        font-size: 2.5rem;
+    }
+}
+
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .home-pipeline-signal {
+
+        animation: none !important;
+    }
+
+    .home-page .home-workflow-step,
+
+    .home-page .home-step-index {
+
+        transition: none !important;
+
+        transform: none !important;
+    }
+}

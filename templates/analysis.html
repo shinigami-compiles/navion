@@ -1,0 +1,894 @@
+{% extends "base.html" %}
+
+
+{% block page_description %}
+
+<p class="page-description">
+    Compare navigation routes and inspect constraint compliance.
+</p>
+
+{% endblock %}
+
+
+{% block header_actions %}
+
+<button
+    type="button"
+    class="button button-secondary button-small"
+    id="analysis-refresh-button"
+>
+    Load Latest Run
+</button>
+
+<button
+    type="button"
+    class="button button-secondary button-small"
+    id="export-analysis-button"
+    disabled
+>
+    Export Result
+</button>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script
+    defer
+    src="{{ url_for('static', filename='js/analysis.js') }}"
+></script>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div
+    class="analysis-page"
+    id="route-analysis"
+>
+
+    <!-- ================================================
+         Execution selection
+    ================================================= -->
+
+    <section
+        class="panel analysis-selection-panel"
+        aria-labelledby="analysis-selection-heading"
+    >
+
+        <div class="panel-header">
+
+            <div>
+
+                <h2
+                    class="panel-title"
+                    id="analysis-selection-heading"
+                >
+                    Navigation Result
+                </h2>
+
+                <p class="panel-subtitle">
+                    Analyse a recorded navigation execution.
+                </p>
+
+            </div>
+
+            <span
+                class="status-badge status-neutral"
+                id="analysis-result-status"
+                role="status"
+            >
+                No result loaded
+            </span>
+
+        </div>
+
+        <div class="panel-body">
+
+            <form
+                class="execution-lookup-form"
+                id="analysis-lookup-form"
+            >
+
+                <div class="form-group execution-id-field">
+
+                    <label for="analysis-run-id">
+                        Run identifier
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-input monospace-input"
+                        id="analysis-run-id"
+                        placeholder="Enter an execution run ID"
+                        maxlength="32"
+                        pattern="[a-f0-9]{32}"
+                        required
+                    >
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="button button-secondary"
+                    id="analysis-load-button"
+                >
+                    Load Result
+                </button>
+
+            </form>
+
+            <div
+                class="inline-error"
+                id="analysis-page-error"
+                role="alert"
+                hidden
+            ></div>
+
+            <div
+                class="execution-summary"
+                id="analysis-request-summary"
+                hidden
+            >
+
+                <div class="execution-request">
+
+                    <span class="detail-label">
+                        Navigation instruction
+                    </span>
+
+                    <p id="analysis-request-text"></p>
+
+                </div>
+
+                <div class="execution-metadata-grid">
+
+                    <div class="execution-metadata-item">
+
+                        <span class="detail-label">
+                            Scene
+                        </span>
+
+                        <strong id="analysis-scene-id">
+                            —
+                        </strong>
+
+                    </div>
+
+                    <div class="execution-metadata-item">
+
+                        <span class="detail-label">
+                            Preference
+                        </span>
+
+                        <strong id="analysis-preference">
+                            —
+                        </strong>
+
+                    </div>
+
+                    <div class="execution-metadata-item">
+
+                        <span class="detail-label">
+                            Planning attempts
+                        </span>
+
+                        <strong id="analysis-attempts">
+                            —
+                        </strong>
+
+                    </div>
+
+                    <div class="execution-metadata-item">
+
+                        <span class="detail-label">
+                            Execution duration
+                        </span>
+
+                        <strong id="analysis-duration">
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================================================
+         Recommended route summary
+    ================================================= -->
+
+    <section
+        class="analysis-metrics"
+        aria-label="Recommended route summary"
+    >
+
+        <div class="metric-card analysis-metric">
+
+            <span class="metric-label">
+                Recommended route
+            </span>
+
+            <strong
+                class="metric-value metric-success"
+                id="analysis-recommended-route"
+            >
+                —
+            </strong>
+
+        </div>
+
+        <div class="metric-card analysis-metric">
+
+            <span class="metric-label">
+                Route length
+            </span>
+
+            <strong
+                class="metric-value"
+                id="analysis-recommended-length"
+            >
+                —
+            </strong>
+
+        </div>
+
+        <div class="metric-card analysis-metric">
+
+            <span class="metric-label">
+                Minimum clearance
+            </span>
+
+            <strong
+                class="metric-value"
+                id="analysis-recommended-clearance"
+            >
+                —
+            </strong>
+
+        </div>
+
+        <div class="metric-card analysis-metric">
+
+            <span class="metric-label">
+                Peak altitude
+            </span>
+
+            <strong
+                class="metric-value"
+                id="analysis-recommended-altitude"
+            >
+                —
+            </strong>
+
+        </div>
+
+        <div class="metric-card analysis-metric">
+
+            <span class="metric-label">
+                Valid routes
+            </span>
+
+            <strong
+                class="metric-value"
+                id="analysis-valid-route-count"
+            >
+                —
+            </strong>
+
+        </div>
+
+    </section>
+
+    <!-- ================================================
+         Route comparison
+    ================================================= -->
+
+    <section
+        class="panel comparison-panel"
+        aria-labelledby="route-comparison-heading"
+    >
+
+        <div class="panel-header">
+
+            <h2
+                class="panel-title"
+                id="route-comparison-heading"
+            >
+                Route Comparison
+            </h2>
+
+            <div class="panel-actions">
+
+                <a
+                    class="button button-secondary button-small"
+                    id="analysis-execution-link"
+                    href="{{ url_for('execution') }}"
+                >
+                    Inspect Execution
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="table-container">
+
+            <table class="data-table route-comparison-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th scope="col">Route</th>
+
+                        <th scope="col">Rank</th>
+
+                        <th scope="col">Length (m)</th>
+
+                        <th scope="col">Clearance (m)</th>
+
+                        <th scope="col">Peak altitude (m)</th>
+
+                        <th scope="col">Waypoints</th>
+
+                        <th scope="col">Validation</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="route-comparison-body">
+
+                    <tr>
+
+                        <td
+                            colspan="7"
+                            class="table-empty-cell"
+                        >
+
+                            No navigation routes available.
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div
+            class="inline-warning comparison-warning"
+            id="analysis-clearance-note"
+            hidden
+        >
+
+            This environment contains no obstacles.
+            The navigation engine uses a finite reporting
+            convention for mathematically unbounded
+            obstacle clearance.
+
+        </div>
+
+    </section>
+
+    <!-- ================================================
+         Route detail selection
+    ================================================= -->
+
+    <section
+        class="panel route-selection-panel"
+        aria-labelledby="route-inspection-heading"
+    >
+
+        <div class="panel-header">
+
+            <div>
+
+                <h2
+                    class="panel-title"
+                    id="route-inspection-heading"
+                >
+                    Route Inspection
+                </h2>
+
+                <p class="panel-subtitle">
+
+                    Select a valid route to examine its
+                    coordinates and constraint compliance.
+
+                </p>
+
+            </div>
+
+            <div class="route-selection-control">
+
+                <label
+                    class="sr-only"
+                    for="analysis-route-select"
+                >
+                    Select route to inspect
+                </label>
+
+                <select
+                    class="form-select"
+                    id="analysis-route-select"
+                    disabled
+                >
+
+                    <option value="">
+                        No routes available
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="route-detail-layout">
+
+        <!-- ============================================
+             Altitude profile
+        ============================================= -->
+
+        <section
+            class="panel altitude-panel"
+            aria-labelledby="altitude-profile-heading"
+        >
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2
+                        class="panel-title"
+                        id="altitude-profile-heading"
+                    >
+                        Altitude Profile
+                    </h2>
+
+                    <span
+                        class="panel-subtitle"
+                        id="altitude-profile-label"
+                    >
+                        No route selected
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="panel-body">
+
+                <div class="altitude-chart-container">
+
+                    <canvas
+                        id="altitude-profile-canvas"
+                        class="altitude-profile-canvas"
+                        width="800"
+                        height="300"
+                        aria-label="Route altitude against cumulative travel distance"
+                    >
+
+                        Your browser does not support
+                        Canvas charts.
+
+                    </canvas>
+
+                    <div
+                        class="chart-empty"
+                        id="altitude-profile-empty"
+                    >
+
+                        Select a valid route to
+                        view its altitude profile.
+
+                    </div>
+
+                </div>
+
+                <div class="chart-legend">
+
+                    <span class="legend-item">
+
+                        <span class="legend-line line-recommended"></span>
+
+                        Route altitude
+
+                    </span>
+
+                    <span class="legend-item">
+
+                        <span class="legend-line line-limit"></span>
+
+                        Maximum allowed altitude
+
+                    </span>
+
+                </div>
+
+                <div class="altitude-summary">
+
+                    <div class="detail-row">
+
+                        <span>Peak altitude</span>
+
+                        <strong id="profile-peak-altitude">
+                            —
+                        </strong>
+
+                    </div>
+
+                    <div class="detail-row">
+
+                        <span>Maximum allowed altitude</span>
+
+                        <strong id="profile-altitude-limit">
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ============================================
+             Constraint compliance
+        ============================================= -->
+
+        <section
+            class="panel compliance-panel"
+            aria-labelledby="compliance-heading"
+        >
+
+            <div class="panel-header">
+
+                <h2
+                    class="panel-title"
+                    id="compliance-heading"
+                >
+                    Constraint Compliance
+                </h2>
+
+            </div>
+
+            <div class="panel-body">
+
+                <div class="compliance-list">
+
+                    <div class="compliance-item">
+
+                        <div class="compliance-description">
+
+                            <strong>Obstacle clearance</strong>
+
+                            <span id="compliance-clearance-value">
+                                —
+                            </span>
+
+                        </div>
+
+                        <span
+                            class="status-badge status-neutral"
+                            id="compliance-clearance-status"
+                        >
+                            Not checked
+                        </span>
+
+                    </div>
+
+                    <div class="compliance-item">
+
+                        <div class="compliance-description">
+
+                            <strong>Environment bounds</strong>
+
+                            <span id="compliance-bounds-value">
+                                —
+                            </span>
+
+                        </div>
+
+                        <span
+                            class="status-badge status-neutral"
+                            id="compliance-bounds-status"
+                        >
+                            Not checked
+                        </span>
+
+                    </div>
+
+                    <div class="compliance-item">
+
+                        <div class="compliance-description">
+
+                            <strong>Altitude restriction</strong>
+
+                            <span id="compliance-altitude-value">
+                                —
+                            </span>
+
+                        </div>
+
+                        <span
+                            class="status-badge status-neutral"
+                            id="compliance-altitude-status"
+                        >
+                            Not checked
+                        </span>
+
+                    </div>
+
+                    <div class="compliance-item">
+
+                        <div class="compliance-description">
+
+                            <strong>Distance restriction</strong>
+
+                            <span id="compliance-distance-value">
+                                —
+                            </span>
+
+                        </div>
+
+                        <span
+                            class="status-badge status-neutral"
+                            id="compliance-distance-status"
+                        >
+                            Not checked
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <p class="help-text">
+
+                    Compliance statuses are taken from
+                    the existing deterministic route
+                    validator.
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- ================================================
+         Waypoint inspection table
+    ================================================= -->
+
+    <section
+        class="panel waypoint-panel"
+        aria-labelledby="waypoints-heading"
+    >
+
+        <div class="panel-header">
+
+            <div>
+
+                <h2
+                    class="panel-title"
+                    id="waypoints-heading"
+                >
+                    Route Waypoints
+                </h2>
+
+                <span
+                    class="panel-subtitle"
+                    id="waypoint-count-label"
+                >
+                    No route selected
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="table-container">
+
+            <table class="data-table waypoint-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th scope="col">Waypoint</th>
+
+                        <th scope="col">X (m)</th>
+
+                        <th scope="col">Y (m)</th>
+
+                        <th scope="col">Z (m)</th>
+
+                        <th scope="col">Segment length (m)</th>
+
+                        <th scope="col">Cumulative distance (m)</th>
+
+                        <th scope="col">Position</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="waypoint-table-body">
+
+                    <tr>
+
+                        <td
+                            colspan="7"
+                            class="table-empty-cell"
+                        >
+
+                            Select a route to inspect
+                            its waypoints.
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- ================================================
+         Rejected candidate evidence
+    ================================================= -->
+
+    <section
+        class="panel rejected-routes-panel"
+        aria-labelledby="rejected-routes-heading"
+    >
+
+        <div class="panel-header">
+
+            <h2
+                class="panel-title"
+                id="rejected-routes-heading"
+            >
+                Rejected Route Evidence
+            </h2>
+
+            <span
+                class="neutral-count"
+                id="analysis-rejected-count"
+            >
+                0
+            </span>
+
+        </div>
+
+        <div class="panel-body">
+
+            <div
+                class="rejected-route-list"
+                id="analysis-rejected-routes"
+            >
+
+                <div class="empty-state compact-empty">
+
+                    <p>
+
+                        No rejected-route evidence
+                        is currently loaded.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================================================
+         Recommendation and failure explanation
+    ================================================= -->
+
+    <section
+        class="panel recommendation-panel"
+        aria-labelledby="recommendation-heading"
+    >
+
+        <div class="panel-header">
+
+            <h2
+                class="panel-title"
+                id="recommendation-heading"
+            >
+                Result Explanation
+            </h2>
+
+        </div>
+
+        <div class="panel-body">
+
+            <p
+                class="recommendation-text"
+                id="analysis-explanation"
+            >
+
+                Execute a navigation request to
+                view the agent's result explanation.
+
+            </p>
+
+            <!-- Infeasibility or search shortfall -->
+
+            <div
+                class="shortfall-details"
+                id="analysis-shortfall"
+                hidden
+            >
+
+                <div class="detail-row">
+
+                    <span>Shortfall type</span>
+
+                    <strong id="analysis-shortfall-kind">
+                        —
+                    </strong>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span>Reason code</span>
+
+                    <strong id="analysis-shortfall-code">
+                        —
+                    </strong>
+
+                </div>
+
+                <p
+                    class="shortfall-reason"
+                    id="analysis-shortfall-reason"
+                ></p>
+
+            </div>
+
+            <!-- Recorded execution error -->
+
+            <div
+                class="inline-error"
+                id="analysis-agent-error"
+                role="status"
+                hidden
+            >
+
+                <strong id="analysis-agent-error-code"></strong>
+
+                <p id="analysis-agent-error-message"></p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

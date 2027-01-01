@@ -1,0 +1,8115 @@
+/* ==========================================================
+   NavAgent - Page-specific application layouts
+   ========================================================== */
+
+
+/* ==========================================================
+   01. Navigation Workspace layout
+   ========================================================== */
+
+.workspace-layout {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(240px, 280px)
+        minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: 18px;
+
+    min-width: 0;
+}
+
+.workspace-controls,
+
+.workspace-main {
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: 18px;
+}
+
+.environment-panel .panel-body {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.environment-panel .form-group {
+
+    margin-bottom: 0;
+}
+
+.environment-panel .text-link {
+
+    text-align: center;
+
+    font-size: var(--font-xs);
+}
+
+.scene-summary {
+
+    padding-top: 5px;
+
+    border-top:
+        1px solid var(--color-border);
+}
+
+.scene-summary .detail-row {
+
+    font-size: var(--font-xs);
+}
+
+
+/* ==========================================================
+   02. Active constraints
+   ========================================================== */
+
+.constraint-list {
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+.constraint-item {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 12px 0;
+
+    border-bottom:
+        1px solid var(--color-border);
+}
+
+.constraint-item:first-child {
+
+    padding-top: 0;
+}
+
+.constraint-item:last-child {
+
+    padding-bottom: 0;
+
+    border-bottom: none;
+}
+
+.constraint-item dt {
+
+    color: var(--color-text-muted);
+
+    font-size: var(--font-xs);
+
+    line-height: 1.5;
+}
+
+.constraint-item dd {
+
+    color: var(--color-text);
+
+    font-size: var(--font-sm);
+
+    font-weight: 600;
+
+    text-align: right;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================================
+   03. Session history
+   ========================================================== */
+
+.session-history-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    max-height: 320px;
+
+    overflow-y: auto;
+}
+
+.history-entry,
+
+.history-item {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    min-width: 0;
+
+    padding: 11px;
+
+    border:
+        1px solid var(--color-border);
+
+    border-radius: var(--radius-md);
+
+    background: var(--color-input);
+}
+
+.history-entry-request,
+
+.history-request {
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-xs);
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.history-entry-footer,
+
+.history-meta {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    color: var(--color-text-muted);
+
+    font-size: 0.6875rem;
+}
+
+
+/* ==========================================================
+   04. Visualization viewport
+   ========================================================== */
+
+.viewport-panel {
+
+    min-width: 0;
+}
+
+.viewport-header {
+
+    align-items: center;
+}
+
+.viewport-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 6px;
+}
+
+.viewport-actions .icon-button {
+
+    flex-basis: 32px;
+
+    width: 32px;
+
+    height: 32px;
+
+    font-size: 1rem;
+}
+
+.viewport-container {
+
+    position: relative;
+
+    width: 100%;
+
+    min-width: 0;
+
+    background: #090f18;
+
+    overflow: hidden;
+}
+
+.navigation-canvas {
+
+    display: block;
+
+    width: 100%;
+
+    height: clamp(320px, 45vh, 460px);
+
+    background: #090f18;
+
+    cursor: grab;
+
+    touch-action: none;
+
+    user-select: none;
+}
+
+.navigation-canvas:active {
+
+    cursor: grabbing;
+}
+
+.viewport-empty,
+
+.viewport-processing {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 24px;
+
+    text-align: center;
+}
+
+.viewport-empty {
+
+    background: rgba(9, 15, 24, 0.72);
+
+    pointer-events: none;
+}
+
+.viewport-empty h3 {
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-md);
+
+    font-weight: 600;
+}
+
+.viewport-empty p,
+
+.viewport-processing p {
+
+    max-width: 300px;
+
+    color: var(--color-text-muted);
+
+    font-size: var(--font-sm);
+
+    line-height: 1.6;
+}
+
+.viewport-empty-symbol {
+
+    position: relative;
+
+    width: 62px;
+
+    height: 62px;
+
+    border:
+        1px solid var(--color-border-strong);
+
+    border-radius: var(--radius-xl);
+
+    background: var(--color-surface);
+}
+
+.viewport-empty-symbol::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 17px;
+
+    left: 17px;
+
+    width: 26px;
+
+    height: 26px;
+
+    border:
+        1.5px solid var(--color-text-muted);
+
+    border-radius: 3px;
+
+    transform: rotate(30deg);
+}
+
+.viewport-empty-symbol::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 29px;
+
+    left: 17px;
+
+    width: 26px;
+
+    height: 1.5px;
+
+    background: var(--color-text-muted);
+
+    transform: rotate(30deg);
+}
+
+.viewport-processing {
+
+    z-index: 5;
+
+    background: rgba(9, 15, 24, 0.90);
+}
+
+.viewport-processing strong {
+
+    color: var(--color-text);
+
+    font-size: var(--font-md);
+
+    font-weight: 600;
+}
+
+.viewport-footer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding: 12px 16px;
+
+    border-top:
+        1px solid var(--color-border);
+
+    background: var(--color-surface);
+}
+
+.viewport-legend {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+.viewport-hint {
+
+    color: var(--color-text-muted);
+
+    font-size: 0.6875rem;
+}
+
+
+/* ==========================================================
+   05. Natural-language instruction panel
+   ========================================================== */
+
+.instruction-input {
+
+    min-height: 86px;
+
+    font-size: var(--font-sm);
+}
+
+.instruction-examples {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 12px;
+}
+
+.example-label {
+
+    color: var(--color-text-muted);
+
+    font-size: var(--font-xs);
+}
+
+.instruction-footer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-top: 14px;
+}
+
+.character-counter {
+
+    color: var(--color-text-muted);
+
+    font-family: var(--font-mono);
+
+    font-size: 0.6875rem;
+}
+
+.run-agent-button {
+
+    min-width: 118px;
+}
+
+
+/* ==========================================================
+   06. Navigation result metrics
+   ========================================================== */
+
+.result-metrics {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 10px;
+
+    margin-bottom: 18px;
+}
+
+.result-metrics .metric-card {
+
+    min-height: 76px;
+
+    padding: 13px;
+}
+
+.result-metrics .metric-value {
+
+    font-size: var(--font-lg);
+}
+
+
+/* ==========================================================
+   07. Generated route cards
+   ========================================================== */
+
+.route-cards {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.route-cards > .empty-state {
+
+    grid-column: 1 / -1;
+}
+
+.route-card {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 13px;
+
+    min-width: 0;
+
+    padding: 15px;
+
+    border:
+        1px solid var(--color-border);
+
+    border-radius: var(--radius-md);
+
+    color: var(--color-text);
+
+    background: var(--color-input);
+
+    text-align: left;
+
+    transition:
+        background var(--transition-fast),
+        border-color var(--transition-fast);
+}
+
+.route-card.recommended,
+
+.route-card.is-recommended {
+
+    border-color:
+        rgba(52, 211, 153, 0.35);
+
+    background:
+        rgba(52, 211, 153, 0.045);
+}
+
+.route-card.selected,
+
+.route-card.is-selected {
+
+    border-color: var(--color-primary);
+}
+
+button.route-card:hover {
+
+    background: var(--color-surface-hover);
+}
+
+.route-card-header,
+
+.route-card-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+.route-card-title,
+
+.route-card-id {
+
+    color: var(--color-text);
+
+    font-size: var(--font-base);
+
+    font-weight: 650;
+}
+
+.route-card-color {
+
+    display: inline-block;
+
+    width: 9px;
+
+    height: 9px;
+
+    margin-right: 6px;
+
+    border-radius: 50%;
+
+    background: var(--color-route-primary);
+}
+
+.route-card-metrics {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.route-card-metric {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.route-card-metric .metric-label {
+
+    font-size: 0.6875rem;
+}
+
+.route-card-metric .metric-value,
+
+.route-card-length {
+
+    color: var(--color-text);
+
+    font-size: 1.125rem;
+
+    font-weight: 650;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.route-card-clearance {
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-xs);
+}
+
+.route-card-preference {
+
+    color: var(--color-text-muted);
+
+    font-size: var(--font-xs);
+}
+
+.result-explanation {
+
+    padding: 15px;
+
+    margin-top: 18px;
+
+    border:
+        1px solid var(--color-border);
+
+    border-radius: var(--radius-md);
+
+    background: var(--color-input);
+}
+
+.result-explanation h3 {
+
+    margin-bottom: 8px;
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-sm);
+
+    font-weight: 600;
+}
+
+.result-explanation p {
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-sm);
+
+    line-height: 1.75;
+
+    overflow-wrap: anywhere;
+}
+
+.results-footer {
+
+    margin-top: 16px;
+
+    text-align: right;
+}
+
+
+/* ==========================================================
+   08. Scene Builder layout
+   ========================================================== */
+
+.builder-layout {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(280px, 340px)
+        minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: 18px;
+
+    min-width: 0;
+}
+
+.builder-controls,
+
+.builder-main,
+
+#scene-builder-form {
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: 18px;
+}
+
+.builder-preview-panel .navigation-canvas {
+
+    height: clamp(320px, 45vh, 460px);
+}
+
+.endpoint-group {
+
+    padding: 13px;
+
+    border:
+        1px solid var(--color-border);
+
+    border-radius: var(--radius-md);
+
+    background: var(--color-input);
+}
+
+.endpoint-group + .endpoint-group {
+
+    margin-top: 12px;
+}
+
+.endpoint-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 12px;
+
+    font-size: var(--font-xs);
+}
+
+.endpoint-start .endpoint-heading {
+
+    color: var(--color-start);
+}
+
+.endpoint-goal .endpoint-heading {
+
+    color: var(--color-goal);
+}
+
+
+/* ==========================================================
+   09. Obstacle editor
+   ========================================================== */
+
+.obstacle-editor-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 14px;
+}
+
+.obstacle-card {
+
+    padding: 14px;
+
+    border:
+        1px solid var(--color-border);
+
+    border-left:
+        3px solid var(--color-obstacle);
+
+    border-radius: var(--radius-md);
+
+    background: var(--color-input);
+}
+
+.obstacle-card-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 8px;
+
+    margin-bottom: 14px;
+}
+
+.obstacle-card-title {
+
+    color: var(--color-danger);
+
+    font-size: var(--font-sm);
+
+    font-weight: 600;
+}
+
+.obstacle-card .form-input {
+
+    background: var(--color-bg);
+}
+
+.obstacle-card .coordinate-fieldset {
+
+    margin-bottom: 12px;
+}
+
+.obstacle-card .coordinate-fieldset:last-child {
+
+    margin-bottom: 0;
+}
+
+.builder-form-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+
+/* ==========================================================
+   10. Scene validation result
+   ========================================================== */
+
+.validation-message {
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-sm);
+
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+.scene-validation-summary {
+
+    margin-top: 12px;
+}
+
+.validation-panel .button-full {
+
+    margin-top: 16px;
+}
+
+.json-panel .json-output {
+
+    max-height: 420px;
+}
+
+
+/* ==========================================================
+   11. Execution and analysis page containers
+   ========================================================== */
+
+.execution-page,
+
+.analysis-page {
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: 18px;
+}
+
+.execution-lookup-form {
+
+    display: flex;
+
+    align-items: flex-end;
+
+    gap: 12px;
+
+    min-width: 0;
+
+    max-width: 600px;
+}
+
+.execution-lookup-form .form-group {
+
+    flex: 1;
+
+    margin-bottom: 0;
+}
+
+.execution-lookup-form .button {
+
+    min-height: 39px;
+
+    flex-shrink: 0;
+}
+
+.execution-summary {
+
+    padding-top: 18px;
+
+    margin-top: 18px;
+
+    border-top:
+        1px solid var(--color-border);
+}
+
+.execution-request {
+
+    padding: 13px;
+
+    border:
+        1px solid var(--color-border);
+
+    border-radius: var(--radius-md);
+
+    background: var(--color-input);
+}
+
+.execution-request p {
+
+    margin-top: 6px;
+
+    color: var(--color-text);
+
+    font-size: var(--font-sm);
+
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+.execution-metadata-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 14px;
+
+    margin-top: 18px;
+}
+
+.execution-metadata-item {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+    min-width: 0;
+}
+
+.execution-metadata-item strong {
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-sm);
+
+    font-weight: 550;
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   12. Execution statistics
+   ========================================================== */
+
+.execution-statistics {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(6, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.execution-metric {
+
+    background: var(--color-surface);
+
+    box-shadow: var(--shadow-panel);
+}
+
+.execution-metric .metric-label {
+
+    min-height: 30px;
+}
+
+.validation-metrics {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 18px;
+}
+
+.validation-metric {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 12px;
+
+    min-width: 0;
+}
+
+.validation-metric .validation-dot {
+
+    margin-top: 5px;
+}
+
+.validation-metric .metric-value {
+
+    margin-top: 5px;
+}
+
+
+/* ==========================================================
+   13. Execution inspector layout
+   ========================================================== */
+
+.execution-inspector-layout {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.15fr)
+        minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: 18px;
+
+    min-width: 0;
+}
+
+.timeline-panel,
+
+.event-detail-panel {
+
+    min-width: 0;
+}
+
+.timeline-toolbar {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.9fr)
+        minmax(0, 1fr);
+
+    gap: 10px;
+
+    padding: 13px 16px;
+
+    border-bottom:
+        1px solid var(--color-border);
+}
+
+.timeline-toolbar .form-group {
+
+    margin-bottom: 0;
+}
+
+.timeline-toolbar .form-input,
+
+.timeline-toolbar .form-select {
+
+    font-size: var(--font-xs);
+}
+
+.timeline-content {
+
+    max-height: 620px;
+
+    min-height: 220px;
+
+    padding: 8px 14px;
+
+    overflow-y: auto;
+}
+
+
+/* ==========================================================
+   14. Timeline events
+   ========================================================== */
+
+.timeline-event {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 12px;
+
+    width: 100%;
+
+    min-width: 0;
+
+    padding: 13px 10px;
+
+    border:
+        1px solid transparent;
+
+    border-radius: var(--radius-md);
+
+    background: transparent;
+
+    color: var(--color-text);
+
+    text-align: left;
+
+    transition:
+        background var(--transition-fast),
+        border-color var(--transition-fast);
+}
+
+.timeline-event:hover {
+
+    background: var(--color-surface-hover);
+}
+
+.timeline-event.active,
+
+.timeline-event.selected,
+
+.timeline-event[aria-pressed="true"] {
+
+    border-color:
+        rgba(59, 130, 246, 0.28);
+
+    background: var(--color-primary-soft);
+}
+
+.timeline-event::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 25px;
+
+    bottom: -14px;
+
+    left: 15px;
+
+    width: 1px;
+
+    background: var(--color-border-strong);
+}
+
+.timeline-event:last-child::before {
+
+    display: none;
+}
+
+.timeline-marker {
+
+    position: relative;
+
+    z-index: 1;
+
+    display: inline-block;
+
+    flex: 0 0 10px;
+
+    width: 10px;
+
+    height: 10px;
+
+    margin-top: 5px;
+
+    border: 2px solid var(--color-surface);
+
+    border-radius: 50%;
+
+    background: var(--color-text-muted);
+
+    box-shadow:
+        0 0 0 1px var(--color-border-strong);
+}
+
+.timeline-event[data-category="llm"]
+.timeline-marker {
+
+    background: var(--color-info);
+}
+
+.timeline-event[data-category="tool"]
+.timeline-marker {
+
+    background: var(--color-route-tertiary);
+}
+
+.timeline-event[data-category="validation"]
+.timeline-marker {
+
+    background: var(--color-success);
+}
+
+.timeline-event[data-category="retry"]
+.timeline-marker {
+
+    background: var(--color-warning);
+}
+
+.timeline-event[data-category="decision"]
+.timeline-marker {
+
+    background: #5eead4;
+}
+
+.timeline-event[data-category="lifecycle"]
+.timeline-marker {
+
+    background: var(--color-text-secondary);
+}
+
+.timeline-event[data-status="error"]
+.timeline-marker,
+
+.timeline-event[data-status="rejected"]
+.timeline-marker {
+
+    background: var(--color-danger);
+}
+
+.timeline-event-content {
+
+    display: flex;
+
+    flex: 1;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 6px;
+
+    min-width: 0;
+}
+
+.timeline-event-heading {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    width: 100%;
+}
+
+.timeline-event-title {
+
+    color: var(--color-text);
+
+    font-size: var(--font-sm);
+
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.timeline-event-time {
+
+    color: var(--color-text-muted);
+
+    font-family: var(--font-mono);
+
+    font-size: 0.625rem;
+
+    white-space: nowrap;
+}
+
+.timeline-event-description {
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-xs);
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.timeline-event-category {
+
+    margin-top: 2px;
+}
+
+
+/* ==========================================================
+   15. Selected event information
+   ========================================================== */
+
+.event-detail-body {
+
+    min-width: 0;
+}
+
+.selected-event {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+    min-width: 0;
+}
+
+.selected-event > .status-badge {
+
+    align-self: flex-start;
+}
+
+.selected-event h3 {
+
+    color: var(--color-text);
+
+    font-size: var(--font-lg);
+
+    font-weight: 600;
+}
+
+.event-description {
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-sm);
+
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+.event-metadata {
+
+    min-width: 0;
+}
+
+.event-metadata .detail-row {
+
+    font-size: var(--font-xs);
+}
+
+.event-json-heading {
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-sm);
+
+    font-weight: 600;
+}
+
+.event-json-output {
+
+    max-height: 460px;
+
+    font-size: 0.6875rem;
+}
+
+.outcome-explanation,
+
+.recommendation-text {
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-sm);
+
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+}
+
+.outcome-error {
+
+    margin-top: 12px;
+
+    color: var(--color-danger);
+
+    font-size: var(--font-sm);
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   16. Route analysis layout
+   ========================================================== */
+
+.analysis-metrics {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.analysis-metric {
+
+    background: var(--color-surface);
+
+    box-shadow: var(--shadow-panel);
+}
+
+.analysis-metric .metric-label {
+
+    min-height: 30px;
+}
+
+.route-comparison-table {
+
+    min-width: 720px;
+}
+
+.route-comparison-table td {
+
+    white-space: nowrap;
+}
+
+.comparison-warning {
+
+    margin: 12px 16px 16px;
+}
+
+.route-selection-control {
+
+    width: 200px;
+
+    max-width: 100%;
+}
+
+.route-detail-layout {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.35fr)
+        minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: 18px;
+
+    min-width: 0;
+}
+
+
+/* ==========================================================
+   17. Altitude chart
+   ========================================================== */
+
+.altitude-chart-container {
+
+    position: relative;
+
+    width: 100%;
+
+    min-width: 0;
+
+    min-height: 240px;
+
+    border:
+        1px solid var(--color-border);
+
+    border-radius: var(--radius-md);
+
+    background: var(--color-input);
+
+    overflow: hidden;
+}
+
+.altitude-profile-canvas {
+
+    display: block;
+
+    width: 100%;
+
+    height: 260px;
+}
+
+.chart-empty {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 24px;
+
+    color: var(--color-text-muted);
+
+    font-size: var(--font-sm);
+
+    text-align: center;
+
+    background: rgba(12, 20, 32, 0.70);
+}
+
+.chart-legend {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 16px;
+
+    margin-top: 14px;
+}
+
+.altitude-summary {
+
+    margin-top: 13px;
+}
+
+
+/* ==========================================================
+   18. Constraint compliance
+   ========================================================== */
+
+.compliance-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.compliance-item {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 13px;
+
+    border:
+        1px solid var(--color-border);
+
+    border-radius: var(--radius-md);
+
+    background: var(--color-input);
+}
+
+.compliance-description {
+
+    display: flex;
+
+    flex: 1;
+
+    flex-direction: column;
+
+    gap: 6px;
+
+    min-width: 0;
+}
+
+.compliance-description strong {
+
+    color: var(--color-text);
+
+    font-size: var(--font-sm);
+
+    font-weight: 550;
+}
+
+.compliance-description > span {
+
+    color: var(--color-text-muted);
+
+    font-size: var(--font-xs);
+
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.compliance-item > .status-badge {
+
+    flex-shrink: 0;
+}
+
+
+/* ==========================================================
+   19. Waypoint inspection
+   ========================================================== */
+
+.waypoint-table {
+
+    min-width: 740px;
+}
+
+.waypoint-table td {
+
+    font-family: var(--font-mono);
+
+    font-size: var(--font-xs);
+
+    white-space: nowrap;
+}
+
+.waypoint-table td:last-child {
+
+    font-family: var(--font-family);
+}
+
+.waypoint-start {
+
+    color: var(--color-start);
+}
+
+.waypoint-goal {
+
+    color: var(--color-goal);
+}
+
+
+/* ==========================================================
+   20. Rejected route evidence
+   ========================================================== */
+
+.rejected-route-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.rejected-route-card {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    padding: 15px;
+
+    border:
+        1px solid var(--color-border);
+
+    border-left:
+        3px solid var(--color-danger);
+
+    border-radius: var(--radius-md);
+
+    background: var(--color-input);
+}
+
+.rejected-route-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+.rejected-route-title {
+
+    font-size: var(--font-sm);
+
+    font-weight: 600;
+}
+
+.rejected-route-checks,
+
+.failed-checks {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+}
+
+.rejected-route-detail {
+
+    color: var(--color-text-muted);
+
+    font-size: var(--font-xs);
+}
+
+
+/* ==========================================================
+   21. Result explanation and shortfall
+   ========================================================== */
+
+.shortfall-details {
+
+    margin-top: 16px;
+
+    padding: 14px;
+
+    border:
+        1px solid rgba(245, 158, 11, 0.25);
+
+    border-radius: var(--radius-md);
+
+    background: var(--color-warning-soft);
+}
+
+.shortfall-details .detail-row {
+
+    border-color:
+        rgba(245, 158, 11, 0.16);
+}
+
+.shortfall-reason {
+
+    margin-top: 10px;
+
+    color: #fbbf24;
+
+    font-size: var(--font-sm);
+
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   22. Large desktop adjustments
+   ========================================================== */
+
+@media (min-width: 1600px) {
+
+    .workspace-layout {
+
+        grid-template-columns:
+            minmax(280px, 320px)
+            minmax(0, 1fr);
+    }
+
+    .builder-layout {
+
+        grid-template-columns:
+            minmax(320px, 380px)
+            minmax(0, 1fr);
+    }
+
+    .navigation-canvas,
+
+    .builder-preview-panel .navigation-canvas {
+
+        height: clamp(400px, 50vh, 620px);
+    }
+
+    .workspace-layout,
+
+    .builder-layout,
+
+    .execution-inspector-layout,
+
+    .route-detail-layout {
+
+        gap: 24px;
+    }
+}
+
+
+/* ==========================================================
+   23. Standard laptop adjustments
+   ========================================================== */
+
+@media (max-width: 1250px) {
+
+    .workspace-layout {
+
+        grid-template-columns:
+            minmax(220px, 250px)
+            minmax(0, 1fr);
+
+        gap: 14px;
+    }
+
+    .builder-layout {
+
+        grid-template-columns:
+            minmax(260px, 300px)
+            minmax(0, 1fr);
+
+        gap: 14px;
+    }
+
+    .workspace-controls,
+
+    .workspace-main,
+
+    .builder-controls,
+
+    .builder-main,
+
+    #scene-builder-form {
+
+        gap: 14px;
+    }
+
+    .execution-statistics {
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+    .execution-metric .metric-label {
+
+        min-height: 0;
+    }
+
+    .analysis-metrics {
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+    .analysis-metric .metric-label {
+
+        min-height: 0;
+    }
+
+    .route-card {
+
+        padding: 12px;
+    }
+
+    .viewport-actions {
+
+        gap: 5px;
+    }
+}
+
+
+/* ==========================================================
+   24. Tablet and narrow laptop layouts
+   ========================================================== */
+
+@media (max-width: 1100px) {
+
+    .route-detail-layout {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .execution-inspector-layout {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .timeline-content {
+
+        max-height: 480px;
+    }
+
+    .route-cards {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .result-metrics {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
+
+    .workspace-layout,
+
+    .builder-layout {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .workspace-controls {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        align-items: start;
+    }
+
+    .workspace-controls .history-panel {
+
+        grid-column: 1 / -1;
+    }
+
+    .navigation-canvas,
+
+    .builder-preview-panel .navigation-canvas {
+
+        height: 360px;
+    }
+
+    .execution-metadata-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .route-cards {
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+}
+
+
+/* ==========================================================
+   25. Mobile adjustments
+   ========================================================== */
+
+@media (max-width: 540px) {
+
+    .workspace-layout,
+
+    .builder-layout,
+
+    .workspace-controls,
+
+    .workspace-main,
+
+    .builder-controls,
+
+    .builder-main,
+
+    #scene-builder-form,
+
+    .execution-page,
+
+    .analysis-page,
+
+    .execution-inspector-layout,
+
+    .route-detail-layout {
+
+        gap: 12px;
+    }
+
+    .workspace-controls {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .navigation-canvas,
+
+    .builder-preview-panel .navigation-canvas {
+
+        height: 290px;
+    }
+
+    .viewport-actions {
+
+        width: 100%;
+    }
+
+    .viewport-hint {
+
+        width: 100%;
+    }
+
+    .viewport-legend {
+
+        gap: 8px 12px;
+    }
+
+    .route-cards {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .execution-statistics,
+
+    .analysis-metrics {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+    }
+
+    .validation-metrics {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: 14px;
+    }
+
+    .validation-metric {
+
+        padding-bottom: 12px;
+
+        border-bottom:
+            1px solid var(--color-border);
+    }
+
+    .validation-metric:last-child {
+
+        padding-bottom: 0;
+
+        border-bottom: none;
+    }
+
+    .execution-lookup-form {
+
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .timeline-toolbar {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .timeline-content {
+
+        padding: 8px;
+    }
+
+    .timeline-event {
+
+        gap: 9px;
+
+        padding: 11px 8px;
+    }
+
+    .timeline-event::before {
+
+        left: 13px;
+    }
+
+    .timeline-event-heading {
+
+        flex-direction: column;
+
+        gap: 4px;
+    }
+
+    .route-selection-control {
+
+        width: 100%;
+    }
+
+    .altitude-profile-canvas {
+
+        height: 230px;
+    }
+
+    .builder-form-actions {
+
+        justify-content: stretch;
+    }
+
+    .builder-form-actions .button {
+
+        flex: 1;
+    }
+}
+
+
+
+
+
+/* ==========================================================
+   26. Sticky Scene Builder workspace
+   ========================================================== */
+
+@media (min-width: 1101px) and (min-height: 560px) {
+
+    /* Keep the preview and output column accessible
+       while scrolling through the configuration form. */
+
+    .builder-layout > .builder-main {
+
+        position: sticky;
+
+        top: 88px;
+
+        align-self: start;
+
+        min-height: 0;
+
+        max-height: calc(100vh - 104px);
+
+        overflow-y: auto;
+
+        overflow-x: hidden;
+
+        padding-right: 4px;
+
+        scrollbar-width: thin;
+
+        scrollbar-color:
+            #334155
+            transparent;
+    }
+
+    /* Prevent compressed panels inside the
+       independently scrollable preview column. */
+
+    .builder-layout > .builder-main > .panel {
+
+        flex-shrink: 0;
+    }
+
+    /* Chromium-compatible scrollbar styling. */
+
+    .builder-main::-webkit-scrollbar {
+
+        width: 6px;
+    }
+
+    .builder-main::-webkit-scrollbar-track {
+
+        background: transparent;
+    }
+
+    .builder-main::-webkit-scrollbar-thumb {
+
+        background: #334155;
+
+        border-radius: 6px;
+    }
+
+    .builder-main::-webkit-scrollbar-thumb:hover {
+
+        background: #475569;
+    }
+}
+
+
+
+
+/* ==========================================================
+   NavAgent V2
+   Navigation Workspace Redesign
+
+   27. Workspace layout
+   28. Environment configuration
+   29. Active constraints
+   30. Navigation viewport
+   31. Navigation instruction
+   32. Full-width navigation results
+   33. Generated route cards
+   34. Agent explanation
+   35. Session history
+   36. Responsive layout
+   ========================================================== */
+
+
+/* ==========================================================
+   27. Workspace layout
+   ========================================================== */
+
+#navigation-workspace {
+
+    display: grid;
+
+    grid-template-columns:
+
+        clamp(300px, 26%, 370px)
+
+        minmax(0, 1fr);
+
+    grid-template-areas:
+
+        "controls main"
+
+        "results results"
+
+        "history history";
+
+    align-items: start;
+
+    gap: 26px;
+
+    width: 100%;
+
+    min-width: 0;
+}
+
+
+#navigation-workspace > .workspace-controls {
+
+    grid-area: controls;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 26px;
+
+    min-width: 0;
+}
+
+
+#navigation-workspace > .workspace-main {
+
+    grid-area: main;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 26px;
+
+    min-width: 0;
+}
+
+
+#navigation-workspace > .results-panel {
+
+    grid-area: results;
+
+    min-width: 0;
+
+    width: 100%;
+}
+
+
+#navigation-workspace > .history-panel {
+
+    grid-area: history;
+
+    min-width: 0;
+
+    width: 100%;
+}
+
+
+/* ==========================================================
+   28. Environment configuration
+   ========================================================== */
+
+#navigation-workspace .environment-panel .panel-header {
+
+    gap: 12px;
+
+    padding: 20px 22px;
+}
+
+
+#navigation-workspace .environment-panel .panel-body {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 17px;
+
+    padding: 22px;
+}
+
+
+#navigation-workspace .environment-panel .form-group {
+
+    margin-bottom: 0;
+}
+
+
+#navigation-workspace #dataset-select {
+
+    min-height: 44px;
+
+    font-size: 0.875rem;
+}
+
+
+#navigation-workspace #load-scene-button {
+
+    min-height: 42px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #251b35,
+            #1c1626
+        );
+
+    border-color: #4b385e;
+}
+
+
+#navigation-workspace #load-scene-button:not(:disabled):hover {
+
+    background: #352346;
+
+    border-color: #a78bfa;
+}
+
+
+#navigation-workspace .environment-panel .text-link {
+
+    display: block;
+
+    text-align: center;
+
+    font-size: 0.8125rem;
+
+    line-height: 1.6;
+}
+
+
+#navigation-workspace .scene-summary {
+
+    margin-top: 2px;
+
+    padding-top: 9px;
+
+    border-top: 1px solid #382c44;
+}
+
+
+#navigation-workspace .scene-summary .detail-row {
+
+    align-items: flex-start;
+
+    gap: 14px;
+
+    padding: 13px 0;
+
+    font-size: 0.8125rem;
+}
+
+
+#navigation-workspace .scene-summary .detail-row > span {
+
+    flex-shrink: 0;
+
+    max-width: 44%;
+
+    color: #a99db7;
+
+    line-height: 1.5;
+}
+
+
+#navigation-workspace .scene-summary .detail-row > strong {
+
+    min-width: 0;
+
+    line-height: 1.55;
+
+    overflow-wrap: anywhere;
+}
+
+
+#navigation-workspace .scene-summary .coordinate-value {
+
+    font-size: 0.75rem;
+}
+
+
+/* ==========================================================
+   29. Active navigation constraints
+   ========================================================== */
+
+#navigation-workspace .constraints-panel .panel-header {
+
+    padding: 20px 22px;
+}
+
+
+#navigation-workspace .constraints-panel .panel-body {
+
+    padding: 22px;
+}
+
+
+#navigation-workspace .constraint-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 0;
+}
+
+
+#navigation-workspace .constraint-item {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 17px 0;
+
+    border-bottom: 1px solid #342a40;
+}
+
+
+#navigation-workspace .constraint-item:first-child {
+
+    padding-top: 0;
+}
+
+
+#navigation-workspace .constraint-item:last-child {
+
+    padding-bottom: 0;
+
+    border-bottom: none;
+}
+
+
+#navigation-workspace .constraint-item dt {
+
+    color: #aa9db8;
+
+    font-size: 0.8125rem;
+
+    line-height: 1.6;
+}
+
+
+#navigation-workspace .constraint-item dd {
+
+    min-width: 0;
+
+    color: #f0e8fa;
+
+    font-size: 0.9375rem;
+
+    font-weight: 650;
+
+    line-height: 1.4;
+
+    text-align: right;
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+}
+
+
+#navigation-workspace .constraint-item .metric-unit {
+
+    color: #9e91ac;
+
+    font-size: 0.75rem;
+
+    font-weight: 500;
+}
+
+
+#navigation-workspace #constraint-preference {
+
+    color: #c4b5fd;
+}
+
+
+#navigation-workspace .constraints-panel .help-text {
+
+    margin-top: 20px;
+
+    padding: 13px 14px;
+
+    border: 1px solid #352943;
+
+    border-radius: 9px;
+
+    background: rgba(139, 92, 246, 0.055);
+
+    color: #ab9bbb;
+
+    font-size: 0.75rem;
+
+    line-height: 1.65;
+}
+
+
+/* ==========================================================
+   30. Navigation viewport
+   ========================================================== */
+
+#navigation-workspace .viewport-panel {
+
+    position: relative;
+
+    min-width: 0;
+
+    border-color: #3c2d4e;
+
+    border-radius: 18px;
+
+    box-shadow:
+
+        0 8px 24px rgba(0, 0, 0, 0.15),
+
+        0 0 16px rgba(124, 58, 237, 0.035);
+}
+
+
+#navigation-workspace .viewport-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 18px;
+
+    padding: 20px 24px;
+}
+
+
+#navigation-workspace .viewport-header .panel-title {
+
+    font-size: 1.1rem;
+
+    font-weight: 650;
+}
+
+
+#navigation-workspace #viewport-scene-label {
+
+    color: #ab9abc;
+
+    font-size: 0.8125rem;
+}
+
+
+#navigation-workspace .viewport-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+
+#navigation-workspace .viewport-actions .view-mode {
+
+    min-height: 34px;
+
+    padding: 8px 13px;
+
+    color: #b9adc8;
+
+    border-radius: 8px;
+
+    font-size: 0.75rem;
+}
+
+
+#navigation-workspace .viewport-actions .view-mode.active,
+
+#navigation-workspace
+.viewport-actions .view-mode[aria-pressed="true"] {
+
+    color: #e0d2ff;
+
+    background: rgba(139, 92, 246, 0.15);
+
+    border-color: rgba(167, 139, 250, 0.4);
+}
+
+
+#navigation-workspace .viewport-actions .icon-button {
+
+    flex-basis: 34px;
+
+    width: 34px;
+
+    height: 34px;
+
+    border-radius: 8px;
+}
+
+
+#navigation-workspace .viewport-container {
+
+    position: relative;
+
+    width: 100%;
+
+    min-width: 0;
+
+    background: #0b0a11;
+
+    overflow: hidden;
+}
+
+
+#navigation-workspace .navigation-canvas {
+
+    display: block;
+
+    width: 100%;
+
+    height: clamp(360px, 48vh, 540px);
+
+    background: #0b0a11;
+}
+
+
+/* Empty visualization state */
+
+#navigation-workspace .viewport-empty {
+
+    gap: 15px;
+
+    padding: 30px;
+
+    background:
+
+        radial-gradient(
+            ellipse at 50% 45%,
+            rgba(124, 58, 237, 0.06),
+            transparent 65%
+        ),
+
+        rgba(11, 10, 17, 0.86);
+}
+
+
+#navigation-workspace .viewport-empty-symbol {
+
+    width: 62px;
+
+    height: 62px;
+
+    color: #c4b5fd;
+
+    background: #21162f;
+
+    border-color: #513969;
+
+    border-radius: 16px;
+}
+
+
+#navigation-workspace .viewport-empty-symbol::before {
+
+    border-color: #a78bfa;
+}
+
+
+#navigation-workspace .viewport-empty-symbol::after {
+
+    background: #a78bfa;
+}
+
+
+#navigation-workspace .viewport-empty h3 {
+
+    color: #e1d6ef;
+
+    font-size: 1.0625rem;
+
+    font-weight: 600;
+}
+
+
+#navigation-workspace .viewport-empty p {
+
+    max-width: 340px;
+
+    color: #a397b2;
+
+    font-size: 0.875rem;
+
+    line-height: 1.75;
+}
+
+
+/* Agent processing state */
+
+#navigation-workspace .viewport-processing {
+
+    gap: 16px;
+
+    background: rgba(10, 8, 16, 0.92);
+}
+
+
+#navigation-workspace .viewport-processing strong {
+
+    color: #e7d8ff;
+}
+
+
+#navigation-workspace .viewport-processing p {
+
+    color: #afa2be;
+
+    line-height: 1.8;
+}
+
+
+/* Viewport legend and footer */
+
+#navigation-workspace .viewport-footer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 16px;
+
+    padding: 16px 22px;
+
+    background: #17121f;
+
+    border-top: 1px solid #33283f;
+}
+
+
+#navigation-workspace .viewport-legend {
+
+    gap: 12px 17px;
+}
+
+
+#navigation-workspace .viewport-legend .legend-item {
+
+    color: #afa1bd;
+
+    font-size: 0.75rem;
+}
+
+
+#navigation-workspace .viewport-hint {
+
+    color: #9588a4;
+
+    font-size: 0.6875rem;
+
+    line-height: 1.6;
+}
+
+
+/* ==========================================================
+   31. Navigation instruction
+   ========================================================== */
+
+#navigation-workspace .instruction-panel {
+
+    border-color: #3b2c4a;
+}
+
+
+#navigation-workspace .instruction-panel .panel-header {
+
+    padding: 20px 24px;
+}
+
+
+#navigation-workspace .instruction-panel .panel-body {
+
+    padding: 24px;
+}
+
+
+#navigation-workspace #navigation-form {
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+}
+
+
+#navigation-workspace .instruction-input {
+
+    width: 100%;
+
+    min-height: 110px;
+
+    padding: 16px;
+
+    background: #0e0b15;
+
+    color: #f0e9f8;
+
+    border: 1px solid #453451;
+
+    border-radius: 11px;
+
+    font-size: 0.9375rem;
+
+    line-height: 1.75;
+
+    resize: vertical;
+}
+
+
+#navigation-workspace .instruction-input:focus {
+
+    border-color: #a78bfa;
+
+    box-shadow:
+        0 0 0 3px rgba(139, 92, 246, 0.12);
+}
+
+
+#navigation-workspace .instruction-examples {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 9px;
+
+    margin-top: 16px;
+}
+
+
+#navigation-workspace .example-label {
+
+    color: #a697b5;
+
+    font-size: 0.8125rem;
+}
+
+
+#navigation-workspace .example-chip {
+
+    min-height: 32px;
+
+    padding: 7px 12px;
+
+    font-size: 0.75rem;
+}
+
+
+#navigation-workspace .instruction-footer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-top: 20px;
+}
+
+
+#navigation-workspace .character-counter {
+
+    color: #9e8eaf;
+
+    font-size: 0.75rem;
+
+    font-family: var(--font-mono);
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+#navigation-workspace .run-agent-button {
+
+    min-width: 150px;
+
+    min-height: 45px;
+
+    padding: 11px 23px;
+
+    font-size: 0.875rem;
+
+    font-weight: 650;
+
+    border-radius: 10px;
+}
+
+
+#navigation-workspace #workspace-error {
+
+    margin-top: 20px;
+}
+
+
+/* ==========================================================
+   32. Full-width navigation results
+   ========================================================== */
+
+#navigation-workspace .results-panel {
+
+    border-radius: 18px;
+}
+
+
+#navigation-workspace .results-panel .panel-header {
+
+    padding: 22px 26px;
+}
+
+
+#navigation-workspace .results-panel .panel-body {
+
+    padding: 26px;
+}
+
+
+#navigation-workspace .results-panel .panel-title {
+
+    font-size: 1.125rem;
+
+    font-weight: 650;
+}
+
+
+#navigation-workspace .results-panel .panel-actions {
+
+    gap: 10px;
+}
+
+
+#navigation-workspace .result-metrics {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(4, minmax(0, 1fr));
+
+    gap: 18px;
+
+    margin-bottom: 26px;
+}
+
+
+#navigation-workspace .result-metrics .metric-card {
+
+    min-height: 108px;
+
+    padding: 20px;
+
+    gap: 12px;
+
+    border: 1px solid #3a2d48;
+
+    border-radius: 13px;
+
+    background:
+
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(124, 58, 237, 0.065),
+            transparent 65%
+        ),
+
+        #21192b;
+}
+
+
+#navigation-workspace .result-metrics .metric-label {
+
+    color: #aea0bf;
+
+    font-size: 0.8125rem;
+
+    line-height: 1.5;
+}
+
+
+#navigation-workspace .result-metrics .metric-value {
+
+    font-size: clamp(1.35rem, 2vw, 1.8rem);
+
+    font-weight: 650;
+
+    overflow-wrap: anywhere;
+
+    letter-spacing: -0.035em;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+#navigation-workspace #scene-mismatch-warning {
+
+    margin-bottom: 22px;
+}
+
+
+/* ==========================================================
+   33. Generated route cards
+   ========================================================== */
+
+#navigation-workspace .route-cards {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 18px;
+}
+
+
+#navigation-workspace .route-cards > .empty-state {
+
+    grid-column: 1 / -1;
+
+    min-height: 125px;
+
+    padding: 25px;
+}
+
+
+#navigation-workspace .route-card {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+
+    min-width: 0;
+
+    padding: 24px;
+
+    border: 1px solid #362b43;
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #15111e,
+            #100d16
+        );
+
+    transition:
+
+        background 180ms ease,
+
+        border-color 180ms ease,
+
+        box-shadow 180ms ease;
+}
+
+
+#navigation-workspace .route-card.recommended,
+
+#navigation-workspace .route-card.is-recommended {
+
+    border-color: rgba(52, 211, 153, 0.36);
+
+    background:
+
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(45, 212, 191, 0.09),
+            transparent 65%
+        ),
+
+        #14201f;
+}
+
+
+#navigation-workspace .route-card.selected,
+
+#navigation-workspace .route-card.is-selected {
+
+    border-color: #a78bfa;
+
+    box-shadow:
+        0 0 0 1px rgba(167, 139, 250, 0.18);
+}
+
+
+#navigation-workspace button.route-card:hover {
+
+    background: #241b30;
+
+    border-color: #77599d;
+}
+
+
+#navigation-workspace button.route-card.recommended:hover,
+
+#navigation-workspace button.route-card.is-recommended:hover {
+
+    background: #192d2a;
+
+    border-color: rgba(52, 211, 153, 0.5);
+}
+
+
+#navigation-workspace button.route-card.selected:hover,
+
+#navigation-workspace button.route-card.is-selected:hover {
+
+    border-color: #a78bfa;
+}
+
+
+#navigation-workspace .route-card-header,
+
+#navigation-workspace .route-card-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid rgba(167, 139, 250, 0.12);
+}
+
+
+#navigation-workspace .route-card-title,
+
+#navigation-workspace .route-card-id {
+
+    color: #eee7f7;
+
+    font-size: 1.0625rem;
+
+    font-weight: 650;
+}
+
+
+#navigation-workspace .route-card-color {
+
+    width: 10px;
+
+    height: 10px;
+
+    margin-right: 8px;
+}
+
+
+#navigation-workspace .route-card-metrics {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+
+#navigation-workspace .route-card-metric {
+
+    gap: 6px;
+}
+
+
+#navigation-workspace .route-card-metric .metric-label {
+
+    color: #a99bb9;
+
+    font-size: 0.8125rem;
+}
+
+
+#navigation-workspace .route-card-metric .metric-value {
+
+    font-size: 1.25rem;
+
+    font-weight: 650;
+}
+
+
+#navigation-workspace .route-card-length {
+
+    color: #f0e9f9;
+
+    font-size: 1.6rem;
+
+    font-weight: 650;
+
+    letter-spacing: -0.03em;
+}
+
+
+#navigation-workspace .route-card-clearance {
+
+    color: #bcb0cd;
+
+    font-size: 0.875rem;
+}
+
+
+#navigation-workspace .route-card-preference {
+
+    color: #ac9bbd;
+
+    font-size: 0.8125rem;
+}
+
+
+/* ==========================================================
+   34. Agent explanation
+   ========================================================== */
+
+#navigation-workspace .result-explanation {
+
+    margin-top: 26px;
+
+    padding: 22px 24px;
+
+    border: 1px solid #3c304c;
+
+    border-left: 3px solid #8b5cf6;
+
+    border-radius: 12px;
+
+    background: #100d17;
+}
+
+
+#navigation-workspace .result-explanation h3 {
+
+    margin-bottom: 11px;
+
+    color: #d9c9fb;
+
+    font-size: 1rem;
+
+    font-weight: 600;
+}
+
+
+#navigation-workspace .result-explanation p {
+
+    color: #c5b9d2;
+
+    font-size: 0.9375rem;
+
+    line-height: 1.85;
+}
+
+
+#navigation-workspace .results-footer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    margin-top: 22px;
+}
+
+
+#navigation-workspace .results-footer .text-link {
+
+    font-size: 0.875rem;
+
+    font-weight: 600;
+}
+
+
+/* ==========================================================
+   35. Full-width session history
+   ========================================================== */
+
+#navigation-workspace .history-panel {
+
+    border-radius: 18px;
+}
+
+
+#navigation-workspace .history-panel .panel-header {
+
+    padding: 22px 26px;
+}
+
+
+#navigation-workspace .history-panel .panel-body {
+
+    padding: 24px 26px;
+}
+
+
+#navigation-workspace .session-history-list {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(
+            auto-fit,
+            minmax(min(100%, 280px), 1fr)
+        );
+
+    align-items: stretch;
+
+    gap: 16px;
+
+    max-height: 360px;
+
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #51405f transparent;
+}
+
+
+#navigation-workspace .session-history-list > .empty-text {
+
+    grid-column: 1 / -1;
+
+    padding: 8px 0;
+
+    color: #9f91ae;
+
+    font-size: 0.875rem;
+}
+
+
+#navigation-workspace .history-entry,
+
+#navigation-workspace .history-item {
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    gap: 14px;
+
+    min-width: 0;
+
+    min-height: 100px;
+
+    padding: 17px;
+
+    background: #100d16;
+
+    border: 1px solid #382b45;
+
+    border-radius: 11px;
+
+    text-align: left;
+}
+
+
+#navigation-workspace .history-entry-request,
+
+#navigation-workspace .history-request {
+
+    color: #d1c5df;
+
+    font-size: 0.875rem;
+
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+
+#navigation-workspace .history-entry-footer,
+
+#navigation-workspace .history-meta {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    color: #9d8eae;
+
+    font-size: 0.75rem;
+}
+
+
+#navigation-workspace
+.session-history-list::-webkit-scrollbar {
+
+    width: 6px;
+}
+
+
+#navigation-workspace
+.session-history-list::-webkit-scrollbar-track {
+
+    background: transparent;
+}
+
+
+#navigation-workspace
+.session-history-list::-webkit-scrollbar-thumb {
+
+    background: #51405f;
+
+    border-radius: 6px;
+}
+
+
+/* ==========================================================
+   36. Responsive workspace layout
+   ========================================================== */
+
+
+/* Larger desktop displays */
+
+@media (min-width: 1600px) {
+
+    #navigation-workspace {
+
+        grid-template-columns:
+
+            minmax(330px, 390px)
+
+            minmax(0, 1fr);
+
+        gap: 30px;
+    }
+
+    #navigation-workspace > .workspace-controls,
+
+    #navigation-workspace > .workspace-main {
+
+        gap: 30px;
+    }
+
+    #navigation-workspace .navigation-canvas {
+
+        height: clamp(420px, 49vh, 620px);
+    }
+
+}
+
+
+/* Standard laptops */
+
+@media (max-width: 1200px) {
+
+    #navigation-workspace {
+
+        grid-template-columns:
+
+            minmax(270px, 305px)
+
+            minmax(0, 1fr);
+
+        gap: 20px;
+    }
+
+    #navigation-workspace > .workspace-controls,
+
+    #navigation-workspace > .workspace-main {
+
+        gap: 20px;
+    }
+
+    #navigation-workspace .environment-panel .panel-body,
+
+    #navigation-workspace .constraints-panel .panel-body {
+
+        padding: 18px;
+    }
+
+    #navigation-workspace .viewport-header,
+
+    #navigation-workspace .instruction-panel .panel-header {
+
+        padding: 18px 20px;
+    }
+
+    #navigation-workspace .instruction-panel .panel-body {
+
+        padding: 20px;
+    }
+
+    #navigation-workspace .route-card {
+
+        padding: 20px;
+    }
+
+}
+
+
+/* Tablets and narrow laptop windows */
+
+@media (max-width: 960px) {
+
+    #navigation-workspace {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        grid-template-areas:
+
+            "controls"
+
+            "main"
+
+            "results"
+
+            "history";
+
+        gap: 22px;
+    }
+
+    #navigation-workspace > .workspace-controls {
+
+        display: grid;
+
+        grid-template-columns:
+
+            repeat(2, minmax(0, 1fr));
+
+        align-items: start;
+
+        gap: 20px;
+    }
+
+    #navigation-workspace .navigation-canvas {
+
+        height: 400px;
+    }
+
+    #navigation-workspace .result-metrics {
+
+        grid-template-columns:
+
+            repeat(2, minmax(0, 1fr));
+
+        gap: 14px;
+    }
+
+    #navigation-workspace .route-cards {
+
+        grid-template-columns:
+
+            repeat(2, minmax(0, 1fr));
+
+        gap: 14px;
+    }
+
+    #navigation-workspace .results-panel .panel-body,
+
+    #navigation-workspace .history-panel .panel-body {
+
+        padding: 22px;
+    }
+
+}
+
+
+/* Smaller tablet and mobile displays */
+
+@media (max-width: 640px) {
+
+    #navigation-workspace {
+
+        gap: 16px;
+    }
+
+    #navigation-workspace > .workspace-controls {
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 16px;
+    }
+
+    #navigation-workspace > .workspace-main {
+
+        gap: 16px;
+    }
+
+    #navigation-workspace .environment-panel .panel-header,
+
+    #navigation-workspace .constraints-panel .panel-header,
+
+    #navigation-workspace .viewport-header,
+
+    #navigation-workspace .instruction-panel .panel-header,
+
+    #navigation-workspace .results-panel .panel-header,
+
+    #navigation-workspace .history-panel .panel-header {
+
+        padding: 17px;
+    }
+
+    #navigation-workspace .environment-panel .panel-body,
+
+    #navigation-workspace .constraints-panel .panel-body,
+
+    #navigation-workspace .instruction-panel .panel-body,
+
+    #navigation-workspace .results-panel .panel-body,
+
+    #navigation-workspace .history-panel .panel-body {
+
+        padding: 17px;
+    }
+
+    #navigation-workspace .navigation-canvas {
+
+        height: 320px;
+    }
+
+    #navigation-workspace .viewport-actions {
+
+        width: 100%;
+
+        gap: 6px;
+    }
+
+    #navigation-workspace .viewport-footer {
+
+        padding: 14px 16px;
+
+        gap: 10px;
+    }
+
+    #navigation-workspace .viewport-legend {
+
+        gap: 10px 13px;
+    }
+
+    #navigation-workspace .viewport-hint {
+
+        width: 100%;
+    }
+
+    #navigation-workspace .instruction-input {
+
+        min-height: 120px;
+
+        padding: 12px;
+
+        font-size: 0.875rem;
+    }
+
+    #navigation-workspace .result-metrics {
+
+        gap: 12px;
+
+        margin-bottom: 20px;
+    }
+
+    #navigation-workspace .result-metrics .metric-card {
+
+        min-height: 90px;
+
+        padding: 15px;
+    }
+
+    #navigation-workspace .result-metrics .metric-value {
+
+        font-size: 1.3rem;
+    }
+
+    #navigation-workspace .route-cards {
+
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #navigation-workspace .route-card {
+
+        padding: 18px;
+    }
+
+    #navigation-workspace .result-explanation {
+
+        padding: 18px;
+
+        margin-top: 20px;
+    }
+
+    #navigation-workspace .result-explanation p {
+
+        font-size: 0.875rem;
+    }
+
+    #navigation-workspace .session-history-list {
+
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+
+/* Compact mobile widths */
+
+@media (max-width: 420px) {
+
+    #navigation-workspace .navigation-canvas {
+
+        height: 280px;
+    }
+
+    #navigation-workspace .run-agent-button {
+
+        width: 100%;
+    }
+
+    #navigation-workspace .instruction-footer {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+    #navigation-workspace .results-panel .panel-actions {
+
+        width: 100%;
+    }
+
+    #navigation-workspace .results-panel .panel-actions .button {
+
+        flex: 1;
+
+        white-space: normal;
+    }
+
+    #navigation-workspace .results-footer {
+
+        justify-content: flex-start;
+    }
+
+}
+
+
+
+
+
+/* ==========================================================
+   NavAgent V2
+   Scene Builder Redesign
+
+   37. Scene Builder layout
+   38. Configuration panels
+   39. Coordinate fields
+   40. Endpoint configuration
+   41. Navigation constraints
+   42. Obstacle editor
+   43. Form actions
+   44. Environment preview
+   45. Validation and JSON output
+   46. Sticky preview
+   47. Responsive layout
+   ========================================================== */
+
+
+/* ==========================================================
+   37. Scene Builder layout
+   ========================================================== */
+
+#scene-builder {
+
+    display: grid;
+
+    grid-template-columns:
+
+        minmax(390px, 0.88fr)
+
+        minmax(0, 1.18fr);
+
+    align-items: start;
+
+    gap: 26px;
+
+    width: 100%;
+
+    min-width: 0;
+}
+
+
+#scene-builder > .builder-controls,
+
+#scene-builder > .builder-main,
+
+#scene-builder #scene-builder-form {
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: 24px;
+}
+
+
+/* ==========================================================
+   38. Configuration panels
+   ========================================================== */
+
+#scene-builder .builder-controls .panel {
+
+    border-radius: 16px;
+}
+
+
+#scene-builder .builder-controls .panel-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding: 20px 24px;
+}
+
+
+#scene-builder .builder-controls .panel-title {
+
+    color: #f0eaf7;
+
+    font-size: 1rem;
+
+    font-weight: 650;
+
+    letter-spacing: -0.02em;
+}
+
+
+#scene-builder .builder-controls .panel-subtitle {
+
+    color: #a99bb8;
+
+    font-size: 0.75rem;
+
+    line-height: 1.65;
+}
+
+
+#scene-builder .builder-controls .panel-body {
+
+    padding: 24px;
+}
+
+
+#scene-builder #builder-scene-id {
+
+    min-height: 44px;
+
+    font-size: 0.875rem;
+}
+
+
+/* ==========================================================
+   39. Three-dimensional coordinate fields
+   ========================================================== */
+
+#scene-builder .coordinate-fieldset {
+
+    display: block;
+
+    min-width: 0;
+
+    margin-bottom: 20px;
+}
+
+
+#scene-builder .coordinate-fieldset:last-child {
+
+    margin-bottom: 0;
+}
+
+
+#scene-builder .coordinate-fieldset legend {
+
+    margin-bottom: 12px;
+
+    color: #c3b5d3;
+
+    font-size: 0.8125rem;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+}
+
+
+#scene-builder .vector-fields {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(3, minmax(0, 1fr));
+
+    gap: 12px;
+
+    align-items: start;
+}
+
+
+#scene-builder .coordinate-field {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    min-width: 0;
+
+    margin-bottom: 0;
+}
+
+
+#scene-builder .coordinate-field label,
+
+#scene-builder label.coordinate-field {
+
+    color: #b6a6c8;
+
+    font-size: 0.75rem;
+
+    font-weight: 600;
+}
+
+
+#scene-builder .coordinate-field .form-input {
+
+    width: 100%;
+
+    min-height: 43px;
+
+    padding: 11px 10px;
+
+    border: 1px solid #40324f;
+
+    border-radius: 8px;
+
+    background: #0d0b13;
+
+    color: #e9e0f4;
+
+    font-family: var(--font-mono);
+
+    font-size: 0.875rem;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+#scene-builder .coordinate-field .form-input:focus {
+
+    border-color: #a78bfa;
+
+    box-shadow:
+        0 0 0 3px rgba(139, 92, 246, 0.1);
+}
+
+
+#scene-builder
+.coordinate-field .form-input[aria-invalid="true"],
+
+#scene-builder
+.coordinate-field .form-input.is-invalid {
+
+    border-color: var(--color-danger);
+}
+
+
+/* ==========================================================
+   40. Start and goal configuration
+   ========================================================== */
+
+#scene-builder .endpoint-group {
+
+    min-width: 0;
+
+    padding: 18px;
+
+    border: 1px solid #3c304a;
+
+    border-radius: 12px;
+
+    background: #100d17;
+}
+
+
+#scene-builder .endpoint-group + .endpoint-group {
+
+    margin-top: 16px;
+}
+
+
+#scene-builder .endpoint-start {
+
+    border-color: rgba(52, 211, 153, 0.24);
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(52, 211, 153, 0.045),
+            transparent 70%
+        ),
+
+        #101716;
+}
+
+
+#scene-builder .endpoint-goal {
+
+    border-color: #42354f;
+
+    background: #15101e;
+}
+
+
+#scene-builder .endpoint-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 17px;
+
+    font-size: 0.875rem;
+}
+
+
+#scene-builder .endpoint-heading strong {
+
+    font-weight: 600;
+}
+
+
+#scene-builder .endpoint-start .endpoint-heading {
+
+    color: var(--color-start);
+}
+
+
+#scene-builder .endpoint-goal .endpoint-heading {
+
+    color: var(--color-goal);
+}
+
+
+/* ==========================================================
+   41. Navigation constraints
+   ========================================================== */
+
+#scene-builder
+section[aria-labelledby="builder-constraints-heading"]
+.panel-body {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(2, minmax(0, 1fr));
+
+    align-items: start;
+
+    gap: 20px 16px;
+}
+
+
+#scene-builder
+section[aria-labelledby="builder-constraints-heading"]
+.form-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 9px;
+
+    min-width: 0;
+
+    margin-bottom: 0;
+}
+
+
+#scene-builder
+section[aria-labelledby="builder-constraints-heading"]
+.form-group label {
+
+    min-height: 38px;
+
+    color: #c3b7d0;
+
+    font-size: 0.8125rem;
+
+    line-height: 1.5;
+}
+
+
+#scene-builder
+section[aria-labelledby="builder-constraints-heading"]
+.form-input,
+
+#scene-builder
+section[aria-labelledby="builder-constraints-heading"]
+.form-select {
+
+    min-height: 44px;
+
+    font-size: 0.875rem;
+}
+
+
+/* ==========================================================
+   42. Dynamic obstacle editor
+   ========================================================== */
+
+#scene-builder .obstacle-panel .panel-header {
+
+    align-items: center;
+}
+
+
+#scene-builder #builder-obstacle-count {
+
+    color: #ad9ebd;
+
+    font-family: var(--font-mono);
+
+    font-size: 0.75rem;
+}
+
+
+#scene-builder #add-obstacle-button {
+
+    color: #d8c8fb;
+
+    background: rgba(139, 92, 246, 0.12);
+
+    border-color: #594173;
+}
+
+
+#scene-builder #add-obstacle-button:not(:disabled):hover {
+
+    background: rgba(139, 92, 246, 0.22);
+
+    border-color: #a78bfa;
+}
+
+
+#scene-builder .obstacle-editor-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+}
+
+
+#scene-builder .obstacle-card {
+
+    min-width: 0;
+
+    padding: 20px;
+
+    border: 1px solid #413144;
+
+    border-left: 3px solid var(--color-obstacle);
+
+    border-radius: 12px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(248, 113, 113, 0.025),
+            transparent 60%
+        ),
+
+        #110e17;
+}
+
+
+#scene-builder .obstacle-card-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-bottom: 18px;
+
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid #392c3f;
+}
+
+
+#scene-builder .obstacle-card-title {
+
+    min-width: 0;
+
+    color: #fca5a5;
+
+    font-size: 0.875rem;
+
+    font-weight: 650;
+
+    overflow-wrap: anywhere;
+}
+
+
+#scene-builder .obstacle-card .form-group {
+
+    margin-bottom: 18px;
+}
+
+
+#scene-builder .obstacle-card .coordinate-field {
+
+    margin-bottom: 0;
+}
+
+
+#scene-builder .obstacle-card .coordinate-fieldset {
+
+    margin-bottom: 18px;
+}
+
+
+#scene-builder .obstacle-card .coordinate-fieldset:last-child {
+
+    margin-bottom: 0;
+}
+
+
+#scene-builder .obstacle-card .form-input {
+
+    background: #0c0a12;
+}
+
+
+#scene-builder .remove-obstacle-button {
+
+    min-height: 30px;
+
+    padding: 7px 11px;
+
+    font-size: 0.75rem;
+}
+
+
+#scene-builder #obstacle-empty-state {
+
+    min-height: 125px;
+
+    padding: 20px;
+
+    border: 1px dashed #453452;
+
+    border-radius: 12px;
+
+    background: rgba(139, 92, 246, 0.025);
+}
+
+
+#scene-builder #obstacle-empty-state p {
+
+    max-width: 280px;
+}
+
+
+/* ==========================================================
+   43. Scene Builder form actions
+   ========================================================== */
+
+#scene-builder .builder-form-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding: 18px;
+
+    border: 1px solid #3a2d49;
+
+    border-radius: 13px;
+
+    background: #17121f;
+}
+
+
+#scene-builder #clear-builder-button {
+
+    min-height: 42px;
+
+    padding: 10px 18px;
+}
+
+
+#scene-builder #validate-scene-button {
+
+    min-width: 150px;
+
+    min-height: 44px;
+
+    padding: 11px 20px;
+
+    font-weight: 650;
+}
+
+
+#scene-builder #builder-error {
+
+    margin-top: 0;
+}
+
+
+/* ==========================================================
+   44. Interactive environment preview
+   ========================================================== */
+
+#scene-builder .builder-preview-panel {
+
+    min-width: 0;
+
+    border: 1px solid #443253;
+
+    border-radius: 18px;
+
+    box-shadow:
+
+        0 8px 24px rgba(0, 0, 0, 0.15),
+
+        0 0 18px rgba(139, 92, 246, 0.04);
+}
+
+
+#scene-builder .viewport-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 16px;
+
+    padding: 20px 24px;
+}
+
+
+#scene-builder .viewport-header .panel-title {
+
+    font-size: 1.0625rem;
+}
+
+
+#scene-builder #builder-preview-label {
+
+    color: #aa9aba;
+
+    font-size: 0.8125rem;
+}
+
+
+#scene-builder .viewport-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+}
+
+
+#scene-builder .builder-view-mode {
+
+    min-height: 34px;
+
+    padding: 8px 11px;
+
+    border-radius: 8px;
+
+    color: #bfb2d0;
+
+    font-size: 0.75rem;
+}
+
+
+#scene-builder .builder-view-mode.active,
+
+#scene-builder .builder-view-mode[aria-pressed="true"] {
+
+    color: #ddd0ff;
+
+    background: rgba(139, 92, 246, 0.15);
+
+    border-color: rgba(167, 139, 250, 0.4);
+}
+
+
+#scene-builder .viewport-actions .icon-button {
+
+    flex-basis: 34px;
+
+    width: 34px;
+
+    height: 34px;
+
+    border-radius: 8px;
+}
+
+
+#scene-builder .viewport-container {
+
+    position: relative;
+
+    width: 100%;
+
+    min-width: 0;
+
+    background: #0b0a11;
+
+    overflow: hidden;
+}
+
+
+#scene-builder .builder-preview-panel .navigation-canvas {
+
+    display: block;
+
+    width: 100%;
+
+    height: clamp(340px, 43vh, 520px);
+
+    background: #0b0a11;
+}
+
+
+#scene-builder .viewport-empty {
+
+    gap: 16px;
+
+    padding: 28px;
+
+    background:
+
+        radial-gradient(
+            ellipse at 50% 40%,
+            rgba(124, 58, 237, 0.065),
+            transparent 65%
+        ),
+
+        rgba(11, 10, 17, 0.87);
+}
+
+
+#scene-builder .viewport-empty-symbol {
+
+    background: #21182f;
+
+    border-color: #513969;
+
+    border-radius: 15px;
+}
+
+
+#scene-builder .viewport-empty-symbol::before {
+
+    border-color: #a78bfa;
+}
+
+
+#scene-builder .viewport-empty-symbol::after {
+
+    background: #a78bfa;
+}
+
+
+#scene-builder .viewport-empty h3 {
+
+    color: #e1d4ef;
+
+    font-size: 1.0625rem;
+
+    font-weight: 600;
+}
+
+
+#scene-builder .viewport-empty p {
+
+    max-width: 310px;
+
+    color: #ab9ebb;
+
+    font-size: 0.875rem;
+
+    line-height: 1.75;
+}
+
+
+#scene-builder .viewport-footer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding: 15px 20px;
+
+    background: #17131e;
+
+    border-top: 1px solid #342840;
+}
+
+
+#scene-builder .viewport-legend {
+
+    gap: 10px 16px;
+}
+
+
+#scene-builder .viewport-hint {
+
+    color: #9687a7;
+
+    font-size: 0.6875rem;
+
+    line-height: 1.6;
+}
+
+
+/* ==========================================================
+   45. Scene validation and JSON output
+   ========================================================== */
+
+#scene-builder .validation-panel,
+
+#scene-builder .json-panel {
+
+    border-radius: 16px;
+}
+
+
+#scene-builder .validation-panel .panel-header,
+
+#scene-builder .json-panel .panel-header {
+
+    padding: 19px 22px;
+}
+
+
+#scene-builder .validation-panel .panel-body,
+
+#scene-builder .json-panel .panel-body {
+
+    padding: 22px;
+}
+
+
+#scene-builder .validation-message {
+
+    color: #c6b9d4;
+
+    font-size: 0.875rem;
+
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+}
+
+
+#scene-builder .scene-validation-summary {
+
+    margin-top: 18px;
+
+    padding: 6px 16px;
+
+    border: 1px solid #392d46;
+
+    border-radius: 11px;
+
+    background: #110e17;
+}
+
+
+#scene-builder .scene-validation-summary .detail-row {
+
+    padding: 13px 0;
+
+    font-size: 0.8125rem;
+}
+
+
+#scene-builder .validation-panel .help-text {
+
+    margin-top: 18px;
+
+    color: #a99bb8;
+
+    font-size: 0.75rem;
+
+    line-height: 1.75;
+}
+
+
+#scene-builder #use-scene-button {
+
+    min-height: 44px;
+
+    margin-top: 20px;
+
+    font-weight: 650;
+
+    border-radius: 9px;
+}
+
+
+#scene-builder .json-output {
+
+    min-width: 0;
+
+    max-height: 380px;
+
+    padding: 18px;
+
+    color: #d2c2f1;
+
+    background: #0c0a12;
+
+    border: 1px solid #392e48;
+
+    border-radius: 11px;
+
+    font-family: var(--font-mono);
+
+    font-size: 0.8125rem;
+
+    line-height: 1.8;
+}
+
+
+/* ==========================================================
+   46. Updated sticky preview and output column
+
+   The old 88px top offset was designed for the
+   previous sticky application header.
+   ========================================================== */
+
+@media (min-width: 1101px) and (min-height: 560px) {
+
+    #scene-builder > .builder-main {
+
+        position: sticky;
+
+        top: 16px;
+
+        align-self: start;
+
+        min-height: 0;
+
+        max-height: calc(100vh - 32px);
+
+        overflow-y: auto;
+
+        overflow-x: hidden;
+
+        padding-right: 5px;
+
+        scrollbar-width: thin;
+
+        scrollbar-color: #51405f transparent;
+    }
+
+    #scene-builder > .builder-main > .panel {
+
+        flex-shrink: 0;
+    }
+
+    #scene-builder > .builder-main::-webkit-scrollbar {
+
+        width: 6px;
+    }
+
+    #scene-builder
+    > .builder-main::-webkit-scrollbar-track {
+
+        background: transparent;
+    }
+
+    #scene-builder
+    > .builder-main::-webkit-scrollbar-thumb {
+
+        background: #51405f;
+
+        border-radius: 6px;
+    }
+
+    #scene-builder
+    > .builder-main::-webkit-scrollbar-thumb:hover {
+
+        background: #765894;
+    }
+
+}
+
+
+/* ==========================================================
+   47. Responsive Scene Builder layout
+   ========================================================== */
+
+
+/* Larger desktop displays */
+
+@media (min-width: 1600px) {
+
+    #scene-builder {
+
+        grid-template-columns:
+
+            minmax(460px, 0.85fr)
+
+            minmax(0, 1.2fr);
+
+        gap: 30px;
+    }
+
+    #scene-builder > .builder-controls,
+
+    #scene-builder > .builder-main,
+
+    #scene-builder #scene-builder-form {
+
+        gap: 28px;
+    }
+
+    #scene-builder
+    .builder-preview-panel .navigation-canvas {
+
+        height: clamp(420px, 46vh, 600px);
+    }
+
+}
+
+
+/* Standard and narrow laptop displays */
+
+@media (max-width: 1200px) {
+
+    #scene-builder {
+
+        grid-template-columns:
+
+            minmax(350px, 0.9fr)
+
+            minmax(0, 1.1fr);
+
+        gap: 20px;
+    }
+
+    #scene-builder > .builder-controls,
+
+    #scene-builder > .builder-main,
+
+    #scene-builder #scene-builder-form {
+
+        gap: 20px;
+    }
+
+    #scene-builder .builder-controls .panel-header,
+
+    #scene-builder .builder-controls .panel-body {
+
+        padding: 20px;
+    }
+
+    #scene-builder .vector-fields {
+
+        gap: 9px;
+    }
+
+    #scene-builder .obstacle-card {
+
+        padding: 16px;
+    }
+
+}
+
+
+/* Disable nested sticky scrolling on narrower displays */
+
+@media (max-width: 1100px), (max-height: 559px) {
+
+    #scene-builder > .builder-main {
+
+        position: static;
+
+        max-height: none;
+
+        overflow: visible;
+
+        padding-right: 0;
+    }
+
+}
+
+
+/* Tablet layout */
+
+@media (max-width: 960px) {
+
+    #scene-builder {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 22px;
+    }
+
+    #scene-builder
+    .builder-preview-panel .navigation-canvas {
+
+        height: 400px;
+    }
+
+    #scene-builder > .builder-main {
+
+        position: static;
+
+        max-height: none;
+
+        overflow: visible;
+    }
+
+}
+
+
+/* Mobile layout */
+
+@media (max-width: 640px) {
+
+    #scene-builder,
+
+    #scene-builder > .builder-controls,
+
+    #scene-builder > .builder-main,
+
+    #scene-builder #scene-builder-form {
+
+        gap: 16px;
+    }
+
+    #scene-builder .builder-controls .panel-header,
+
+    #scene-builder .builder-controls .panel-body,
+
+    #scene-builder .viewport-header,
+
+    #scene-builder .validation-panel .panel-header,
+
+    #scene-builder .validation-panel .panel-body,
+
+    #scene-builder .json-panel .panel-header,
+
+    #scene-builder .json-panel .panel-body {
+
+        padding: 17px;
+    }
+
+    #scene-builder .endpoint-group,
+
+    #scene-builder .obstacle-card {
+
+        padding: 14px;
+    }
+
+    #scene-builder .vector-fields {
+
+        gap: 8px;
+    }
+
+    #scene-builder .coordinate-field .form-input {
+
+        min-height: 40px;
+
+        padding: 8px;
+
+        font-size: 0.8125rem;
+    }
+
+    #scene-builder
+    section[aria-labelledby="builder-constraints-heading"]
+    .panel-body {
+
+        gap: 16px 12px;
+    }
+
+    #scene-builder
+    .builder-preview-panel .navigation-canvas {
+
+        height: 320px;
+    }
+
+    #scene-builder .viewport-actions {
+
+        width: 100%;
+    }
+
+    #scene-builder .builder-form-actions {
+
+        gap: 10px;
+
+        padding: 14px;
+    }
+
+    #scene-builder .builder-form-actions .button {
+
+        flex: 1;
+
+        min-width: 0;
+
+        white-space: normal;
+    }
+
+    #scene-builder .viewport-footer {
+
+        padding: 14px 16px;
+    }
+
+}
+
+
+/* Compact mobile displays */
+
+@media (max-width: 420px) {
+
+    #scene-builder
+    section[aria-labelledby="builder-constraints-heading"]
+    .panel-body {
+
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #scene-builder
+    section[aria-labelledby="builder-constraints-heading"]
+    .form-group label {
+
+        min-height: 0;
+    }
+
+    #scene-builder
+    .builder-preview-panel .navigation-canvas {
+
+        height: 280px;
+    }
+
+    #scene-builder .builder-form-actions {
+
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+}
+
+
+
+
+/* ==========================================================
+   NavAgent V2
+   Route Analysis Redesign
+
+   48. Route Analysis layout
+   49. Navigation result selection
+   50. Recommended route metrics
+   51. Route comparison table
+   52. Route inspection selector
+   53. Altitude profile
+   54. Constraint compliance
+   55. Waypoint inspection
+   56. Rejected route evidence
+   57. Result explanation
+   58. Responsive layout
+   ========================================================== */
+
+
+/* ==========================================================
+   48. Route Analysis layout
+   ========================================================== */
+
+#route-analysis {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 26px;
+
+    width: 100%;
+
+    min-width: 0;
+}
+
+
+#route-analysis > .panel {
+
+    min-width: 0;
+
+    border-radius: 17px;
+}
+
+
+#route-analysis > .panel > .panel-header {
+
+    padding: 22px 26px;
+
+    gap: 16px;
+}
+
+
+#route-analysis > .panel > .panel-body {
+
+    padding: 24px 26px;
+}
+
+
+#route-analysis .panel-title {
+
+    color: #f0e9f8;
+
+    font-size: 1.0625rem;
+
+    font-weight: 650;
+
+    letter-spacing: -0.025em;
+}
+
+
+/* ==========================================================
+   49. Navigation result selection
+   ========================================================== */
+
+#route-analysis .analysis-selection-panel {
+
+    border-color: #3a2d49;
+}
+
+
+#route-analysis .execution-lookup-form {
+
+    display: flex;
+
+    align-items: flex-end;
+
+    gap: 14px;
+
+    width: 100%;
+
+    max-width: 760px;
+
+    min-width: 0;
+}
+
+
+#route-analysis .execution-id-field {
+
+    flex: 1;
+
+    min-width: 0;
+
+    margin-bottom: 0;
+}
+
+
+#route-analysis #analysis-run-id {
+
+    min-height: 44px;
+
+    font-size: 0.875rem;
+
+    font-family: var(--font-mono);
+}
+
+
+#route-analysis #analysis-load-button {
+
+    min-height: 44px;
+
+    padding: 11px 19px;
+}
+
+
+#route-analysis .execution-summary {
+
+    margin-top: 24px;
+
+    padding-top: 24px;
+
+    border-top: 1px solid #392c47;
+}
+
+
+#route-analysis .execution-request {
+
+    padding: 18px 20px;
+
+    border: 1px solid #3a2d48;
+
+    border-radius: 12px;
+
+    background: #100d17;
+}
+
+
+#route-analysis .execution-request .detail-label {
+
+    color: #ac9abc;
+
+    font-size: 0.75rem;
+
+    font-weight: 500;
+}
+
+
+#route-analysis .execution-request p {
+
+    margin-top: 9px;
+
+    color: #e0d7ed;
+
+    font-size: 0.9375rem;
+
+    line-height: 1.8;
+}
+
+
+#route-analysis .execution-metadata-grid {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(4, minmax(0, 1fr));
+
+    gap: 18px;
+
+    margin-top: 22px;
+}
+
+
+#route-analysis .execution-metadata-item {
+
+    gap: 9px;
+
+    min-width: 0;
+
+    padding: 14px 16px;
+
+    border: 1px solid #34283f;
+
+    border-radius: 10px;
+
+    background: #1b1524;
+}
+
+
+#route-analysis .execution-metadata-item .detail-label {
+
+    color: #a99ab8;
+
+    font-size: 0.75rem;
+}
+
+
+#route-analysis .execution-metadata-item strong {
+
+    color: #e6ddef;
+
+    font-size: 0.875rem;
+
+    font-weight: 600;
+
+    line-height: 1.55;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   50. Recommended route metrics
+   ========================================================== */
+
+#route-analysis .analysis-metrics {
+
+    display: grid;
+
+    grid-template-columns:
+
+        minmax(0, 1.15fr)
+
+        repeat(4, minmax(0, 1fr));
+
+    gap: 18px;
+}
+
+
+#route-analysis .analysis-metric {
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    min-width: 0;
+
+    min-height: 124px;
+
+    padding: 22px;
+
+    border: 1px solid #3a2d49;
+
+    border-radius: 15px;
+
+    background:
+
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(124, 58, 237, 0.08),
+            transparent 65%
+        ),
+
+        linear-gradient(
+            145deg,
+            #21192c,
+            #17131e
+        );
+
+    box-shadow:
+        0 5px 16px rgba(0, 0, 0, 0.1);
+}
+
+
+#route-analysis .analysis-metric:first-child {
+
+    border-color: rgba(167, 139, 250, 0.34);
+
+    background:
+
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(124, 58, 237, 0.14),
+            transparent 65%
+        ),
+
+        #1d1629;
+}
+
+
+#route-analysis .analysis-metric .metric-label {
+
+    min-height: 0;
+
+    color: #b4a3c6;
+
+    font-size: 0.8125rem;
+
+    line-height: 1.5;
+}
+
+
+#route-analysis .analysis-metric .metric-value {
+
+    font-size: clamp(1.35rem, 2vw, 1.85rem);
+
+    font-weight: 650;
+
+    letter-spacing: -0.04em;
+
+    line-height: 1.2;
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* Preserve the existing semantic success colour */
+
+#route-analysis #analysis-recommended-route.metric-success {
+
+    color: var(--color-success);
+}
+
+
+/* ==========================================================
+   51. Route comparison table
+   ========================================================== */
+
+#route-analysis .comparison-panel {
+
+    overflow: hidden;
+}
+
+
+#route-analysis .route-comparison-table {
+
+    width: 100%;
+
+    min-width: 780px;
+}
+
+
+#route-analysis .route-comparison-table thead {
+
+    background: #21192c;
+}
+
+
+#route-analysis .route-comparison-table th {
+
+    padding: 17px 22px;
+
+    color: #bdaccd;
+
+    font-size: 0.8125rem;
+
+    font-weight: 600;
+
+    border-bottom: 1px solid #43344f;
+}
+
+
+#route-analysis .route-comparison-table td {
+
+    padding: 17px 22px;
+
+    font-size: 0.875rem;
+
+    white-space: nowrap;
+
+    vertical-align: middle;
+
+    border-bottom: 1px solid #302638;
+}
+
+
+#route-analysis
+.route-comparison-table tbody tr:last-child td {
+
+    border-bottom: none;
+}
+
+
+#route-analysis
+.route-comparison-table th:nth-child(n+2):nth-child(-n+6),
+
+#route-analysis
+.route-comparison-table td:nth-child(n+2):nth-child(-n+6) {
+
+    text-align: right;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+#route-analysis .route-comparison-table th:last-child,
+
+#route-analysis .route-comparison-table td:last-child {
+
+    text-align: center;
+}
+
+
+#route-analysis .route-comparison-table td.table-empty-cell {
+
+    text-align: center;
+
+    white-space: normal;
+
+    padding: 35px 22px;
+}
+
+
+#route-analysis
+.route-comparison-table tbody tr:hover {
+
+    background: rgba(139, 92, 246, 0.045);
+}
+
+
+#route-analysis
+.route-comparison-table tbody tr.recommended-row {
+
+    background: rgba(45, 212, 191, 0.065);
+}
+
+
+#route-analysis
+.route-comparison-table tbody tr.recommended-row td:first-child {
+
+    color: var(--color-success);
+
+    font-weight: 650;
+
+    box-shadow:
+        inset 3px 0 0 var(--color-success);
+}
+
+
+#route-analysis
+.route-comparison-table tbody tr.selected-row {
+
+    background: rgba(139, 92, 246, 0.10);
+}
+
+
+#route-analysis .comparison-warning {
+
+    margin: 18px 22px;
+
+    line-height: 1.75;
+}
+
+
+/* ==========================================================
+   52. Route inspection selector
+   ========================================================== */
+
+#route-analysis .route-selection-panel {
+
+    border-color: #49365b;
+
+    background:
+
+        linear-gradient(
+            110deg,
+            #191323,
+            #16121d
+        );
+}
+
+
+#route-analysis .route-selection-panel .panel-header {
+
+    border-bottom: none;
+}
+
+
+#route-analysis .route-selection-control {
+
+    width: 260px;
+
+    max-width: 100%;
+
+    min-width: 0;
+}
+
+
+#route-analysis #analysis-route-select {
+
+    min-height: 42px;
+
+    color: #e5d7fa;
+
+    background: #110d1a;
+
+    border: 1px solid #503b66;
+
+    border-radius: 9px;
+
+    font-size: 0.875rem;
+}
+
+
+#route-analysis #analysis-route-select:focus {
+
+    border-color: #a78bfa;
+}
+
+
+/* ==========================================================
+   53. Altitude profile visualization
+   ========================================================== */
+
+#route-analysis .route-detail-layout {
+
+    display: grid;
+
+    grid-template-columns:
+
+        minmax(0, 1.35fr)
+
+        minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: 24px;
+
+    min-width: 0;
+}
+
+
+#route-analysis .altitude-panel,
+
+#route-analysis .compliance-panel {
+
+    min-width: 0;
+
+    border-radius: 16px;
+}
+
+
+#route-analysis .altitude-panel .panel-header,
+
+#route-analysis .compliance-panel .panel-header {
+
+    padding: 20px 24px;
+}
+
+
+#route-analysis .altitude-panel .panel-body,
+
+#route-analysis .compliance-panel .panel-body {
+
+    padding: 22px 24px;
+}
+
+
+#route-analysis .altitude-chart-container {
+
+    position: relative;
+
+    width: 100%;
+
+    min-width: 0;
+
+    min-height: 250px;
+
+    border-radius: 12px;
+
+    border: 1px solid #3b2e48;
+
+    background: #0d0b14;
+
+    overflow: hidden;
+}
+
+
+#route-analysis .altitude-profile-canvas {
+
+    display: block;
+
+    width: 100%;
+
+    height: clamp(280px, 40vh, 360px);
+}
+
+
+#route-analysis .chart-empty {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 28px;
+
+    background: rgba(13, 11, 20, 0.87);
+
+    color: #aa9ab9;
+
+    font-size: 0.875rem;
+
+    line-height: 1.7;
+}
+
+
+#route-analysis .chart-legend {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px 20px;
+
+    margin-top: 18px;
+}
+
+
+#route-analysis .chart-legend .legend-item {
+
+    color: #b4a4c3;
+
+    font-size: 0.75rem;
+}
+
+
+#route-analysis .altitude-summary {
+
+    margin-top: 20px;
+
+    padding: 3px 16px;
+
+    background: #100d17;
+
+    border: 1px solid #382b45;
+
+    border-radius: 10px;
+}
+
+
+#route-analysis .altitude-summary .detail-row {
+
+    padding: 15px 0;
+
+    font-size: 0.8125rem;
+}
+
+
+/* ==========================================================
+   54. Constraint compliance
+   ========================================================== */
+
+#route-analysis .compliance-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 13px;
+}
+
+
+#route-analysis .compliance-item {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 14px;
+
+    min-width: 0;
+
+    padding: 17px;
+
+    background: #100d17;
+
+    border: 1px solid #382c45;
+
+    border-radius: 11px;
+}
+
+
+#route-analysis .compliance-description {
+
+    display: flex;
+
+    flex: 1;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    min-width: 0;
+}
+
+
+#route-analysis .compliance-description strong {
+
+    color: #e4daef;
+
+    font-size: 0.875rem;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+}
+
+
+#route-analysis .compliance-description > span {
+
+    color: #ad9dbf;
+
+    font-size: 0.8125rem;
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+#route-analysis .compliance-item > .status-badge {
+
+    flex-shrink: 0;
+
+    align-self: flex-start;
+}
+
+
+#route-analysis .compliance-panel .help-text {
+
+    margin-top: 20px;
+
+    padding: 13px 15px;
+
+    background: rgba(139, 92, 246, 0.045);
+
+    border: 1px solid #392a48;
+
+    border-radius: 10px;
+
+    color: #a99ab9;
+
+    font-size: 0.75rem;
+
+    line-height: 1.7;
+}
+
+
+/* ==========================================================
+   55. Waypoint inspection table
+   ========================================================== */
+
+#route-analysis .waypoint-table {
+
+    width: 100%;
+
+    min-width: 820px;
+}
+
+
+#route-analysis .waypoint-table th {
+
+    padding: 17px 22px;
+
+    font-size: 0.8125rem;
+}
+
+
+#route-analysis .waypoint-table td {
+
+    padding: 16px 22px;
+
+    font-size: 0.8125rem;
+
+    font-variant-numeric: tabular-nums;
+
+    white-space: nowrap;
+}
+
+
+#route-analysis
+.waypoint-table th:nth-child(n+2):nth-child(-n+6),
+
+#route-analysis
+.waypoint-table td:nth-child(n+2):nth-child(-n+6) {
+
+    text-align: right;
+}
+
+
+#route-analysis .waypoint-table td:last-child {
+
+    font-family: var(--font-family);
+}
+
+
+#route-analysis .waypoint-table td.table-empty-cell {
+
+    padding: 35px 22px;
+
+    white-space: normal;
+
+    text-align: center;
+
+    font-family: var(--font-family);
+}
+
+
+#route-analysis .waypoint-table .waypoint-start {
+
+    color: var(--color-start);
+}
+
+
+#route-analysis .waypoint-table .waypoint-goal {
+
+    color: var(--color-goal);
+}
+
+
+/* ==========================================================
+   56. Rejected route evidence
+   ========================================================== */
+
+#route-analysis .rejected-route-list {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+}
+
+
+#route-analysis .rejected-route-list > .empty-state {
+
+    grid-column: 1 / -1;
+
+    min-height: 110px;
+
+    padding: 24px;
+}
+
+
+#route-analysis .rejected-route-card {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 13px;
+
+    min-width: 0;
+
+    padding: 20px;
+
+    border: 1px solid #43303e;
+
+    border-left: 3px solid var(--color-danger);
+
+    border-radius: 12px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(248, 113, 113, 0.035),
+            transparent 65%
+        ),
+
+        #110e17;
+}
+
+
+#route-analysis .rejected-route-header {
+
+    gap: 12px;
+
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid #382735;
+}
+
+
+#route-analysis .rejected-route-title {
+
+    min-width: 0;
+
+    color: #f0dbe7;
+
+    font-size: 0.9375rem;
+
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+
+#route-analysis .rejected-route-checks,
+
+#route-analysis .failed-checks {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+
+#route-analysis .rejected-route-detail {
+
+    color: #c1afcb;
+
+    font-size: 0.8125rem;
+
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   57. Result explanation and failure details
+   ========================================================== */
+
+#route-analysis .recommendation-panel {
+
+    border-color: #49365a;
+}
+
+
+#route-analysis .recommendation-text {
+
+    padding: 20px 22px;
+
+    color: #d2c5e0;
+
+    background: #100d17;
+
+    border: 1px solid #3e304d;
+
+    border-left: 3px solid #8b5cf6;
+
+    border-radius: 11px;
+
+    font-size: 0.9375rem;
+
+    line-height: 1.9;
+
+    overflow-wrap: anywhere;
+}
+
+
+#route-analysis .shortfall-details {
+
+    margin-top: 22px;
+
+    padding: 18px;
+
+    border: 1px solid rgba(245, 158, 11, 0.26);
+
+    border-radius: 11px;
+
+    background: var(--color-warning-soft);
+}
+
+
+#route-analysis .shortfall-details .detail-row {
+
+    border-color: rgba(245, 158, 11, 0.18);
+}
+
+
+#route-analysis .shortfall-reason {
+
+    margin-top: 13px;
+
+    color: #fbbf24;
+
+    font-size: 0.875rem;
+
+    line-height: 1.8;
+}
+
+
+#route-analysis #analysis-agent-error {
+
+    margin-top: 22px;
+}
+
+
+#route-analysis #analysis-agent-error-message {
+
+    margin-top: 8px;
+
+    line-height: 1.8;
+}
+
+
+/* ==========================================================
+   58. Responsive Route Analysis layout
+   ========================================================== */
+
+
+/* Larger desktop displays */
+
+@media (min-width: 1600px) {
+
+    #route-analysis {
+
+        gap: 30px;
+    }
+
+    #route-analysis .analysis-metrics {
+
+        gap: 22px;
+    }
+
+    #route-analysis .analysis-metric {
+
+        min-height: 140px;
+
+        padding: 26px;
+    }
+
+    #route-analysis .altitude-profile-canvas {
+
+        height: clamp(320px, 42vh, 410px);
+    }
+
+}
+
+
+/* Standard laptop displays */
+
+@media (max-width: 1200px) {
+
+    #route-analysis {
+
+        gap: 22px;
+    }
+
+    #route-analysis .analysis-metrics {
+
+        gap: 13px;
+    }
+
+    #route-analysis .analysis-metric {
+
+        padding: 17px;
+    }
+
+    #route-analysis .route-selection-control {
+
+        width: 230px;
+    }
+
+    #route-analysis .route-detail-layout {
+
+        gap: 20px;
+    }
+
+    #route-analysis .route-comparison-table th,
+
+    #route-analysis .route-comparison-table td,
+
+    #route-analysis .waypoint-table th,
+
+    #route-analysis .waypoint-table td {
+
+        padding: 15px 17px;
+    }
+
+}
+
+
+/* Tablet and smaller laptop displays */
+
+@media (max-width: 1000px) {
+
+    #route-analysis .analysis-metrics {
+
+        grid-template-columns:
+
+            repeat(3, minmax(0, 1fr));
+    }
+
+    #route-analysis .analysis-metric:first-child {
+
+        grid-column: span 2;
+    }
+
+    #route-analysis .route-detail-layout {
+
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #route-analysis .execution-metadata-grid {
+
+        grid-template-columns:
+
+            repeat(2, minmax(0, 1fr));
+    }
+
+    #route-analysis .rejected-route-list {
+
+        gap: 14px;
+    }
+
+}
+
+
+/* Mobile devices */
+
+@media (max-width: 640px) {
+
+    #route-analysis {
+
+        gap: 16px;
+    }
+
+    #route-analysis > .panel > .panel-header,
+
+    #route-analysis > .panel > .panel-body,
+
+    #route-analysis .altitude-panel .panel-header,
+
+    #route-analysis .altitude-panel .panel-body,
+
+    #route-analysis .compliance-panel .panel-header,
+
+    #route-analysis .compliance-panel .panel-body {
+
+        padding: 17px;
+    }
+
+    #route-analysis .execution-lookup-form {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 12px;
+    }
+
+    #route-analysis .analysis-metrics {
+
+        grid-template-columns:
+
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+    }
+
+    #route-analysis .analysis-metric {
+
+        min-height: 100px;
+
+        padding: 15px;
+
+        gap: 12px;
+    }
+
+    #route-analysis .analysis-metric .metric-value {
+
+        font-size: 1.35rem;
+    }
+
+    #route-analysis .route-detail-layout {
+
+        gap: 16px;
+    }
+
+    #route-analysis .route-selection-control {
+
+        width: 100%;
+    }
+
+    #route-analysis .altitude-profile-canvas {
+
+        height: 250px;
+    }
+
+    #route-analysis .compliance-item {
+
+        padding: 14px;
+
+        gap: 10px;
+    }
+
+    #route-analysis .rejected-route-list {
+
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #route-analysis .recommendation-text {
+
+        padding: 16px;
+
+        font-size: 0.875rem;
+    }
+
+    #route-analysis .execution-metadata-item {
+
+        padding: 12px;
+    }
+
+}
+
+
+/* Compact mobile devices */
+
+@media (max-width: 420px) {
+
+    #route-analysis .execution-metadata-grid {
+
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #route-analysis .compliance-item {
+
+        flex-wrap: wrap;
+    }
+
+    #route-analysis .altitude-profile-canvas {
+
+        height: 220px;
+    }
+
+    #route-analysis .altitude-chart-container {
+
+        min-height: 220px;
+    }
+
+}
+
+
+
+
+
+/* ==========================================================
+   NavAgent V2
+   Execution Inspector Redesign
+
+   59. Execution Inspector layout
+   60. Execution selection and metadata
+   61. Execution statistics
+   62. Candidate validation
+   63. Timeline and inspector layout
+   64. Timeline controls
+   65. Timeline events
+   66. Selected event details
+   67. Structured JSON output
+   68. Final outcome
+   69. Responsive layout
+   ========================================================== */
+
+
+/* ==========================================================
+   59. Execution Inspector layout
+   ========================================================== */
+
+#execution-inspector {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 26px;
+
+    width: 100%;
+
+    min-width: 0;
+}
+
+
+#execution-inspector > .panel {
+
+    min-width: 0;
+
+    border-radius: 17px;
+}
+
+
+#execution-inspector > .panel > .panel-header {
+
+    padding: 22px 26px;
+
+    gap: 16px;
+}
+
+
+#execution-inspector > .panel > .panel-body {
+
+    padding: 24px 26px;
+}
+
+
+#execution-inspector .panel-title {
+
+    color: #f0e9f8;
+
+    font-size: 1.0625rem;
+
+    font-weight: 650;
+
+    letter-spacing: -0.025em;
+}
+
+
+/* ==========================================================
+   60. Execution selection and metadata
+   ========================================================== */
+
+#execution-inspector .execution-selection-panel {
+
+    border-color: #3a2d49;
+}
+
+
+#execution-inspector .execution-lookup-form {
+
+    display: flex;
+
+    align-items: flex-end;
+
+    gap: 14px;
+
+    width: 100%;
+
+    max-width: 760px;
+
+    min-width: 0;
+}
+
+
+#execution-inspector .execution-id-field {
+
+    flex: 1;
+
+    min-width: 0;
+
+    margin-bottom: 0;
+}
+
+
+#execution-inspector #execution-run-id {
+
+    min-height: 44px;
+
+    font-family: var(--font-mono);
+
+    font-size: 0.875rem;
+}
+
+
+#execution-inspector #execution-load-button {
+
+    min-height: 44px;
+
+    padding: 11px 19px;
+}
+
+
+#execution-inspector .execution-summary {
+
+    margin-top: 24px;
+
+    padding-top: 24px;
+
+    border-top: 1px solid #392c47;
+}
+
+
+#execution-inspector .execution-request {
+
+    padding: 18px 20px;
+
+    border: 1px solid #3a2d48;
+
+    border-radius: 12px;
+
+    background: #100d17;
+}
+
+
+#execution-inspector .execution-request .detail-label {
+
+    color: #ac9abc;
+
+    font-size: 0.75rem;
+
+    font-weight: 500;
+}
+
+
+#execution-inspector .execution-request p {
+
+    margin-top: 10px;
+
+    color: #e0d7ed;
+
+    font-size: 0.9375rem;
+
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+}
+
+
+#execution-inspector .execution-metadata-grid {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(4, minmax(0, 1fr));
+
+    gap: 18px;
+
+    margin-top: 22px;
+}
+
+
+#execution-inspector .execution-metadata-item {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 9px;
+
+    min-width: 0;
+
+    padding: 16px;
+
+    background: #1b1524;
+
+    border: 1px solid #34283f;
+
+    border-radius: 11px;
+}
+
+
+#execution-inspector .execution-metadata-item .detail-label {
+
+    color: #a99ab8;
+
+    font-size: 0.75rem;
+}
+
+
+#execution-inspector .execution-metadata-item strong {
+
+    color: #e6ddef;
+
+    font-size: 0.875rem;
+
+    font-weight: 600;
+
+    line-height: 1.55;
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   61. Execution statistics
+   ========================================================== */
+
+#execution-inspector .execution-statistics {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(6, minmax(0, 1fr));
+
+    gap: 16px;
+}
+
+
+#execution-inspector .execution-metric {
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    gap: 14px;
+
+    min-width: 0;
+
+    min-height: 122px;
+
+    padding: 19px;
+
+    border: 1px solid #3a2d49;
+
+    border-radius: 14px;
+
+    background:
+
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(124, 58, 237, 0.075),
+            transparent 65%
+        ),
+
+        linear-gradient(
+            145deg,
+            #21192c,
+            #17131e
+        );
+
+    box-shadow:
+        0 5px 16px rgba(0, 0, 0, 0.1);
+}
+
+
+#execution-inspector .execution-metric .metric-label {
+
+    min-height: 0;
+
+    color: #b4a3c6;
+
+    font-size: 0.8125rem;
+
+    line-height: 1.5;
+}
+
+
+#execution-inspector .execution-metric .metric-value {
+
+    font-size: clamp(1.3rem, 2vw, 1.8rem);
+
+    font-weight: 650;
+
+    line-height: 1.2;
+
+    letter-spacing: -0.035em;
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+}
+
+
+#execution-inspector #execution-total-events.metric-info {
+
+    color: var(--color-info);
+}
+
+
+#execution-inspector #execution-retries.metric-warning {
+
+    color: var(--color-warning);
+}
+
+
+/* ==========================================================
+   62. Candidate validation
+   ========================================================== */
+
+#execution-inspector .candidate-summary-panel {
+
+    border-color: #3b2d49;
+}
+
+
+#execution-inspector .validation-metrics {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(3, minmax(0, 1fr));
+
+    gap: 18px;
+}
+
+
+#execution-inspector .validation-metric {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 13px;
+
+    min-width: 0;
+
+    min-height: 100px;
+
+    padding: 20px;
+
+    border: 1px solid #3a2c47;
+
+    border-radius: 12px;
+
+    background: #110e17;
+}
+
+
+#execution-inspector .validation-metric > div {
+
+    min-width: 0;
+}
+
+
+#execution-inspector .validation-metric:nth-child(1) {
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(52, 211, 153, 0.055),
+            transparent 75%
+        ),
+
+        #110e17;
+}
+
+
+#execution-inspector .validation-metric:nth-child(2) {
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(248, 113, 113, 0.055),
+            transparent 75%
+        ),
+
+        #110e17;
+}
+
+
+#execution-inspector .validation-metric:nth-child(3) {
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(139, 92, 246, 0.075),
+            transparent 75%
+        ),
+
+        #110e17;
+}
+
+
+#execution-inspector .validation-metric .validation-dot {
+
+    flex-basis: 10px;
+
+    width: 10px;
+
+    height: 10px;
+
+    margin-top: 5px;
+}
+
+
+#execution-inspector .validation-metric .metric-label {
+
+    color: #b4a5c5;
+
+    font-size: 0.8125rem;
+
+    line-height: 1.5;
+}
+
+
+#execution-inspector .validation-metric .metric-value {
+
+    margin-top: 12px;
+
+    font-size: 1.65rem;
+
+    font-weight: 650;
+
+    letter-spacing: -0.03em;
+}
+
+
+/* ==========================================================
+   63. Timeline and event inspector layout
+   ========================================================== */
+
+#execution-inspector .execution-inspector-layout {
+
+    display: grid;
+
+    grid-template-columns:
+
+        minmax(0, 1.08fr)
+
+        minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: 24px;
+
+    min-width: 0;
+}
+
+
+#execution-inspector .timeline-panel,
+
+#execution-inspector .event-detail-panel {
+
+    min-width: 0;
+
+    border: 1px solid #3d2e4b;
+
+    border-radius: 16px;
+}
+
+
+#execution-inspector .timeline-panel .panel-header,
+
+#execution-inspector .event-detail-panel .panel-header {
+
+    padding: 20px 22px;
+}
+
+
+#execution-inspector #timeline-event-count {
+
+    color: #aa9abc;
+
+    font-size: 0.8125rem;
+}
+
+
+/* ==========================================================
+   64. Timeline filters and search controls
+   ========================================================== */
+
+#execution-inspector .timeline-toolbar {
+
+    display: grid;
+
+    grid-template-columns:
+
+        minmax(0, 0.95fr)
+
+        minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 16px 20px;
+
+    border-bottom: 1px solid #3a2d47;
+
+    background: #15101d;
+}
+
+
+#execution-inspector .timeline-toolbar .form-group {
+
+    min-width: 0;
+
+    margin-bottom: 0;
+}
+
+
+#execution-inspector .timeline-toolbar .form-input,
+
+#execution-inspector .timeline-toolbar .form-select {
+
+    min-height: 40px;
+
+    padding: 10px 11px;
+
+    background: #0f0c15;
+
+    border: 1px solid #40314d;
+
+    border-radius: 9px;
+
+    font-size: 0.8125rem;
+}
+
+
+#execution-inspector .timeline-toolbar .form-input:focus,
+
+#execution-inspector .timeline-toolbar .form-select:focus {
+
+    border-color: #a78bfa;
+}
+
+
+#execution-inspector .timeline-content {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+    min-width: 0;
+
+    min-height: 280px;
+
+    max-height: 660px;
+
+    padding: 15px;
+
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #51405f transparent;
+}
+
+
+#execution-inspector .timeline-content > .empty-state {
+
+    min-height: 250px;
+
+    padding: 28px 20px;
+}
+
+
+#execution-inspector
+.timeline-content::-webkit-scrollbar {
+
+    width: 6px;
+}
+
+
+#execution-inspector
+.timeline-content::-webkit-scrollbar-track {
+
+    background: transparent;
+}
+
+
+#execution-inspector
+.timeline-content::-webkit-scrollbar-thumb {
+
+    background: #51405f;
+
+    border-radius: 6px;
+}
+
+
+/* ==========================================================
+   65. Interactive timeline events
+   ========================================================== */
+
+#execution-inspector .timeline-event {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    flex-shrink: 0;
+
+    gap: 14px;
+
+    width: 100%;
+
+    min-width: 0;
+
+    padding: 16px 15px;
+
+    background: #110e17;
+
+    border: 1px solid #31253c;
+
+    border-radius: 11px;
+
+    color: var(--color-text);
+
+    text-align: left;
+
+    transition:
+
+        background 180ms ease,
+
+        border-color 180ms ease;
+}
+
+
+#execution-inspector .timeline-event:hover {
+
+    background: #21182c;
+
+    border-color: #534068;
+}
+
+
+#execution-inspector .timeline-event.active,
+
+#execution-inspector .timeline-event.selected,
+
+#execution-inspector .timeline-event[aria-pressed="true"] {
+
+    background: rgba(139, 92, 246, 0.12);
+
+    border-color: rgba(167, 139, 250, 0.52);
+}
+
+
+#execution-inspector .timeline-event::before {
+
+    position: absolute;
+
+    top: 29px;
+
+    left: 21px;
+
+    bottom: -25px;
+
+    width: 1px;
+
+    background: #493757;
+
+    pointer-events: none;
+}
+
+
+#execution-inspector .timeline-event:last-child::before {
+
+    display: none;
+}
+
+
+#execution-inspector .timeline-marker {
+
+    position: relative;
+
+    z-index: 1;
+
+    display: inline-block;
+
+    flex: 0 0 12px;
+
+    width: 12px;
+
+    height: 12px;
+
+    margin-top: 4px;
+
+    border: 2px solid #17131e;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 1px #665277;
+}
+
+
+/* Preserve category colour semantics */
+
+#execution-inspector
+.timeline-event[data-category="llm"] .timeline-marker {
+
+    background: var(--color-info);
+}
+
+
+#execution-inspector
+.timeline-event[data-category="tool"] .timeline-marker {
+
+    background: var(--color-route-tertiary);
+}
+
+
+#execution-inspector
+.timeline-event[data-category="validation"] .timeline-marker {
+
+    background: var(--color-success);
+}
+
+
+#execution-inspector
+.timeline-event[data-category="retry"] .timeline-marker {
+
+    background: var(--color-warning);
+}
+
+
+#execution-inspector
+.timeline-event[data-category="decision"] .timeline-marker {
+
+    background: #5eead4;
+}
+
+
+#execution-inspector
+.timeline-event[data-category="lifecycle"] .timeline-marker {
+
+    background: var(--color-text-secondary);
+}
+
+
+#execution-inspector
+.timeline-event[data-status="error"] .timeline-marker,
+
+#execution-inspector
+.timeline-event[data-status="rejected"] .timeline-marker {
+
+    background: var(--color-danger);
+}
+
+
+#execution-inspector .timeline-event-content {
+
+    display: flex;
+
+    flex: 1;
+
+    flex-direction: column;
+
+    gap: 9px;
+
+    min-width: 0;
+}
+
+
+#execution-inspector .timeline-event-heading {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 6px 12px;
+
+    width: 100%;
+}
+
+
+#execution-inspector .timeline-event-title {
+
+    min-width: 0;
+
+    color: #ebe2f5;
+
+    font-size: 0.875rem;
+
+    font-weight: 650;
+
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+
+#execution-inspector .timeline-event-time {
+
+    color: #ab9abb;
+
+    font-family: var(--font-mono);
+
+    font-size: 0.6875rem;
+
+    font-weight: 400;
+
+    line-height: 1.5;
+
+    white-space: nowrap;
+}
+
+
+#execution-inspector .timeline-event-description {
+
+    color: #bcb0cd;
+
+    font-size: 0.8125rem;
+
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+
+#execution-inspector .timeline-event-category {
+
+    margin-top: 2px;
+}
+
+
+#execution-inspector .timeline-event:focus-visible {
+
+    outline: 2px solid #c4b5fd;
+
+    outline-offset: -2px;
+}
+
+
+/* ==========================================================
+   66. Selected event details
+   ========================================================== */
+
+#execution-inspector .event-detail-body {
+
+    min-width: 0;
+
+    padding: 24px;
+}
+
+
+#execution-inspector .event-detail-body .empty-state {
+
+    min-height: 240px;
+}
+
+
+#execution-inspector .selected-event {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 17px;
+
+    min-width: 0;
+}
+
+
+#execution-inspector .selected-event > .status-badge {
+
+    align-self: flex-start;
+}
+
+
+#execution-inspector .selected-event h3 {
+
+    color: #f0e8fa;
+
+    font-size: 1.25rem;
+
+    font-weight: 650;
+
+    line-height: 1.4;
+
+    letter-spacing: -0.025em;
+
+    overflow-wrap: anywhere;
+}
+
+
+#execution-inspector .event-description {
+
+    color: #c0b3ce;
+
+    font-size: 0.875rem;
+
+    line-height: 1.85;
+
+    overflow-wrap: anywhere;
+}
+
+
+#execution-inspector .event-metadata {
+
+    min-width: 0;
+
+    padding: 6px 16px;
+
+    border: 1px solid #392c46;
+
+    border-radius: 11px;
+
+    background: #100d17;
+}
+
+
+#execution-inspector .event-metadata .detail-row {
+
+    padding: 14px 0;
+
+    gap: 16px;
+
+    font-size: 0.8125rem;
+}
+
+
+#execution-inspector .event-metadata .detail-row dt {
+
+    color: #a99ab8;
+
+    flex-shrink: 0;
+
+    max-width: 45%;
+}
+
+
+#execution-inspector .event-metadata .detail-row dd {
+
+    min-width: 0;
+
+    color: #e0d6ed;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   67. Structured event JSON output
+   ========================================================== */
+
+#execution-inspector .event-json-heading {
+
+    margin-top: 3px;
+
+    color: #d5c5f1;
+
+    font-size: 0.875rem;
+
+    font-weight: 600;
+}
+
+
+#execution-inspector .event-json-output {
+
+    min-width: 0;
+
+    max-height: 460px;
+
+    padding: 18px;
+
+    color: #d4c4f7;
+
+    background: #0c0a12;
+
+    border: 1px solid #3c2e4b;
+
+    border-radius: 11px;
+
+    font-family: var(--font-mono);
+
+    font-size: 0.8125rem;
+
+    line-height: 1.8;
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #51405f transparent;
+}
+
+
+#execution-inspector .event-json-output:focus-visible {
+
+    outline: 2px solid #a78bfa;
+
+    outline-offset: 0;
+}
+
+
+#execution-inspector #copy-event-json-button {
+
+    min-height: 34px;
+
+    border-radius: 8px;
+}
+
+
+/* ==========================================================
+   68. Final recorded outcome
+   ========================================================== */
+
+#execution-inspector .final-outcome-panel {
+
+    border-color: #49365a;
+}
+
+
+#execution-inspector .outcome-explanation {
+
+    padding: 20px 22px;
+
+    color: #d2c5e0;
+
+    background: #100d17;
+
+    border: 1px solid #3e304d;
+
+    border-left: 3px solid #8b5cf6;
+
+    border-radius: 11px;
+
+    font-size: 0.9375rem;
+
+    line-height: 1.9;
+
+    overflow-wrap: anywhere;
+}
+
+
+#execution-inspector .outcome-error {
+
+    margin-top: 20px;
+
+    padding: 16px 18px;
+
+    color: #fca5a5;
+
+    background: var(--color-danger-soft);
+
+    border: 1px solid rgba(248, 113, 113, 0.25);
+
+    border-left: 3px solid var(--color-danger);
+
+    border-radius: 10px;
+
+    font-size: 0.875rem;
+
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   69. Responsive Execution Inspector
+   ========================================================== */
+
+
+/* Larger desktop displays */
+
+@media (min-width: 1600px) {
+
+    #execution-inspector {
+
+        gap: 30px;
+    }
+
+    #execution-inspector .execution-statistics {
+
+        gap: 20px;
+    }
+
+    #execution-inspector .execution-metric {
+
+        min-height: 140px;
+
+        padding: 24px;
+    }
+
+    #execution-inspector .timeline-content {
+
+        max-height: 740px;
+    }
+
+}
+
+
+/* Standard laptop displays */
+
+@media (max-width: 1200px) {
+
+    #execution-inspector {
+
+        gap: 22px;
+    }
+
+    #execution-inspector .execution-statistics {
+
+        grid-template-columns:
+
+            repeat(3, minmax(0, 1fr));
+
+        gap: 14px;
+    }
+
+    #execution-inspector .execution-metric {
+
+        min-height: 105px;
+
+        padding: 17px;
+    }
+
+    #execution-inspector .execution-inspector-layout {
+
+        gap: 20px;
+    }
+
+    #execution-inspector .timeline-toolbar {
+
+        padding: 14px 16px;
+    }
+
+    #execution-inspector .event-detail-body {
+
+        padding: 20px;
+    }
+
+}
+
+
+/* Narrow laptop and tablet displays */
+
+@media (max-width: 1000px) {
+
+    #execution-inspector .execution-inspector-layout {
+
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #execution-inspector .execution-metadata-grid {
+
+        grid-template-columns:
+
+            repeat(2, minmax(0, 1fr));
+    }
+
+    #execution-inspector .timeline-content {
+
+        max-height: 520px;
+    }
+
+    #execution-inspector .event-detail-body {
+
+        padding: 22px;
+    }
+
+}
+
+
+/* Mobile displays */
+
+@media (max-width: 640px) {
+
+    #execution-inspector {
+
+        gap: 16px;
+    }
+
+    #execution-inspector > .panel > .panel-header,
+
+    #execution-inspector > .panel > .panel-body,
+
+    #execution-inspector .timeline-panel .panel-header,
+
+    #execution-inspector .event-detail-panel .panel-header,
+
+    #execution-inspector .event-detail-body {
+
+        padding: 17px;
+    }
+
+    #execution-inspector .execution-lookup-form {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 12px;
+    }
+
+    #execution-inspector .execution-statistics {
+
+        grid-template-columns:
+
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+    }
+
+    #execution-inspector .execution-metric {
+
+        min-height: 95px;
+
+        padding: 15px;
+    }
+
+    #execution-inspector .execution-metric .metric-value {
+
+        font-size: 1.4rem;
+    }
+
+    #execution-inspector .validation-metrics {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 12px;
+    }
+
+    #execution-inspector .validation-metric {
+
+        min-height: 80px;
+
+        padding: 16px;
+
+        border-bottom: 1px solid #3a2c47;
+    }
+
+    #execution-inspector .timeline-toolbar {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        padding: 14px;
+    }
+
+    #execution-inspector .timeline-content {
+
+        max-height: 460px;
+
+        padding: 10px;
+    }
+
+    #execution-inspector .timeline-event {
+
+        padding: 13px 11px;
+
+        gap: 11px;
+    }
+
+    #execution-inspector .timeline-event::before {
+
+        left: 17px;
+
+        top: 26px;
+    }
+
+    #execution-inspector .execution-inspector-layout {
+
+        gap: 16px;
+    }
+
+    #execution-inspector .event-json-output {
+
+        padding: 14px;
+
+        font-size: 0.75rem;
+    }
+
+    #execution-inspector .outcome-explanation {
+
+        padding: 16px;
+
+        font-size: 0.875rem;
+    }
+
+}
+
+
+/* Compact mobile displays */
+
+@media (max-width: 420px) {
+
+    #execution-inspector .execution-metadata-grid {
+
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #execution-inspector .timeline-event-heading {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    #execution-inspector .event-metadata {
+
+        padding: 4px 12px;
+    }
+
+}
+
+
+/* Reduced-motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #execution-inspector .timeline-event {
+
+        transition: none !important;
+    }
+
+}
+
+
+
+
+/* ==========================================================
+   EVIDENCE-GROUNDED NAVIGATION EXPLANATIONS
+   ========================================================== */
+
+/*
+   Preserve paragraph breaks generated by the backend
+   explanation engine across all navigation result pages.
+*/
+
+#result-explanation-text,
+#analysis-explanation,
+#execution-outcome-explanation {
+
+    white-space: pre-line;
+
+    line-height: 1.85;
+
+    overflow-wrap: anywhere;
+
+    word-break: normal;
+
+    text-align: left;
+}
+
+
+/* ==========================================================
+   Navigation Workspace — Agent Explanation
+   ========================================================== */
+
+#navigation-workspace #result-explanation-text {
+
+    color: var(--color-text-secondary);
+
+    font-size: 0.9375rem;
+
+    line-height: 1.85;
+}
+
+
+/* ==========================================================
+   Route Analysis — Result Explanation
+   ========================================================== */
+
+#analysis-explanation {
+
+    color: var(--color-text-secondary);
+
+    font-size: 0.9375rem;
+
+    line-height: 1.85;
+}
+
+
+/* ==========================================================
+   Execution Inspector — Final Outcome
+   ========================================================== */
+
+#execution-outcome-explanation {
+
+    color: var(--color-text-secondary);
+
+    font-size: 0.9375rem;
+
+    line-height: 1.85;
+}
+
+
+/* ==========================================================
+   Responsive explanation formatting
+   ========================================================== */
+
+@media (max-width: 768px) {
+
+    #navigation-workspace #result-explanation-text,
+    #analysis-explanation,
+    #execution-outcome-explanation {
+
+        font-size: 0.875rem;
+
+        line-height: 1.75;
+    }
+
+}
+
+
+
+/* =========================================================
+   STRUCTURED AGENT EXPLANATIONS
+   ========================================================= */
+
+#result-explanation-text.structured-explanation,
+#analysis-explanation.structured-explanation,
+#execution-outcome-explanation.structured-explanation {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    white-space: normal;
+}
+
+/* Individual explanation section */
+
+.structured-explanation .explanation-section {
+    display: block;
+    min-width: 0;
+    padding: 16px 18px;
+    border: 1px solid rgba(167, 139, 250, 0.10);
+    border-left: 3px solid rgba(167, 139, 250, 0.35);
+    border-radius: 9px;
+    background: rgba(139, 92, 246, 0.035);
+}
+
+/* Section heading */
+
+.structured-explanation .explanation-section-title {
+    display: block;
+    margin-bottom: 8px;
+    color: #d4c3f5;
+    font-size: 0.875rem;
+    font-weight: 650;
+    line-height: 1.5;
+    letter-spacing: 0.015em;
+}
+
+/* Section body */
+
+.structured-explanation .explanation-section-content {
+    display: block;
+    color: #cec4df;
+    font-size: 0.875rem;
+    line-height: 1.85;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+/* Information variant */
+
+.structured-explanation .explanation-section--info {
+    border-left-color: #a78bfa;
+    background: rgba(139, 92, 246, 0.055);
+}
+
+.structured-explanation
+.explanation-section--info
+.explanation-section-title {
+    color: #bca5fa;
+}
+
+/* Recommendation variant */
+
+.structured-explanation
+.explanation-section--recommendation {
+    border-left-color: #34d399;
+    background: rgba(52, 211, 153, 0.045);
+}
+
+.structured-explanation
+.explanation-section--recommendation
+.explanation-section-title {
+    color: #5ce0b2;
+}
+
+/* Warning variant */
+
+.structured-explanation
+.explanation-section--warning {
+    border-left-color: #fbbf24;
+    background: rgba(251, 191, 36, 0.045);
+}
+
+.structured-explanation
+.explanation-section--warning
+.explanation-section-title {
+    color: #f5cc78;
+}
+
+/* Infeasibility and danger variant */
+
+.structured-explanation
+.explanation-section--danger {
+    border-left-color: #f87171;
+    background: rgba(248, 113, 113, 0.055);
+}
+
+.structured-explanation
+.explanation-section--danger
+.explanation-section-title {
+    color: #fca5a5;
+}
+
+
+
+
+/* =========================================================
+   REJECTED ROUTE EVIDENCE SUMMARY
+   ========================================================= */
+
+#route-analysis #analysis-rejected-routes {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/* Summary container */
+
+.rejection-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 20px;
+    border: 1px solid rgba(167, 139, 250, 0.14);
+    border-radius: 12px;
+    background: #130f1c;
+}
+
+/* Summary metric cards */
+
+.rejection-summary-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.rejection-summary-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid rgba(167, 139, 250, 0.13);
+    border-radius: 10px;
+    background: linear-gradient(
+        135deg,
+        rgba(139, 92, 246, 0.09),
+        rgba(139, 92, 246, 0.025)
+    );
+}
+
+.rejection-summary-label {
+    color: #ada0c2;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+}
+
+.rejection-summary-value {
+    color: #eee8f8;
+    font-size: 1.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.rejection-summary-metric:first-child
+.rejection-summary-value {
+    color: #f87171;
+}
+
+/* Failure category breakdown */
+
+.rejection-summary-breakdown {
+    padding: 16px 18px;
+    border: 1px solid rgba(167, 139, 250, 0.12);
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.12);
+}
+
+.rejection-summary-heading {
+    margin: 0 0 12px;
+    color: #e3d9f1;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.rejection-summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 0;
+    border-top: 1px solid rgba(167, 139, 250, 0.10);
+}
+
+.rejection-summary-reason {
+    min-width: 0;
+    color: #f2a3a3;
+    font-size: 0.8125rem;
+    overflow-wrap: anywhere;
+}
+
+.rejection-summary-count {
+    flex-shrink: 0;
+    color: #f87171;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.rejection-summary-note {
+    margin: 0;
+    color: #9589a8;
+    font-size: 0.75rem;
+    line-height: 1.75;
+}
+
+
+
+
+/* =========================================================
+   EXPANDABLE REJECTED CANDIDATE DETAILS
+   ========================================================= */
+
+.rejected-evidence-details {
+    min-width: 0;
+    border: 1px solid rgba(167, 139, 250, 0.16);
+    border-radius: 11px;
+    background: #130f1b;
+}
+
+.rejected-evidence-toggle {
+    padding: 16px 18px;
+    color: #c4b5fd;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.6;
+    cursor: pointer;
+    transition: background 150ms ease;
+}
+
+.rejected-evidence-toggle:hover {
+    background: rgba(139, 92, 246, 0.07);
+}
+
+.rejected-evidence-toggle:focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 3px;
+    border-radius: 8px;
+}
+
+.rejected-evidence-details[open]
+.rejected-evidence-toggle {
+    border-bottom: 1px solid rgba(167, 139, 250, 0.13);
+}
+
+.rejected-route-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 18px;
+}
+
+.rejected-evidence-details:not([open])
+> .rejected-route-cards-grid {
+    display: none;
+}
+
+/* Responsive adjustments */
+
+@media (max-width: 768px) {
+    .rejected-route-cards-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .structured-explanation .explanation-section {
+        padding: 14px;
+    }
+
+    .rejection-summary {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .rejection-summary-metrics {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rejected-route-cards-grid {
+        padding: 12px;
+    }
+}

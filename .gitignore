@@ -1,0 +1,67 @@
+# Virtual environments
+.navi_ag/
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python compiled files and caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Testing and coverage artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local session state
+session.json
+
+# Runtime session storage
+/sessions/
+
+# Raw application execution logs
+/logs/
+
+# Raw performance benchmark exports
+/performance_baseline/
+/performance_optimized/
+
+# Temporary files
+*.tmp
+*.temp
+
+# IDE configurations
+.vscode/
+.idea/
+
+# Operating system files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+
+
+#others
+/cmd_commands.txt
+/demo_test_log.txt
+/HOW_ITWORKS.md
+/key.txt
+/starter.txt
+/structure.txt
+
+/visualizations/
+
+/examples/
+

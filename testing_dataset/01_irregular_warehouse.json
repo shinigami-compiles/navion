@@ -1,0 +1,96 @@
+{
+  "id": "irregular_warehouse",
+  "bounds": {
+    "min": [
+      0,
+      0,
+      0
+    ],
+    "max": [
+      30,
+      22,
+      10
+    ]
+  },
+  "start": [
+    2,
+    11,
+    2
+  ],
+  "goal": [
+    28,
+    11,
+    2
+  ],
+  "max_altitude": 4,
+  "max_distance": 55,
+  "clearance": 0.6,
+  "obstacles": [
+    {
+      "id": "Rack_A",
+      "min": [
+        6,
+        8,
+        0
+      ],
+      "max": [
+        9,
+        15,
+        6
+      ]
+    },
+    {
+      "id": "Rack_B",
+      "min": [
+        11,
+        2,
+        0
+      ],
+      "max": [
+        15,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "Rack_C",
+      "min": [
+        13,
+        10,
+        0
+      ],
+      "max": [
+        17,
+        15,
+        5
+      ]
+    },
+    {
+      "id": "Rack_D",
+      "min": [
+        20,
+        5,
+        0
+      ],
+      "max": [
+        23,
+        12,
+        6
+      ]
+    },
+    {
+      "id": "Rack_E",
+      "min": [
+        21,
+        16,
+        0
+      ],
+      "max": [
+        25,
+        19,
+        7
+      ]
+    }
+  ],
+  "preference": "shortest"
+}

@@ -1,0 +1,1353 @@
+
+/* ==========================================================
+   NavAgent V2
+   Rotary Navigation System
+
+   01. Navigation foundation
+   02. Fallback navigation
+   03. Rotary wheel container
+   04. Mechanical track
+   05. Navigation segments
+   06. Active and centered states
+   07. Navigation typography and icons
+   08. Rotation controls
+   09. Position indicators
+   10. Responsive layout
+   11. Accessibility
+   ========================================================== */
+
+
+/* ==========================================================
+   01. Navigation foundation
+   ========================================================== */
+
+.rotary-navigation {
+
+    --rotary-surface: #17131f;
+
+    --rotary-surface-hover: #261d35;
+
+    --rotary-border: #453653;
+
+    --rotary-border-hover: #8464b3;
+
+    --rotary-active: #a78bfa;
+
+    --rotary-active-bright: #ddd0ff;
+
+    --rotary-active-soft: #43266b;
+
+    --rotary-text: #c4bece;
+
+    --rotary-text-muted: #91879f;
+
+    --rotary-track: #352b42;
+
+    --rotary-height: 124px;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 100%;
+
+    max-width: 520px;
+
+    min-width: 0;
+}
+
+
+/* ==========================================================
+   02. Accessible fallback navigation
+   ========================================================== */
+
+.rotary-fallback {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    width: 100%;
+
+    padding: 18px 0;
+}
+
+
+.rotary-fallback .button {
+
+    min-height: 34px;
+
+    padding: 7px 10px;
+
+    border-radius: 8px;
+
+    font-size: 0.75rem;
+
+    white-space: nowrap;
+
+    color: var(--color-text-secondary);
+
+    background: var(--color-surface);
+
+    border-color: var(--color-border);
+}
+
+
+.rotary-fallback .button:hover {
+
+    color: var(--color-text);
+
+    background: var(--color-surface-hover);
+
+    border-color: var(--rotary-border-hover);
+}
+
+
+.rotary-fallback .button.active,
+
+.rotary-fallback .button[aria-current="page"] {
+
+    color: var(--rotary-active-bright);
+
+    background: rgba(139, 92, 246, 0.13);
+
+    border-color: rgba(167, 139, 250, 0.45);
+}
+
+
+/* ==========================================================
+   03. Rotary wheel container
+   ========================================================== */
+
+.rotary-wheel {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 100%;
+
+    height: var(--rotary-height);
+
+    min-width: 0;
+
+    isolation: isolate;
+
+    user-select: none;
+
+    -webkit-user-select: none;
+}
+
+
+.rotary-wheel::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 50%;
+
+    width: 85%;
+
+    height: 100%;
+
+    transform: translateX(-50%);
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(124, 58, 237, 0.16),
+            rgba(124, 58, 237, 0.04) 50%,
+            transparent 76%
+        );
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+
+.rotary-wheel-svg {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    max-width: 520px;
+
+    overflow: hidden;
+
+    touch-action: pan-y;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+.rotary-wheel[hidden],
+
+.rotary-fallback[hidden] {
+
+    display: none !important;
+}
+
+
+/* ==========================================================
+   04. Mechanical track
+   ========================================================== */
+
+#rotary-track,
+
+#rotary-indicators {
+
+    pointer-events: none;
+}
+
+
+.rotary-track-outline {
+
+    fill: none;
+
+    stroke: var(--rotary-track);
+
+    stroke-width: 1.1;
+}
+
+
+.rotary-track-inner {
+
+    fill: none;
+
+    stroke: #30263e;
+
+    stroke-width: 1.2;
+}
+
+
+.rotary-track-outer {
+
+    fill: none;
+
+    stroke: #49375e;
+
+    stroke-width: 1.4;
+}
+
+
+.rotary-track-accent {
+
+    fill: none;
+
+    stroke: rgba(167, 139, 250, 0.28);
+
+    stroke-width: 1.2;
+
+    stroke-linecap: round;
+}
+
+
+.rotary-tick {
+
+    stroke: #4b3d5a;
+
+    stroke-width: 0.85;
+
+    stroke-linecap: round;
+}
+
+
+.rotary-tick-major {
+
+    stroke: #79648e;
+
+    stroke-width: 1.25;
+}
+
+
+.rotary-center-marker {
+
+    stroke: var(--rotary-active);
+
+    stroke-width: 1.5;
+
+    stroke-linecap: round;
+
+    opacity: 0.85;
+}
+
+
+/* ==========================================================
+   05. Navigation segments
+   ========================================================== */
+
+.rotary-segment {
+
+    cursor: pointer;
+
+    outline: none;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+.rotary-segment-shape {
+
+    fill: var(--rotary-surface);
+
+    fill-opacity: 0.98;
+
+    stroke: var(--rotary-border);
+
+    stroke-width: 1.1;
+
+    stroke-linejoin: round;
+
+    transition:
+        fill 180ms ease,
+        stroke 180ms ease,
+        fill-opacity 180ms ease,
+        stroke-width 180ms ease;
+}
+
+
+.rotary-segment-inner-line {
+
+    fill: none;
+
+    stroke: rgba(196, 181, 253, 0.13);
+
+    stroke-width: 0.85;
+
+    stroke-linecap: round;
+
+    pointer-events: none;
+}
+
+
+.rotary-segment-accent {
+
+    fill: none;
+
+    stroke: transparent;
+
+    stroke-width: 2.5;
+
+    stroke-linecap: round;
+
+    pointer-events: none;
+
+    transition:
+        stroke 180ms ease,
+        opacity 180ms ease;
+}
+
+
+.rotary-segment:hover .rotary-segment-shape {
+
+    fill: var(--rotary-surface-hover);
+
+    stroke: var(--rotary-border-hover);
+
+    stroke-width: 1.4;
+}
+
+
+.rotary-segment:hover .rotary-segment-label {
+
+    fill: #ffffff;
+}
+
+
+.rotary-segment:hover .rotary-segment-icon {
+
+    color: var(--rotary-active-bright);
+}
+
+
+/* ==========================================================
+   06. Active and centered states
+   ========================================================== */
+
+/* Centered option during navigation rotation */
+
+.rotary-segment.is-centered .rotary-segment-shape {
+
+    fill: #2a1d3d;
+
+    stroke: #8262b0;
+
+    stroke-width: 1.4;
+}
+
+
+.rotary-segment.is-centered .rotary-segment-label {
+
+    fill: #eee8fa;
+
+    font-weight: 600;
+}
+
+
+.rotary-segment.is-centered .rotary-segment-icon {
+
+    color: var(--rotary-active);
+}
+
+
+/* Actual currently opened page */
+
+.rotary-segment.is-current .rotary-segment-shape,
+
+.rotary-segment[aria-current="page"]
+.rotary-segment-shape {
+
+    fill: var(--rotary-active-soft);
+
+    stroke: var(--rotary-active);
+
+    stroke-width: 1.65;
+}
+
+
+.rotary-segment.is-current .rotary-segment-accent,
+
+.rotary-segment[aria-current="page"]
+.rotary-segment-accent {
+
+    stroke: #b699fc;
+
+    opacity: 1;
+}
+
+
+.rotary-segment.is-current .rotary-segment-inner-line,
+
+.rotary-segment[aria-current="page"]
+.rotary-segment-inner-line {
+
+    stroke: rgba(221, 208, 255, 0.4);
+}
+
+
+.rotary-segment.is-current .rotary-segment-label,
+
+.rotary-segment[aria-current="page"]
+.rotary-segment-label {
+
+    fill: #ffffff;
+
+    font-weight: 650;
+}
+
+
+.rotary-segment.is-current .rotary-segment-icon,
+
+.rotary-segment[aria-current="page"]
+.rotary-segment-icon {
+
+    color: var(--rotary-active-bright);
+}
+
+
+.rotary-segment.is-current .rotary-segment-shape {
+
+    filter:
+        drop-shadow(
+            0 0 5px rgba(139, 92, 246, 0.22)
+        );
+}
+
+
+/* ==========================================================
+   07. Navigation typography and icons
+   ========================================================== */
+
+.rotary-segment-content {
+
+    pointer-events: none;
+}
+
+
+.rotary-segment-label {
+
+    font-family: var(--font-sans);
+
+    font-size: 10.5px;
+
+    font-weight: 550;
+
+    text-anchor: middle;
+
+    fill: var(--rotary-text);
+
+    letter-spacing: 0.05px;
+
+    pointer-events: none;
+
+    transition: fill 180ms ease;
+}
+
+
+.rotary-segment-caption {
+
+    font-family: var(--font-sans);
+
+    font-size: 8px;
+
+    font-weight: 500;
+
+    text-anchor: middle;
+
+    fill: var(--rotary-text-muted);
+
+    pointer-events: none;
+}
+
+
+.rotary-segment.is-current .rotary-segment-caption {
+
+    fill: #d5c2ff;
+}
+
+
+.rotary-segment-icon {
+
+    color: #a99abc;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 1.65;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+    pointer-events: none;
+
+    transition: color 180ms ease;
+}
+
+
+/* ==========================================================
+   08. Rotation controls
+   ========================================================== */
+
+.rotary-control {
+
+    position: absolute;
+
+    top: 50%;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 34px;
+
+    height: 34px;
+
+    padding: 0;
+
+    transform: translateY(-50%);
+
+    color: #b9a5d8;
+
+    background: #16121e;
+
+    border: 1px solid #40314f;
+
+    border-radius: 50%;
+
+    z-index: 2;
+
+    transition:
+        background 180ms ease,
+        color 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+
+.rotary-control-prev {
+
+    left: 12px;
+}
+
+
+.rotary-control-next {
+
+    right: 12px;
+}
+
+
+.rotary-control span {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 100%;
+
+    height: 100%;
+
+    font-size: 25px;
+
+    font-weight: 400;
+
+    line-height: 1;
+
+    padding-bottom: 3px;
+}
+
+
+.rotary-control:hover:not(:disabled) {
+
+    color: #ffffff;
+
+    background: #352049;
+
+    border-color: #9b76dc;
+
+    box-shadow:
+        0 0 12px rgba(139, 92, 246, 0.20);
+}
+
+
+.rotary-control:active:not(:disabled) {
+
+    background: #4a2a70;
+}
+
+
+.rotary-control:disabled {
+
+    opacity: 0.35;
+
+    cursor: not-allowed;
+}
+
+
+.rotary-wheel.is-rotating .rotary-segment {
+
+    cursor: default;
+}
+
+
+/* ==========================================================
+   09. Position indicators
+   ========================================================== */
+
+.rotary-position-dot {
+
+    fill: #443951;
+
+    transition:
+        fill 180ms ease,
+        opacity 180ms ease;
+}
+
+
+.rotary-position-dot.is-selected {
+
+    fill: #c4b5fd;
+}
+
+
+.rotary-position-dot.is-current {
+
+    fill: #a78bfa;
+}
+
+
+.rotary-position-dot.is-current.is-selected {
+
+    fill: #ddd0ff;
+}
+
+
+.rotary-active-indicator {
+
+    fill: none;
+
+    stroke: #b699fc;
+
+    stroke-width: 2.4;
+
+    stroke-linecap: round;
+}
+
+
+/* ==========================================================
+   10. Responsive layout
+   ========================================================== */
+
+@media (max-width: 1100px) {
+
+    .rotary-control {
+
+        width: 30px;
+
+        height: 30px;
+    }
+
+    .rotary-control-prev {
+
+        left: 4px;
+    }
+
+    .rotary-control-next {
+
+        right: 4px;
+    }
+
+    .rotary-fallback {
+
+        gap: 5px;
+    }
+}
+
+
+@media (max-width: 900px) {
+
+    .rotary-navigation {
+
+        max-width: 480px;
+    }
+
+    .rotary-control-prev {
+
+        left: 8px;
+    }
+
+    .rotary-control-next {
+
+        right: 8px;
+    }
+}
+
+
+@media (max-width: 640px) {
+
+    .rotary-navigation {
+
+        --rotary-height: 118px;
+
+        max-width: 420px;
+    }
+
+    .rotary-control {
+
+        width: 30px;
+
+        height: 30px;
+    }
+
+    .rotary-control-prev {
+
+        left: 0;
+    }
+
+    .rotary-control-next {
+
+        right: 0;
+    }
+
+    .rotary-fallback .button {
+
+        font-size: 0.6875rem;
+
+        padding: 6px 9px;
+    }
+}
+
+
+@media (max-width: 380px) {
+
+    .rotary-navigation {
+
+        --rotary-height: 108px;
+    }
+
+    .rotary-control {
+
+        width: 27px;
+
+        height: 27px;
+    }
+
+    .rotary-control span {
+
+        font-size: 21px;
+    }
+}
+
+
+/* ==========================================================
+   11. Accessibility
+   ========================================================== */
+
+.rotary-control:focus-visible {
+
+    outline: 2px solid #c4b5fd;
+
+    outline-offset: 3px;
+}
+
+
+.rotary-segment:focus-visible .rotary-segment-shape {
+
+    stroke: #e9d5ff;
+
+    stroke-width: 2.2;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rotary-navigation *,
+
+    .rotary-navigation *::before,
+
+    .rotary-navigation *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+    }
+}
+
+
+/* ==========================================================
+   12. Premium illuminated mechanical finish
+   ========================================================== */
+
+
+/* Ambient illumination behind the rotary mechanism */
+
+.rotary-wheel::before {
+
+    width: 92%;
+    height: 100%;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 12%,
+            rgba(147, 89, 246, 0.25) 0%,
+            rgba(119, 65, 203, 0.12) 32%,
+            rgba(96, 52, 168, 0.05) 58%,
+            transparent 80%
+        );
+}
+
+
+/* Metallic outer track */
+
+.rotary-track-outer {
+
+    stroke: url(#rotary-metal-rim) #49375e;
+    stroke-width: 1.8;
+}
+
+
+/* Recessed secondary track */
+
+.rotary-track-outline {
+
+    stroke: #21192d;
+    stroke-width: 1.5;
+}
+
+
+.rotary-track-inner {
+
+    stroke: #655076;
+    stroke-width: 1.25;
+}
+
+
+/* Subtle mechanical calibration lighting */
+
+.rotary-track-accent {
+
+    stroke: rgba(179, 142, 245, 0.38);
+    stroke-width: 1.3;
+}
+
+
+.rotary-tick {
+
+    stroke: #675575;
+    opacity: 0.8;
+}
+
+
+.rotary-tick-major {
+
+    stroke: #a28abf;
+    stroke-width: 1.35;
+    opacity: 0.95;
+}
+
+
+/* Recessed graphite segment materials */
+
+.rotary-segment-shape {
+
+    fill: url(#rotary-metal-surface) #17131f;
+    fill-opacity: 1;
+
+    stroke: #534160;
+    stroke-width: 1.1;
+}
+
+
+/* Fine inner metallic reflection */
+
+.rotary-segment-inner-line {
+
+    stroke: rgba(214, 191, 246, 0.19);
+    stroke-width: 0.9;
+}
+
+
+/* Hover illumination */
+
+.rotary-segment:hover .rotary-segment-shape {
+
+    fill: url(#rotary-centered-surface) #30213f;
+
+    stroke: #9b79c4;
+    stroke-width: 1.4;
+}
+
+
+/* Centered option without changing the current page */
+
+.rotary-segment.is-centered .rotary-segment-shape {
+
+    fill: url(#rotary-centered-surface) #30213f;
+
+    stroke: #9875c4;
+    stroke-width: 1.5;
+}
+
+
+/* Actual active page */
+
+.rotary-segment.is-current .rotary-segment-shape,
+
+.rotary-segment[aria-current="page"]
+.rotary-segment-shape {
+
+    fill: url(#rotary-active-surface) #43266b;
+
+    stroke: #c0a0fb;
+    stroke-width: 1.65;
+
+    filter:
+        drop-shadow(
+            0 0 4px rgba(164, 111, 250, 0.27)
+        );
+}
+
+
+/* Illuminated outer curved edge */
+
+.rotary-segment.is-current .rotary-segment-accent,
+
+.rotary-segment[aria-current="page"]
+.rotary-segment-accent {
+
+    stroke: url(#rotary-light-edge) #d6bbff;
+    stroke-width: 2.8;
+
+    opacity: 1;
+
+    filter:
+        drop-shadow(
+            0 0 2px rgba(216, 184, 255, 0.80)
+        )
+        drop-shadow(
+            0 0 5px rgba(164, 105, 255, 0.42)
+        );
+}
+
+
+/* Active inner reflection */
+
+.rotary-segment.is-current .rotary-segment-inner-line,
+
+.rotary-segment[aria-current="page"]
+.rotary-segment-inner-line {
+
+    stroke: rgba(239, 220, 255, 0.60);
+
+    stroke-width: 1;
+}
+
+
+/* Preserve crisp and readable active labels */
+
+.rotary-segment.is-current .rotary-segment-icon,
+
+.rotary-segment[aria-current="page"]
+.rotary-segment-icon {
+
+    color: #f0e3ff;
+}
+
+
+.rotary-segment.is-current .rotary-segment-label,
+
+.rotary-segment[aria-current="page"]
+.rotary-segment-label {
+
+    fill: #ffffff;
+}
+
+
+/* Preserve visible keyboard focus */
+
+.rotary-segment:focus-visible .rotary-segment-shape {
+
+    stroke: #f1ddff;
+    stroke-width: 2.2;
+}
+
+
+/* ==========================================================
+   13. Premium rotary interaction illumination
+   ========================================================== */
+
+
+/* Independent animated reflection layer */
+
+.rotary-segment-sweep {
+
+    fill: none;
+
+    stroke: #f1e0ff;
+
+    stroke-width: 2.8;
+
+    stroke-linecap: round;
+
+    stroke-dasharray: 20 120;
+
+    stroke-dashoffset: 20;
+
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+
+/* Trigger one reflection on the centered segment */
+
+.rotary-segment.is-illuminating
+.rotary-segment-sweep {
+
+    animation:
+        rotary-light-sweep
+        520ms
+        ease-in-out
+        1;
+
+    filter:
+        drop-shadow(
+            0 0 3px rgba(223, 186, 255, 0.7)
+        );
+}
+
+
+/* Mechanical light sweep */
+
+@keyframes rotary-light-sweep {
+
+    0% {
+
+        stroke-dashoffset: 20;
+
+        opacity: 0;
+    }
+
+    12% {
+
+        opacity: 0.85;
+    }
+
+    50% {
+
+        opacity: 1;
+    }
+
+    82% {
+
+        opacity: 0.65;
+    }
+
+    100% {
+
+        stroke-dashoffset: -100;
+
+        opacity: 0;
+    }
+}
+
+
+/* Additional subtle illumination during rotation */
+
+.rotary-wheel::before {
+
+    opacity: 0.82;
+
+    transition: opacity 220ms ease;
+}
+
+
+.rotary-wheel.is-rotating::before {
+
+    opacity: 1;
+}
+
+
+/* Maintain accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rotary-segment-sweep {
+
+        animation: none !important;
+
+        opacity: 0 !important;
+    }
+}
+
+
+
+/* ==========================================================
+   14. Premium mechanical controls and indicators
+   ========================================================== */
+
+
+/* Recessed circular mechanical control */
+
+.rotary-control {
+
+    color: #c7b2e1;
+
+    background:
+        radial-gradient(
+            circle at 35% 25%,
+            #382d46 0%,
+            #211a2c 52%,
+            #15101d 100%
+        );
+
+    border: 1px solid #655174;
+
+    box-shadow:
+        0 4px 9px rgba(0, 0, 0, 0.32),
+        inset 0 1px 1px rgba(221, 197, 255, 0.16),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.30);
+
+    transition:
+        color 180ms ease,
+        background 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        transform 150ms ease;
+}
+
+
+/* Fine metallic inner rim */
+
+.rotary-control::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 3px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(
+        195, 167, 230, 0.12
+    );
+
+    pointer-events: none;
+}
+
+
+/* Illuminated arrow on hover */
+
+.rotary-control:hover:not(:disabled) {
+
+    color: #f4e6ff;
+
+    background:
+        radial-gradient(
+            circle at 40% 35%,
+            #553976 0%,
+            #38234e 50%,
+            #24192f 100%
+        );
+
+    border-color: #ad88e7;
+
+    box-shadow:
+        0 0 10px rgba(161, 106, 244, 0.25),
+        0 4px 10px rgba(0, 0, 0, 0.25),
+        inset 0 1px 2px rgba(231, 208, 255, 0.22);
+
+    transform: translateY(-50%) scale(1.05);
+}
+
+
+/* Tactile mechanical press */
+
+.rotary-control:active:not(:disabled) {
+
+    color: #ffffff;
+
+    background:
+        radial-gradient(
+            circle at 50% 50%,
+            #593681,
+            #2a1a3b
+        );
+
+    transform: translateY(-50%) scale(0.93);
+
+    box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.42),
+        0 0 6px rgba(164, 111, 250, 0.18);
+}
+
+
+/* Disabled controls */
+
+.rotary-control:disabled {
+
+    opacity: 0.35;
+
+    box-shadow: none;
+
+    transform: translateY(-50%);
+}
+
+
+/* Accessible keyboard focus */
+
+.rotary-control:focus-visible {
+
+    outline: 2px solid #cbb1fa;
+
+    outline-offset: 4px;
+}
+
+
+/* ==========================================================
+   Illuminated rotary position indicators
+   ========================================================== */
+
+
+/* Inactive position */
+
+.rotary-position-dot {
+
+    fill: #554660;
+
+    opacity: 0.65;
+
+    transition:
+        fill 180ms ease,
+        opacity 180ms ease;
+}
+
+
+/* Actual currently opened page */
+
+.rotary-position-dot.is-current {
+
+    fill: #9870d3;
+
+    opacity: 1;
+}
+
+
+/* Currently centered navigation option */
+
+.rotary-position-dot.is-selected {
+
+    fill: #c8a8f8;
+
+    opacity: 1;
+
+    filter:
+        drop-shadow(
+            0 0 1px rgba(185, 132, 255, 0.7)
+        );
+}
+
+
+/* Selected option is also the currently opened page */
+
+.rotary-position-dot.is-current.is-selected {
+
+    fill: #f0ddff;
+
+    opacity: 1;
+
+    filter:
+        drop-shadow(
+            0 0 1px rgba(223, 187, 255, 0.85)
+        );
+}
+
+
+/* Illuminated center calibration marker */
+
+.rotary-center-marker {
+
+    stroke: #cfadff;
+
+    stroke-width: 1.6;
+
+    opacity: 0.95;
+}
+
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rotary-control {
+
+        transition: none !important;
+    }
+}
